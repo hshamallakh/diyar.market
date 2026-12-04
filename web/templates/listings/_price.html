@@ -1,0 +1,8 @@
+{% load i18n pms %}{# price summary: v = valuation; public = shown to buyers #}
+<div class="price-box">
+  {% if v.discount %}<div class="pb-old num"><s>{{ v.sym }}{{ v.before_foreign|floatformat:"0g" }}</s> <span class="badge-disc">🏷 −{{ v.discount_pct|floatformat:"-1" }}%</span></div>{% endif %}
+  <div class="pb-price num">{{ v.sym }}{{ v.price_foreign|floatformat:"0g" }}</div>
+  <div class="pb-egp num muted">≈ {{ v.price|egp }}</div>
+  <div class="pb-tags">{% if v.gain > 0 %}<span class="badge-fx" title="{% trans 'Each payment the owner made is valued in foreign currency at the exchange rate on the day it was paid, then converted back at today’s rate — so the price keeps the real value of the money paid.' %}">📈 {% blocktrans with c=v.sym %}Value protected in {{ c }}{% endblocktrans %}</span>{% endif %}</div>
+  {% if v.remaining %}<div class="pb-rem small t2">+ {% trans "remaining installments with the developer" %}: <b class="num">{{ v.remaining|egp }}</b></div>{% endif %}
+</div>

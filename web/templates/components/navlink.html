@@ -1,0 +1,11 @@
+{% load i18n %}{# One top-menu link, chosen and ordered in Console → Appearance #}{% spaceless %}
+{% if k == "dashboard" %}{% url 'properties:dashboard' as u %}<a href="{{ u }}" class="{% if not plain and request.path == u %}on{% endif %}">{% trans "Dashboard" %}</a>
+{% elif k == "for_sale" %}{% url 'listings:browse' as u %}<a href="{{ u }}" class="{% if not plain and request.path == u %}on{% endif %}">{% trans "For sale" %}</a>
+{% elif k == "tax" %}{% url 'properties:tax' as u %}<a href="{{ u }}" class="{% if not plain and u in request.path %}on{% endif %}">{% trans "Property tax calculator" %}</a>
+{% elif k == "guide" %}{% url 'guide:index' as u %}<a href="{{ u }}" class="{% if not plain and u in request.path %}on{% endif %}">{% trans "Guides" %}</a>
+{% elif k == "solicitors" %}{% url 'legal:index' as u %}<a href="{{ u }}" class="{% if not plain and u in request.path %}on{% endif %}">{% trans "Solicitors" %}</a>
+{% elif k == "inbox" %}{% url 'deals:inbox' as u %}<a href="{{ u }}" class="{% if not plain and u in request.path %}on{% endif %}">{% trans "Inbox" %}{% if UNREAD_MSGS %}{% if plain %} ({{ UNREAD_MSGS }}){% else %}<span class="dl-badge">{{ UNREAD_MSGS }}</span>{% endif %}{% endif %}</a>
+{% elif k == "payments" %}{% url 'properties:schedule' as u %}<a href="{{ u }}" class="{% if not plain and u in request.path %}on{% endif %}">{% trans "Payments" %}</a>
+{% elif k == "map" %}{% url 'listings:map' as u %}<a href="{{ u }}" class="{% if not plain and u in request.path %}on{% endif %}">{% trans "Map of homes" %}</a>
+{% elif k == "requests" %}{% url 'wanted:board' as u %}<a href="{{ u }}" class="{% if not plain and u in request.path %}on{% endif %}">{% trans "Buyers looking" %}</a>
+{% endif %}{% endspaceless %}

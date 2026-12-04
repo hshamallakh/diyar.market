@@ -1,0 +1,5 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n pms %}
+{% block panel %}<div class="card"><div class="row"><h2 style="margin:0;flex:1">🏗 {% trans "Developers guide" %}</h2><a class="btn sm" href="{% url 'guide:index' %}" target="_blank">{% trans "View" %} ↗</a><a class="btn sm primary" href="{% url 'admin:guide_developer_add' %}">+ {% trans "Add developer" %}</a></div>
+<p class="small t2">{% trans "Edit a developer to change its contact details or add, edit and remove its projects." %}</p>
+{% for d in devs %}<div class="fb-it row"><div style="flex:1;min-width:0"><b>{{ d.name }}</b>{% if not d.active %} <span class="chip">{% trans "hidden" %}</span>{% endif %}<div class="small muted">{{ d.hotline|default:"—" }} · {{ d.website }} · {% blocktrans count n=d.projects.all|length %}{{ n }} project{% plural %}{{ n }} projects{% endblocktrans %}{% if d.checked %} · {% trans "checked" %} {{ d.checked|date:"M Y" }}{% endif %}</div></div>
+<a class="btn sm" href="{% url 'admin:guide_developer_change' d.pk %}">✎ {% trans "Edit" %}</a></div>{% endfor %}</div>{% endblock %}

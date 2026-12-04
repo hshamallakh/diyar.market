@@ -1,0 +1,12 @@
+{% load i18n pms %}<table class="steps num" style="width:100%;border-collapse:collapse;font-size:13.5px">
+<tr><td>{% trans "Market value" %}</td><td>{{ c.market_value|egp }}</td></tr>
+<tr><td>{% trans "Capital value" %}<small>{% trans "60% of market value" %}</small></td><td>{{ c.capital|egp }}</td></tr>
+<tr><td>{% trans "Annual rental value" %}<small>{% trans "3% of capital value" %}</small></td><td>{{ c.rental|egp }}</td></tr>
+<tr><td>{% trans "Less maintenance" %}<small>{{ c.deduction_pct }}%</small></td><td>− {{ c.deduction|egp }}</td></tr>
+<tr><td>{% trans "Less exemption threshold" %}</td><td>− {{ c.threshold|egp }}</td></tr>
+<tr><td>{% trans "Taxable amount" %}</td><td>{{ c.taxable|egp }}</td></tr>
+<tr><td>{% trans "Tax at 10%" %}</td><td>{{ c.gross|egp }}</td></tr>
+<tr><td>{% trans "Less on-time return discount" %}</td><td>− {{ c.discount|egp }}</td></tr>
+<tr class="tot"><td>{% trans "Annual tax" %}</td><td>{% money c.annual %}<small>{% money_alt c.annual %}</small></td></tr>
+<tr><td>{% trans "Each half-yearly instalment" %}<small>{% trans "by end of June and end of December" %}</small></td><td>{{ c.half|egp }}</td></tr>
+<tr><td>{% trans "Total over one 5-year assessment cycle" %}</td><td>{{ c.cycle|egp }}</td></tr></table>

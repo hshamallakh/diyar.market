@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ d.name }}{% endblock %}{% block mtitle %}{{ d.name }}{% endblock %}
+{% block main %}
+<a class="small" href="{% url 'guide:index' %}">← {% trans "Buyer's guide" %}</a>
+<div class="row" style="margin:8px 0 12px;align-items:flex-start"><div class="dev-logo big">{{ d.name|slice:":1" }}</div><div style="flex:1;min-width:0"><h1>{{ d.name }}</h1><p class="t2" style="margin:4px 0 0">{{ d.about }}</p></div></div>
+<div class="card stack"><h3>{% trans "Contact" %}</h3>
+  <div class="dev-contact">{% if d.hotline %}<a class="btn" href="tel:{{ d.hotline|cut:' ' }}">📞 {{ d.hotline }}</a>{% endif %}{% if d.website %}<a class="btn" href="{{ d.website }}" target="_blank" rel="noopener">🌐 {{ d.website|cut:"https://"|cut:"http://" }}</a>{% endif %}{% if d.email %}<a class="btn" href="mailto:{{ d.email }}">✉ {{ d.email }}</a>{% endif %}</div>
+  {% if d.contact_note %}<p class="small muted" style="margin:0">{{ d.contact_note }}</p>{% endif %}
+  {% if d.checked %}<p class="small muted" style="margin:0">{% blocktrans with c=d.checked|date:"F Y" %}Checked on the official website in {{ c }}.{% endblocktrans %}</p>{% endif %}</div>
+<div class="card" style="margin-top:12px"><h3>{% trans "Projects" %}</h3>
+<div class="proj-list">{% for p in projects %}<a class="proj" {% if p.url %}href="{{ p.url }}" target="_blank" rel="noopener"{% endif %}><b>{{ p.name }}</b><span class="muted">{{ p.area }}{% if p.region %} · {{ p.region|region_short }}{% endif %}{% if p.kind %} · {{ p.kind }}{% endif %}</span>{% if p.url %}<span class="muted">↗</span>{% endif %}</a>{% endfor %}</div></div>
+<p class="small muted">{% trans "Thinking of buying here? Have the contract checked first:" %} <a href="{% url 'legal:index' %}">{% trans "Approved solicitors" %} →</a></p>
+{% endblock %}

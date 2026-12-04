@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Back soon" %}{% endblock %}
+{% block main %}<div class="card" style="max-width:560px;margin:40px auto;text-align:center;padding:40px">
+<div style="font-size:44px">🛠</div><h1>{% trans "We'll be back soon" %}</h1>
+<p class="t2">{{ conf.pause_message|linebreaksbr }}</p>
+{% if conf.support_email %}<p class="small muted">{% trans "Questions?" %} <a href="mailto:{{ conf.support_email }}">{{ conf.support_email }}</a></p>{% endif %}
+{% if user.is_authenticated %}<form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="btn sm">{% trans "Sign out" %}</button></form>{% endif %}
+</div>{% endblock %}

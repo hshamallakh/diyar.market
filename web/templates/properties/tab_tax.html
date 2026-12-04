@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ prop.display_name }}{% endblock %}
+{% block main %}{% include "properties/_header.html" %}
+<div class="msg {% if t.due %}warning{% endif %}">{% if t.due %}{% trans "Completed — the annual tax applies." %}{% else %}{% trans "Not taxed while under construction. Below is the estimated yearly tax after handover." %}{% endif %}</div>
+<div class="grid g2">{% for c in t.rows %}<div class="card"><h3>{{ c.unit }}{% if c.unit.unit_type %} · {{ c.unit.unit_type|tr }}{% endif %}</h3>
+{% include "properties/_taxsteps.html" %}{% if c.estimated %}<p class="small muted">{% trans "Market value estimated from the contract price — set it in Units." %}</p>{% endif %}</div>{% endfor %}</div>
+<p class="small muted"><a href="{% url 'properties:tax' %}">{% trans "How the tax is calculated" %} →</a></p>
+{% endblock %}

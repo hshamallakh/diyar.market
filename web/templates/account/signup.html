@@ -1,0 +1,17 @@
+{% extends "allauth/layouts/entrance.html" %}{% load i18n allauth account %}
+{% block head_title %}{% trans "Create your free account" %}{% endblock head_title %}
+{% block content %}
+<div class="auth-head"><h1>{% trans "Create your free account" %}</h1><p class="t2">{% trans "It takes about a minute, and everything you add stays private to you." %}</p></div>
+{% if form.non_field_errors %}<div class="msg error">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
+<form method="post" action="{% url 'account_signup' %}" class="stack">{% csrf_token %}{{ redirect_field }}
+  <div class="field"><label for="id_email">{% trans "Email" %}</label><input class="inp" type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}" autocomplete="email" placeholder="you@example.com" required autofocus>{% if form.email.errors %}<div class="err">{{ form.email.errors|join:" " }}</div>{% endif %}</div>
+  <div class="field"><label for="id_password1">{% trans "Password" %}</label><div class="pw"><input class="inp" type="password" name="password1" id="id_password1" autocomplete="new-password" required data-strength><button type="button" class="pw-eye" aria-label="{% trans 'Show password' %}">👁</button></div>
+    <div class="pw-meter"><i></i></div><span class="help">{% trans "At least 10 characters. A short sentence is easy to remember and hard to guess." %}</span>{% if form.password1.errors %}<div class="err">{{ form.password1.errors|join:" " }}</div>{% endif %}</div>
+  {% if form.password2 %}<div class="field"><label for="id_password2">{% trans "Repeat password" %}</label><div class="pw"><input class="inp" type="password" name="password2" id="id_password2" autocomplete="new-password" required><button type="button" class="pw-eye" aria-label="{% trans 'Show password' %}">👁</button></div>{% if form.password2.errors %}<div class="err">{{ form.password2.errors|join:" " }}</div>{% endif %}</div>{% endif %}
+  {% for f in form %}{% if f.name not in "email password1 password2" %}{% include "components/field.html" with f=f %}{% endif %}{% endfor %}
+  <button class="btn primary wide" type="submit">{% trans "Create account" %}</button>
+  <p class="small muted" style="margin:0">{% trans "We'll email you a code to confirm your address. You can export or delete your data at any time." %}</p>
+</form>
+{% if PASSKEY_SIGNUP_ENABLED %}<div class="or"><span>{% trans "or" %}</span></div><a class="btn wide" href="{{ signup_by_passkey_url }}">👆 {% trans "Sign up with a passkey" %}</a>{% endif %}
+<p class="auth-foot">{% trans "Already have an account?" %} <a href="{{ login_url }}"><b>{% trans "Sign in" %}</b></a></p>
+{% endblock content %}

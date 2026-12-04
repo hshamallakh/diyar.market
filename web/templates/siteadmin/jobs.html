@@ -1,0 +1,11 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="stack">
+<div class="card"><h2>⏱ {% trans "Jobs & rates" %}</h2><p class="small t2">{% blocktrans with h=conf.reminder_hour|stringformat:"02d" %}Reminders and exchange rates run automatically every day at {{ h }}:00 (UK time).{% endblocktrans %}</p>
+<form method="post" class="row">{% csrf_token %}
+<button class="btn" name="job" value="remind_dry">🔍 {% trans "Preview today's reminders" %}</button>
+<button class="btn" name="job" value="remind" data-confirm="{% trans 'Send reminders now?' %}">✉ {% trans "Send reminders now" %}</button>
+<button class="btn" name="job" value="rates">💱 {% trans "Fetch exchange rates now" %}</button>
+<button class="btn" name="job" value="nearby_clear" data-confirm="{% trans 'Forget all saved nearby-place searches?' %}">🗺 {% trans "Clear saved nearby places" %}</button></form>
+{% if out %}<pre class="out">{{ out }}</pre>{% endif %}
+<p class="small muted">{% if rate %}{% trans "Latest rate" %}: £1 = E£{{ rate.egp|floatformat:2 }} ({{ rate.date|date:"j M Y" }}){% endif %}</p></div>
+</div>{% endblock %}

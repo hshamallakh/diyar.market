@@ -1,0 +1,3 @@
+{% extends "accounts/_layout.html" %}{% load i18n %}
+{% block panel %}<form method="post" class="card">{% csrf_token %}<h2>{% trans "Profile" %}</h2><p class="small t2">{% trans "Your details are private. Only the public contact email (and phone, if you allow it) appear on your listings." %}</p>
+{% include "components/fields.html" %}<div class="row" style="margin-top:14px"><button class="btn primary">{% trans "Save" %}</button></div></form>{% endblock %}

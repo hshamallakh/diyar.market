@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% load static i18n pms %}
+{% block title %}{% trans "Manage, maintain and sell your property in Egypt" %}{% endblock %}
+{% block head %}{% if 'map' not in SITE_CONF.home_hidden %}{% include "listings/_egypt_map_assets.html" with part="head" %}{% endif %}{% endblock %}
+{% block scripts %}{% if 'map' not in SITE_CONF.home_hidden %}{% include "listings/_egypt_map_assets.html" with part="scripts" %}{% endif %}{% endblock %}
+{% block main %}
+<section class="lhero" style="--art:url('{% region_art 'hero' %}')">
+  <div class="lhero-in">
+    <h1>{{ SITE_CONF.hero_title|default:_("Your property in Egypt, managed from anywhere.") }}</h1>
+    <p class="lead">{% trans "Track every installment, receipt and contract for the homes you are buying in Egypt — in pounds and in the currency you earn. Free for owners living in Europe, the USA and beyond." %}</p>
+    <form class="lsearch" method="get" action="{% url 'listings:browse' %}">
+      <select name="region"><option value="">{% trans "All of Egypt" %}</option>{% for k,l in regions %}<option value="{{ k }}">{{ k|region_short }}</option>{% endfor %}</select>
+      <input type="search" name="q" placeholder="{% trans 'Compound, city or keyword…' %}"><button class="btn primary">{% trans "Find property for sale" %}</button></form>
+    <div class="row" style="margin-top:14px">
+      {% if user.is_authenticated %}<a class="btn" href="{% url 'properties:dashboard' %}">{% trans "Go to my dashboard" %} →</a>
+      {% else %}<a class="btn" href="{% url 'account_signup' %}">{% trans "Create a free account" %}</a>{% endif %}
+      <a class="btn ghost" href="{% url 'guide:index' %}">🏗 {% trans "Developers guide" %}</a><a class="btn ghost" href="{% url 'legal:index' %}">⚖ {% trans "Solicitors" %}</a>
+    </div>
+  </div>
+</section>
+
+{% if 'gallery' not in SITE_CONF.home_hidden %}<div class="gallery" aria-label="{% trans 'Homes across Egypt' %}">{% for g in gallery %}<div class="gtile" style="--art:url('{% region_art g %}')"><span>{% if g == 'villa' %}{% trans "Villas & pools" %}{% elif g == 'apartments' %}{% trans "Apartments & compounds" %}{% elif g == 'interior' %}{% trans "Move-in ready" %}{% elif g == 'alexandria' %}{% trans "Alexandria" %}{% elif g == 'luxor' %}{% trans "Upper Egypt" %}{% else %}{% trans "Red Sea" %}{% endif %}</span></div>{% endfor %}</div>
+
+{% endif %}
+{% if 'map' not in SITE_CONF.home_hidden %}<h2 style="margin-top:26px">🗺 {% trans "Find homes on the map" %}</h2>
+{% include "listings/_egypt_map.html" with points=map_points %}{% endif %}
+{% if 'destinations' not in SITE_CONF.home_hidden %}<h2 style="margin-top:26px">{% trans "Explore Egypt" %}</h2>
+<div class="regions">{% for k in region_keys %}<a class="region" href="{% url 'listings:browse' %}?region={{ k }}" style="--art:url('{% region_art k %}')"><span><b>{{ k|region_short }}</b><small>{% trans "Homes for sale & developers" %} →</small></span></a>{% endfor %}</div>
+
+{% endif %}
+{% if 'trust' not in SITE_CONF.home_hidden %}<h2 style="margin-top:26px">🔒 {% trans "Safe to use" %}</h2>{% include "core/_trust.html" %}{% endif %}
+{% if 'modules' not in SITE_CONF.home_hidden %}<h2 style="margin-top:20px">{% trans "One platform, built module by module" %}</h2>
+<div class="features">
+  {% for m in PMS_MODULES %}
+  <div class="card feature"><div class="ic">{% if m.key == 'manage' %}📊{% elif m.key == 'sell' %}🏷️{% elif m.key == 'maintain' %}🛠️{% else %}📍{% endif %}</div>
+    <h3>{{ m.label }}{% if not m.live %}<span class="badge-soon">{% trans "coming soon" %}</span>{% endif %}</h3>
+    <p class="t2 small" style="margin:0">{{ m.blurb }}</p></div>
+  {% endfor %}
+</div>
+
+<div class="features">
+  <div class="card feature"><div class="ic">💷</div><h3>{% trans "See every pound in your currency" %}</h3><p class="t2 small">{% trans "Record what each transfer really cost you in £, $ or €, and compare it with the market rate on the day." %}</p></div>
+  <div class="card feature"><div class="ic">🔔</div><h3>{% trans "Never miss an installment" %}</h3><p class="t2 small">{% trans "Email reminders before each payment is due, and while anything is overdue." %}</p></div>
+  <div class="card feature"><div class="ic">📁</div><h3>{% trans "All your paperwork in one place" %}</h3><p class="t2 small">{% trans "Contracts, receipts, plans and photos for every unit, with your own document types." %}</p></div>
+  <div class="card feature"><div class="ic">🏛️</div><h3>{% trans "Egyptian property tax, explained" %}</h3><p class="t2 small">{% trans "An estimate of the annual real-estate tax for each unit under the 2026 rules." %}</p></div>
+</div>
+
+{% endif %}
+{% if listed and 'listings' not in SITE_CONF.home_hidden %}
+<div class="row" style="margin-top:26px"><h2 style="margin:0">{% trans "Recently listed for sale" %}</h2><span class="sp"></span><a href="{% url 'listings:browse' %}">{% trans "See all" %} →</a></div>
+<div class="props" style="margin-top:12px">{% for p in listed %}{% include "listings/_card.html" %}{% endfor %}</div>
+{% endif %}
+{% endblock %}

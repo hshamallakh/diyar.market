@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Messages" %}{% endblock %}{% block mtitle %}{% trans "Messages" %}{% endblock %}
+{% block main %}
+<h1>💬 {% trans "Messages" %}</h1>
+<p class="t2 small" style="margin:2px 0 14px">{% trans "Conversations between buyers and owners. Everything here is kept as a permanent, time-stamped record that neither side can change or delete." %}</p>
+{% for r in rows %}<a class="card dl-row" href="{% url 'deals:thread' r.t.pk %}">
+  <div style="flex:1;min-width:0"><b class="clip" style="display:block">{{ r.t.property.listing_title|default:r.t.property.display_name }}</b>
+    <span class="small muted">{% if r.role == 'seller' %}{% trans "Buyer" %}{% else %}{% trans "Owner" %}{% endif %}: {{ r.other.display_name }} · {{ r.t.ref }}</span>
+    {% if r.last %}<div class="small t2 clip">{% if r.last.kind != 'text' %}<b>{{ r.last.get_kind_display }}</b> {% endif %}{{ r.last.body|truncatechars:90 }}</div>{% endif %}</div>
+  <div style="text-align:end">{% if r.agreed %}<span class="chip done">✓ {% trans "Agreed" %}</span>{% endif %}{% if r.unread %}<span class="dl-badge">{{ r.unread }}</span>{% endif %}
+    <div class="small muted">{{ r.t.last_at|date:"j M Y H:i" }}</div></div></a>
+{% empty %}<div class="card muted">{% trans "No conversations yet. When you message an owner from a listing — or a buyer messages you — it appears here." %}</div>{% endfor %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="card">
+<form class="row" method="get"><h2 style="margin:0">💬 {% trans "Feedback" %}{% if new_count %} <span class="pill overdue">{{ new_count }} {% trans "new" %}</span>{% endif %}</h2><span class="sp"></span>
+<select name="kind" data-autosubmit style="width:auto"><option value="">{% trans "All types" %}</option><option value="idea" {% if kind == 'idea' %}selected{% endif %}>{% trans "Feature request" %}</option><option value="bug" {% if kind == 'bug' %}selected{% endif %}>{% trans "Something isn't working" %}</option><option value="feedback" {% if kind == 'feedback' %}selected{% endif %}>{% trans "General feedback" %}</option></select>
+<select name="status" data-autosubmit style="width:auto"><option value="open" {% if st == 'open' %}selected{% endif %}>{% trans "Open" %}</option><option value="" {% if not st %}selected{% endif %}>{% trans "All" %}</option>{% for v,l in statuses %}<option value="{{ v }}" {% if st == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form>
+{% for f in rows %}<div class="fb-it">
+<div class="row"><span class="chip">{% if f.kind == 'idea' %}💡{% elif f.kind == 'bug' %}🐞{% else %}💬{% endif %} {{ f.get_kind_display }}</span><b style="flex:1">{{ f.title }}</b>{% if f.kind == 'idea' %}<span class="chip opt">▲ {{ f.n }}</span>{% endif %}<span class="pill fb-{{ f.status }}">{{ f.get_status_display }}</span></div>
+<div class="small muted">{{ f.user.email }} · {{ f.created|date:"j M Y H:i" }}{% if f.device %} · {{ f.device }}{% endif %}{% if f.page %} · <a href="{{ f.page }}">{{ f.page|truncatechars:50 }}</a>{% endif %}</div>
+<div class="small" style="margin:6px 0">{{ f.message|linebreaksbr }}</div>
+<form method="post" action="{% url 'siteadmin:feedback_reply' f.pk %}" class="row" style="align-items:flex-end">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<div style="width:160px">{{ f.form.status }}</div><div style="flex:1;min-width:220px">{{ f.form.reply }}</div><button class="btn sm primary">{% trans "Save & email reply" %}</button></form></div>
+{% empty %}<p class="muted" style="margin-top:12px">{% trans "Nothing here." %}</p>{% endfor %}
+</div>{% endblock %}

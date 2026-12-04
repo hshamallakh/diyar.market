@@ -1,0 +1,211 @@
+{% load i18n pms %}<!doctype html>
+<html lang="{{ lang }}" dir="{% if rtl %}rtl{% else %}ltr{% endif %}"><head><meta charset="utf-8">
+<title>{{ prop.listing_title|default:prop.display_name }} — {{ site }}</title>
+<style>
+{% if fonts.latin %}@font-face{font-family:"Jakarta";src:url("{{ fonts.latin }}") format("woff2");font-weight:400}{% endif %}{% if fonts.latin %}@font-face{font-family:"Jakarta";src:url("{{ fonts.latin }}") format("woff2");font-weight:700}{% endif %}
+{% if fonts.ar %}@font-face{font-family:"PlexAr";src:url("{{ fonts.ar }}") format("woff2");font-weight:400}{% endif %}
+{% if fonts.ar6 %}@font-face{font-family:"PlexAr";src:url("{{ fonts.ar6 }}") format("woff2");font-weight:700}{% endif %}
+@page{size:A4;margin:16mm 15mm 18mm;background:#fff url("{{ watermark }}") repeat;background-size:78mm auto;
+  @bottom-left{content:"{{ site }} · {{ prop.ref }}";font:8pt "Jakarta","PlexAr",sans-serif;color:#8a9798}
+  @bottom-right{content:counter(page) " / " counter(pages);font:8pt "Jakarta","PlexAr",sans-serif;color:#8a9798}}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@page back{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+:root{--ink:#173436;--muted:#5d6e6f;--line:#e2e7e7;--soft:#f4f1ea;--green:#0b6b5c;--gold:#d9a23b}
+*{box-sizing:border-box}
+html{font-family:"Jakarta","PlexAr","DejaVu Sans",sans-serif;color:var(--ink);font-size:10pt;line-height:1.5}
+[dir="rtl"]{font-family:"PlexAr","Jakarta","DejaVu Sans",sans-serif}
+body{margin:0}
+h1,h2,h3{margin:0;line-height:1.15}
+h2{font-size:19pt;font-weight:700;margin-bottom:3mm}
+h2 small{display:block;font-size:8.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5mm}
+[dir="rtl"] h2 small{letter-spacing:0}
+.num{direction:ltr;unicode-bidi:embed}
+.legend{font-size:8.5pt;color:var(--muted);margin:0 0 1mm}.legend i{display:inline-block;width:3mm;height:3mm;border-radius:.6mm;margin:0 1.5mm;vertical-align:-.3mm}
+.donut{text-align:center;width:46mm}.donut div{font-size:8.5pt;color:var(--muted);margin-top:1mm}
+section{break-before:page}
+section.first{break-before:auto}
+
+/* cover */
+.cover{page:cover;position:relative;width:210mm;height:297mm;overflow:hidden;color:#fff;background:#173436}
+.cover .bg{position:absolute;top:0;left:0;width:210mm;height:297mm;object-fit:cover}
+.cover .shade{position:absolute;top:0;left:0;width:210mm;height:297mm;background:linear-gradient(180deg,rgba(10,30,32,.55) 0%,rgba(10,30,32,0) 22%,rgba(10,30,32,0) 38%,rgba(10,30,32,.78) 62%,rgba(10,30,32,.94) 100%)}
+.cover .brand{position:absolute;top:16mm;left:16mm;right:16mm;display:flex;justify-content:space-between;font-weight:700;font-size:13pt}
+.cover .brand i{font-style:normal;color:var(--gold)}
+.cover .brand span{font-size:8.5pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9;padding-top:1.5mm}
+.cover .txt{position:absolute;left:16mm;right:16mm;bottom:20mm}
+.cover .kicker{font-size:9pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+[dir="rtl"] .cover .kicker{letter-spacing:0}
+.cover h1{font-size:32pt;font-weight:800;margin:3mm 0 3mm;max-width:165mm}
+.cover .where{font-size:12pt;opacity:.92}
+.cover .bar{margin-top:9mm;font-size:0}
+.cover .pill{display:inline-block;vertical-align:top;margin:0 3mm 3mm 0;font-size:10pt;background:rgba(255,255,255,.14);border:.3mm solid rgba(255,255,255,.35);border-radius:3mm;padding:3mm 5mm}
+.cover .pill small{display:block;font-size:7.5pt;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.cover .pill b{font-size:12pt}
+[dir="rtl"] .cover .pill{margin:0 0 3mm 3mm}
+.cover .pill.price{background:var(--gold);border-color:var(--gold);color:#1d1a12}
+.cover .pill.price b{font-size:17pt}
+.cover .credit{position:absolute;right:16mm;top:24mm;font-size:7pt;opacity:.8}
+
+/* at a glance */
+.keys{display:table;width:100%;border-spacing:3mm 0;margin:5mm 0 7mm}
+.keys div{display:table-cell;background:var(--soft);border-radius:3mm;padding:5mm 3mm;text-align:center}
+.keys b{display:block;font-size:19pt;font-weight:800;color:var(--green)}
+.keys small{font-size:8.5pt;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.lead{font-size:11.5pt;line-height:1.6;white-space:pre-wrap;margin:0 0 6mm}
+.two{display:table;width:100%;table-layout:fixed}.two>div{display:table-cell;vertical-align:top;width:50%;padding-right:4mm}.two>div+div{padding-right:0;padding-left:4mm}
+[dir="rtl"] .two>div{padding-right:0;padding-left:4mm}[dir="rtl"] .two>div+div{padding-left:0;padding-right:4mm}
+table{width:100%;border-collapse:collapse}
+.facts td{padding:2.2mm 0;border-bottom:.25mm solid var(--line);vertical-align:top}
+.facts td:first-child{color:var(--muted);width:44%}
+.facts td:last-child{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:2mm;margin-top:2mm}
+.chips span{border:.3mm solid var(--line);border-radius:10mm;padding:1.2mm 3.5mm;font-size:9pt;background:#fff}
+.chips span::before{content:"✓ ";color:var(--green);font-weight:700}
+h3{font-size:11pt;margin:6mm 0 2mm;color:var(--green)}
+.quote{margin:0 0 5mm;padding:3mm 5mm;border-left:1mm solid var(--gold);background:rgba(244,241,234,.85);font-style:italic;white-space:pre-wrap}
+[dir="rtl"] .quote{border-left:0;border-right:1mm solid var(--gold)}
+.quote small{display:block;font-style:normal;font-size:8pt;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1mm}
+.hl{font-size:0;margin:0 0 4mm}
+.hl-it{display:inline-block;vertical-align:top;width:48.5%;margin:0 3% 3mm 0;font-size:9.5pt;background:rgba(255,255,255,.92);border:.3mm solid var(--line);border-radius:2.5mm;padding:3mm 4mm;break-inside:avoid}
+.hl-it:nth-child(2n){margin-right:0}
+[dir="rtl"] .hl-it{margin:0 0 3mm 3%}[dir="rtl"] .hl-it:nth-child(2n){margin-left:0}
+.hl-it b{display:block;color:var(--green);font-size:10.5pt}.hl-it span{color:var(--muted)}
+.cover .deal{display:inline-block;background:#c0392b;color:#fff;font-weight:800;font-size:11pt;padding:1.5mm 4mm;border-radius:1.5mm;margin-bottom:3mm}
+.dealbox{display:table;width:100%;background:#fdf1e6;border:.4mm solid #e7b98a;border-radius:3mm;padding:4mm 5mm;margin:0 0 6mm}
+.dealbox>*{display:table-cell;vertical-align:middle}.dealbox>b{font-size:24pt;color:#c0392b;width:32mm}
+.dealbox strong{display:block;font-size:12pt}.dealbox span{color:var(--muted)}
+.value td{font-size:11pt;padding:3mm 0}.value td:last-child{text-align:right}[dir="rtl"] .value td:last-child{text-align:left}
+.value tr.strong td{font-weight:800;color:var(--green)}
+
+/* gallery */
+.gal{font-size:0}
+.gal figure{display:inline-block;vertical-align:top;margin:0 0 4mm;width:48.5%;break-inside:avoid;font-size:10pt}
+.gal figure.l{margin-right:3%}[dir="rtl"] .gal figure.l{margin-right:0;margin-left:3%}
+.gal figure.wide{display:block;width:100%}
+.gal img{display:block;width:100%;height:68mm;object-fit:cover;border-radius:2.5mm}
+.gal figure.wide img{height:100mm}
+.gal figcaption{font-size:8.5pt;color:var(--muted);padding:1.2mm .5mm 0}
+.gal figcaption i{font-style:normal;color:#9a7a2a}
+
+/* plan */
+.planhead{display:table;width:100%;margin:2mm 0 6mm}.planhead>div{display:table-cell;vertical-align:middle}
+.planhead svg{flex:none}
+.big{padding:0 0 0 8mm}[dir="rtl"] .big{padding:0 8mm 0 0}.big div{margin-bottom:3mm}
+.big div{border-left:1.2mm solid var(--green);padding:1mm 0 1mm 4mm}
+[dir="rtl"] .big div{border-left:0;border-right:1.2mm solid var(--green);padding:1mm 4mm 1mm 0}
+.big div.out{border-color:var(--gold)}
+.big small{display:block;color:var(--muted);font-size:8.5pt}
+.big b{font-size:15pt}
+.chart{margin:2mm 0 6mm}
+.sched th{background:var(--ink);color:#fff;font-weight:600;font-size:8.5pt;text-align:start;padding:2mm 2.5mm}
+.sched td{padding:1.8mm 2.5mm;border-bottom:.25mm solid var(--line);font-size:9pt}
+.sched tr:nth-child(even) td{background:#fafaf7}
+.sched .r{text-align:end;white-space:nowrap}
+.note{font-size:8.5pt;color:var(--muted);margin-top:3mm}
+
+/* location & papers */
+.locbox{display:table;width:100%;background:var(--soft);border-radius:3mm;padding:5mm}.locbox>*{display:table-cell;vertical-align:top}.locbox>div{padding:0 0 0 6mm}[dir="rtl"] .locbox>div{padding:0 6mm 0 0}
+.locbox img{width:32mm;height:32mm;background:#fff;padding:1.5mm;border-radius:2mm}
+.ok{color:var(--green);font-weight:700}.warn{color:#b0561f;font-weight:700}
+
+/* back page */
+.back{page:back;position:relative;width:210mm;height:297mm;background:var(--ink);color:#fff;padding:30mm 20mm}
+.back h2{color:#fff;font-size:28pt}
+.back .gold{color:var(--gold)}
+.back .card{background:rgba(255,255,255,.07);border:.3mm solid rgba(255,255,255,.18);border-radius:4mm;padding:8mm;margin-top:10mm;display:table;width:100%}.back .card>*{display:table-cell;vertical-align:middle}.back .card>div{padding:0 0 0 8mm}[dir="rtl"] .back .card>div{padding:0 8mm 0 0}
+.back .card img{width:42mm;height:42mm;background:#fff;padding:2mm;border-radius:2mm}
+.back .card b{font-size:15pt}
+.back .line{font-size:12pt;margin-top:2mm}
+[dir="rtl"] .back .line,[dir="rtl"] .num{text-align:right}
+.back .small{font-size:8.5pt;opacity:.75;position:absolute;left:20mm;right:20mm;bottom:18mm;line-height:1.5}
+.back .brand{font-size:16pt;font-weight:800}.back .brand i{font-style:normal;color:var(--gold)}
+.screen{display:none}
+@media screen{body{background:#555}.cover,.back,section{background-color:#fff;width:210mm;margin:8mm auto;box-shadow:0 2mm 8mm #0006}section{padding:16mm 15mm;min-height:297mm}.cover{background:#173436}.back{background:var(--ink)}
+  .screen{display:block;position:sticky;top:0;z-index:5;background:#173436;color:#fff;padding:8px 14px;font:14px sans-serif;text-align:center}.screen a,.screen button{color:#fff;margin:0 8px}}
+</style></head>
+<body>
+{% if screen %}<div class="screen">{{ screen }}</div>{% endif %}
+
+<div class="cover" dir="ltr">
+  {% if cover.src %}<img class="bg" src="{{ cover.src }}" alt="">{% endif %}<div class="shade"></div>
+  <div class="brand"{% if rtl %} style="flex-direction:row-reverse"{% endif %}><div>{% if rtl %}ديار<i>.ماركت</i>{% else %}Diyar<i>.market</i>{% endif %}</div><span>{% trans "Property for sale" %} · <span class="num">{{ prop.ref }}</span></span></div>
+  {% if cover.credit %}<div class="credit">{{ cover.credit }}</div>{% endif %}
+  <div class="txt" dir="{% if rtl %}rtl{% else %}ltr{% endif %}"{% if rtl %} style="text-align:right"{% endif %}>
+    <div class="kicker" dir="{{ title_dir }}">{% if prop.development %}{{ prop.development }}{% else %}{{ prop.region|region_short }}{% endif %}</div>
+    <h1 dir="{{ title_dir }}">{{ prop.listing_title|default:prop.display_name }}</h1>
+    <div class="where">{% if prop.city %}{{ prop.city }} · {% endif %}{{ prop.region|region_short }}{% if prop.developer %} · {{ prop.developer }}{% endif %}</div>
+    {% if deal %}<div class="deal">−{{ deal.pct }}% · {% trans "Reduced price" %}</div>{% endif %}
+    <div class="bar">
+      {% if v %}<div class="pill price"><small>{% trans "Asking price" %}{% if prop.negotiable %} · {% trans "Open to offers" %}{% endif %}</small><b class="num">{{ price_fmt }}</b></div>
+      {% elif prop.contract_value %}<div class="pill price"><small>{% trans "Contract value" %}</small><b class="num">{{ prop.contract_value|egp }}</b></div>{% endif %}
+      {% for k, val in key|slice:":3" %}<div class="pill"><small>{{ k }}</small><b>{{ val }}</b></div>{% endfor %}
+    </div>
+  </div>
+</div>
+
+<section class="first">
+  <h2><small>{% trans "At a glance" %}</small>{% trans "The home" %}</h2>
+  {% if key %}<div class="keys">{% for k, val in key %}<div><b>{{ val }}</b><small>{{ k }}</small></div>{% endfor %}</div>{% endif %}
+  {% if note %}<h3>{% trans "About this home" %}</h3>{% for para in note %}<p class="lead">{{ para }}</p>{% endfor %}{% endif %}
+  {% if prop.listing_description %}<blockquote class="quote"><small>{% trans "In the owner's words" %}</small>{{ prop.listing_description }}</blockquote>{% endif %}
+  {% if highlights %}<h3>{% trans "Why this home" %}</h3><div class="hl">{% for h in highlights %}<div class="hl-it"><b>✓ {{ h.t }}</b>{% if h.x %}<span>{{ h.x }}</span>{% endif %}</div>{% endfor %}</div>{% endif %}
+  <div class="two">
+    <div><h3>{% trans "Details" %}</h3><table class="facts">{% for k, val in more %}<tr><td>{{ k }}</td><td>{{ val }}</td></tr>{% endfor %}</table></div>
+    <div>{% if amenities %}<h3>{% trans "What you get" %}</h3><div class="chips">{% for a in amenities %}<span>{{ a|tr }}</span>{% endfor %}</div>{% endif %}
+      {% if units|length > 1 %}<h3>{% trans "Units" %}</h3><table class="facts">{% for u in units %}<tr><td>{{ u.unit_type|tr|default:u }}</td><td>{% if u.bedrooms %}{{ u.bedrooms }} {% trans "bed" %} · {% endif %}{% if u.size %}{{ u.size|floatformat:0 }} m²{% endif %}</td></tr>{% endfor %}</table>{% endif %}
+      {% if prop.listing_notes %}<h3>{% trans "Notes from the owner" %}</h3><p style="white-space:pre-wrap;margin:0">{{ prop.listing_notes }}</p>{% endif %}</div>
+  </div>
+</section>
+
+{% if gallery %}<section>
+  <h2><small>{% trans "Photos" %}</small>{% trans "Take a look inside" %}</h2>
+  <div class="gal">{% for ph in gallery %}<figure class="{% if ph.wide %}wide{% elif ph.left %}l{% endif %}"><img src="{{ ph.src }}" alt="">{% if ph.caption or ph.credit %}<figcaption>{{ ph.caption }}{% if ph.credit %}{% if ph.caption %} · {% endif %}<i>{{ ph.credit }}</i>{% endif %}</figcaption>{% endif %}</figure>{% endfor %}</div>
+</section>{% endif %}
+
+{% if value_rows %}<section>
+  <h2><small>{% trans "Price & value" %}</small>{% trans "What it costs you" %}</h2>
+  {% if deal %}<div class="dealbox"><b>−{{ deal.pct }}%</b><div><strong>{% trans "Reduced price" %}</strong><span>{% blocktrans with amt=deal.save|egp %}The owner has lowered the price by {{ amt }}.{% endblocktrans %}</span></div></div>{% endif %}
+  <table class="facts value">{% for k, val, strong in value_rows %}<tr{% if strong %} class="strong"{% endif %}><td>{{ k }}</td><td class="num">{{ val }}</td></tr>{% endfor %}</table>
+  <p class="note">{% trans "The asking price is paid to the owner. Installments still due under the developer's plan are paid to the developer as they fall due." %}</p>
+</section>{% endif %}
+
+{% if plan %}<section>
+  <h2><small>{% trans "Payment plan" %}</small>{% trans "How you pay" %}</h2>
+  <div class="planhead"><div class="donut">{{ plan.donut }}<div>{% trans "already paid" %}</div></div>
+    <div class="big">
+      <div><small>{% trans "Already paid by the owner" %}</small><b class="num">{{ plan.s.paid|egp }}</b></div>
+      <div class="out"><small>{% trans "Still to pay the developer (you take this over)" %}</small><b class="num">{{ plan.s.out|egp }}</b></div>
+      {% if plan.facts.installment %}<div><small>{% trans "Next installment" %}</small><b class="num">{{ plan.facts.installment|egp }}</b>{% if plan.facts.frequency %} <span style="color:var(--muted)">· {% trans plan.facts.frequency %}</span>{% endif %}</div>{% endif %}
+      {% if plan.facts.last_due %}<div><small>{% trans "Last payment" %}</small><b>{{ plan.facts.last_due|date:"M Y" }}</b></div>{% endif %}
+    </div></div>
+  {% if plan.chart %}<h3>{% trans "Payments per year" %}</h3><div class="legend"><i style="background:#0b6b5c"></i>{% trans "Paid" %} <i style="background:#d9a23b"></i>{% trans "Still to pay" %}</div><div class="chart" dir="ltr">{{ plan.chart }}</div>{% endif %}
+  {% if plan.next %}<h3>{% trans "Coming payments" %}</h3><table class="sched"><thead><tr><th>{% trans "Due date" %}</th><th>{% trans "Item" %}</th><th class="r">{% trans "Amount" %}</th></tr></thead><tbody>
+  {% for r in plan.next %}<tr><td class="num">{{ r.due_date|date:"j M Y"|default:"—" }}</td><td>{{ r.label }}</td><td class="r num">{{ r.remaining|egp }}</td></tr>{% endfor %}</tbody></table>
+  {% if plan.more %}<p class="note">{% blocktrans count n=plan.more %}…and {{ n }} more payment.{% plural %}…and {{ n }} more payments.{% endblocktrans %}</p>{% endif %}{% endif %}
+  <p class="note">{% trans "From the developer's payment plan as recorded by the owner. Check the figures with the developer before you sign." %}</p>
+</section>{% endif %}
+
+<section>
+  <h2><small>{% trans "Location & papers" %}</small>{% trans "Where it is" %}</h2>
+  <div class="locbox">{% if maps_qr %}<img src="{{ maps_qr }}" alt="">{% endif %}
+    <div><b style="font-size:12pt">{% if prop.city %}{{ prop.city }} · {% endif %}{{ prop.region|region_short }}</b>
+      {% if prop.address %}<div>{{ prop.address }}</div>{% endif %}{% if prop.development %}<div>{{ prop.development }}{% if prop.developer %} — {{ prop.developer }}{% endif %}</div>{% endif %}
+      {% if maps_qr %}<p class="note">{% trans "Scan to open the exact location in Google Maps." %}</p>{% endif %}</div></div>
+  {% if legal %}<h3>{% trans "Papers & legal status" %}</h3><table class="facts">
+    {% if prop.title_type %}<tr><td>{% trans "Ownership papers" %}</td><td>{{ prop.get_title_type_display }}</td></tr>{% endif %}
+    <tr><td>{% trans "Mortgage or loan" %}</td><td>{% if prop.mortgaged %}<span class="warn">{% trans "Yes" %}</span>{% if prop.mortgage_note %} — {{ prop.mortgage_note }}{% endif %}{% else %}<span class="ok">✓ {% trans "None declared" %}</span>{% endif %}</td></tr>
+    <tr><td>{% trans "Court case or dispute" %}</td><td>{% if prop.disputes %}<span class="warn">{% trans "Yes" %}</span>{% else %}<span class="ok">✓ {% trans "None declared" %}</span>{% endif %}</td></tr></table>
+    <p class="note">{% trans "As declared by the owner. Ask an approved solicitor to check the papers before you pay anything." %}</p>{% endif %}
+</section>
+
+<div class="back" dir="{% if rtl %}rtl{% else %}ltr{% endif %}">
+  <div class="brand">{% if rtl %}ديار<i>.ماركت</i>{% else %}Diyar<i>.market</i>{% endif %}</div>
+  <h2 style="margin-top:30mm">{% trans "Interested in this home?" %}<br><span class="gold">{% trans "Let's talk." %}</span></h2>
+  <div class="card">{% if link_qr %}<img src="{{ link_qr }}" alt="">{% endif %}
+    <div>{% if contact %}<b>{{ contact.name }}</b>{% if contact.phone %}<div class="line num">📞 {{ contact.phone }}</div>{% endif %}{% if contact.email %}<div class="line">✉ {{ contact.email }}</div>{% endif %}
+      {% else %}<b>{% trans "Contact the owner on Diyar.market" %}</b>{% endif %}
+      {% if link %}<div class="line" style="font-size:9pt;opacity:.85;word-break:break-all">{{ link }}</div><div class="line" style="font-size:9pt;opacity:.85">{% trans "Scan for all the photos, the map and to message the owner." %}</div>{% endif %}</div></div>
+  <div class="small">{% trans "Reference" %} <span class="num">{{ prop.ref }}</span> · {{ today|date:"j M Y" }}<br>
+    {% trans "Prices, dates and details are provided by the owner and may change. This booklet is not a contract or legal advice." %}</div>
+</div>
+</body></html>

@@ -1,0 +1,73 @@
+{% extends "base.html" %}{% load static i18n pms %}
+{% block title %}{% trans "Manage, maintain and sell your property in Egypt" %}{% endblock %}
+{% block head %}{% if 'map' not in SITE_CONF.home_hidden %}{% include "listings/_egypt_map_assets.html" with part="head" %}{% endif %}{% endblock %}
+{% block scripts %}{% if 'map' not in SITE_CONF.home_hidden %}{% include "listings/_egypt_map_assets.html" with part="scripts" %}{% endif %}{% endblock %}
+{% block main %}
+<section class="sx-hero" style="--art:url('{% region_art 'hero' %}')">
+  <div class="sx-hero-in">
+    <p class="sx-eyebrow">{% trans "For owners and buyers of property in Egypt, wherever they live" %}</p>
+    <h1>{% if SITE_CONF.hero_title %}{{ SITE_CONF.hero_title }}{% else %}{% trans "Your home in Egypt," %} <em>{% trans "managed from anywhere." %}</em>{% endif %}</h1>
+    <p class="sx-sub">{% trans "North Coast · Red Sea · New Capital · East & West Cairo · Ain Sokhna · Alexandria · Upper Egypt" %}</p>
+    <form class="sx-search" method="get" action="{% url 'listings:browse' %}">
+      <div class="sx-row"><span class="sx-lbl">{% trans "Where" %}</span><div class="sxchips">
+        <label class="sxchip"><input type="radio" name="region" value="" checked><span>{% trans "All of Egypt" %}</span></label>
+        {% for k,l in regions %}<label class="sxchip"><input type="radio" name="region" value="{{ k }}"><span>{{ k|region_short }}</span></label>{% endfor %}</div></div>
+      <div class="sx-row"><span class="sx-lbl">{% trans "Type" %}</span><div class="sxchips">
+        <label class="sxchip"><input type="radio" name="type" value="" checked><span>{% trans "Any" %}</span></label>
+        {% for t in kinds %}<label class="sxchip"><input type="radio" name="type" value="{{ t }}"><span>{% trans t %}</span></label>{% endfor %}
+        <label class="sxchip"><input type="checkbox" name="deals" value="1"><span>🏷 {% trans "Discounted" %}</span></label></div></div>
+      <div class="sx-row sx-go"><input type="search" name="q" placeholder="{% trans 'Compound, city or keyword…' %}"><button class="btn primary">{% trans "Search homes for sale" %} →</button></div>
+    </form>
+  </div>
+</section>
+
+{% if featured and 'featured' not in SITE_CONF.home_hidden %}
+<section class="sx-sec">
+  <div class="sx-head"><span class="sx-kicker">{% trans "Featured" %}</span><h2>{% trans "Hand-picked this week" %}</h2></div>
+  <a class="sx-feature" href="{% url 'listings:detail' featured.public_id %}" style="--art:url('{% if featured.cover_photo %}{% url 'listings:photo' featured.cover_photo.pk %}{% else %}{% region_art featured.art_slot %}{% endif %}')">
+    <div><span class="tag">✓ {% trans "Verified seller" %}</span>
+      <h3>{{ featured.listing_title|default:featured.display_name }}</h3><p>📍 {% if featured.city %}{{ featured.city }}, {% endif %}{{ featured.region|region_short }}</p>
+      <p class="sx-price"><small>{% trans "Asking" %}</small> <b class="num">{{ featured.v.sym }}{{ featured.v.price_foreign|floatformat:"0g" }}</b>{% if featured.v.discount %} <span class="badge-disc">🏷 −{{ featured.v.discount_pct|floatformat:"-1" }}%</span>{% endif %}</p></div></a>
+</section>
+{% endif %}
+
+{% if listed and 'listings' not in SITE_CONF.home_hidden %}
+<section class="sx-sec">
+  <div class="sx-head row"><div><span class="sx-kicker">{% trans "For sale" %}</span><h2>{% trans "Recently listed" %}</h2></div><span class="sp"></span>
+    <nav class="sx-tabs"><a class="on" href="{% url 'listings:browse' %}">{% trans "All" %}</a><a href="{% url 'listings:browse' %}?type=Apartment">{% trans "Apartments" %}</a><a href="{% url 'listings:browse' %}?type=Villa">{% trans "Villas" %}</a><a href="{% url 'listings:browse' %}?deals=1">{% trans "Deals" %}</a></nav></div>
+  <div class="props">{% for p in listed %}{% include "listings/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if 'steps' not in SITE_CONF.home_hidden %}<section class="sx-sec sx-steps">
+  <div class="sx-head"><span class="sx-kicker">{% trans "How it works" %}</span><h2>{% trans "Three steps to peace of mind" %}</h2></div>
+  <div class="sx-grid3">
+    <div><b class="sx-num">01</b><h3>{% trans "Add your property" %}</h3><p>{% trans "Unit, payment plan, contract and contacts — or import them from the offline app." %}</p></div>
+    <div><b class="sx-num">02</b><h3>{% trans "Track every payment" %}</h3><p>{% trans "Reminders before each installment, and what it really cost you in £, € or $." %}</p></div>
+    <div><b class="sx-num">03</b><h3>{% trans "Sell with confidence" %}</h3><p>{% trans "A verified listing priced to protect your money's value, with approved solicitors." %}</p></div>
+  </div>
+</section>{% endif %}
+
+{% if 'map' not in SITE_CONF.home_hidden %}<section class="sx-sec"><h2>🗺 {% trans "Find homes on the map" %}</h2>
+  {% include "listings/_egypt_map.html" with points=map_points %}</section>{% endif %}
+{% if 'destinations' not in SITE_CONF.home_hidden %}<section class="sx-sec">
+  <div class="sx-head"><span class="sx-kicker">{% trans "Destinations" %}</span><h2>{% trans "Explore Egypt" %}</h2></div>
+  <div class="sx-dest">{% for k in region_keys %}<a href="{% url 'listings:browse' %}?region={{ k }}" style="--art:url('{% region_art k %}')"><small>{{ forloop.counter|stringformat:"02d" }} / {{ region_keys|length|stringformat:"02d" }}</small><b>{{ k|region_short }}</b><span>{% trans "Homes & developers" %} →</span></a>{% endfor %}</div>
+</section>{% endif %}
+
+{% if 'trust' not in SITE_CONF.home_hidden %}<section class="sx-sec"><h2>🔒 {% trans "Safe to use" %}</h2>{% include "core/_trust.html" %}</section>{% endif %}
+{% if 'cta' not in SITE_CONF.home_hidden %}<section class="sx-band" style="--art:url('{% region_art 'interior' %}')">
+  <div><span class="sx-kicker">{% trans "Free for owners" %}</span><h2>{% trans "Everything about your unit, in one private place." %}</h2>
+    <p>{% trans "Contracts, receipts, plans and photos. Property-tax estimates. Two-factor sign-in." %}</p>
+    {% if user.is_authenticated %}<a class="btn primary" href="{% url 'properties:dashboard' %}">{% trans "Go to my dashboard" %} →</a>{% else %}<a class="btn primary" href="{% url 'account_signup' %}">{% trans "Create a free account" %} →</a>{% endif %}</div>
+</section>{% endif %}
+
+{% if 'guides' not in SITE_CONF.home_hidden %}<section class="sx-sec">
+  <div class="sx-head"><span class="sx-kicker">{% trans "Before you buy" %}</span><h2>{% trans "Guides & trusted help" %}</h2></div>
+  <ol class="sx-list">
+    <li><a href="{% url 'guide:index' %}"><b>01</b><span>{% trans "Developers guide — who builds where, with their projects and contacts" %}</span>→</a></li>
+    <li><a href="{% url 'legal:index' %}"><b>02</b><span>{% trans "Approved solicitors — reviews, contract checks and authentication" %}</span>→</a></li>
+    <li><a href="{% url 'listings:browse' %}?deals=1"><b>03</b><span>{% trans "Discounted listings — owners selling below their protected value" %}</span>→</a></li>
+  </ol>
+</section>{% endif %}
+{% endblock %}

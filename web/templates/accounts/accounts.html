@@ -1,0 +1,4 @@
+{% extends "accounts/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="card"><h2>{% trans "Bank accounts" %}</h2><p class="small t2">{% trans "Nicknames for the accounts you pay from (e.g. HSBC Current ••1234) — no full account numbers needed." %}</p>
+{% for a in items %}<form method="post" class="doc">{% csrf_token %}<div class="nm">🏦 {{ a.name }}</div><button class="btn sm danger" name="delete" value="{{ a.pk }}">✕</button></form>{% empty %}<p class="muted">{% trans "No accounts yet." %}</p>{% endfor %}
+<form method="post" class="row" style="margin-top:10px">{% csrf_token %}<input name="name" placeholder="{% trans 'e.g. HSBC Current ••1234' %}" style="flex:1"><button class="btn primary">{% trans "Add" %}</button></form></div>{% endblock %}

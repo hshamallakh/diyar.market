@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Property tax calculator" %}{% endblock %}
+{% block main %}<h1>{% trans "Egyptian property tax calculator" %}</h1>
+<div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin-top:12px">
+<div class="card"><form method="get" class="stack">
+<div class="field"><label>{% trans "Market value of the unit (E£)" %}</label><input name="mv" value="{{ mv }}" inputmode="decimal" placeholder="7,000,000"></div>
+<div class="field"><label>{% trans "Use" %}</label><select name="use"><option value="res">{% trans "Residential" %}</option><option value="non" {% if get.use == 'non' %}selected{% endif %}>{% trans "Non-residential" %}</option></select></div>
+<label class="chk"><input type="checkbox" name="primary" value="1" {% if get.primary %}checked{% endif %}> {% trans "This is my family's primary residence (only one unit can be exempt)" %}</label>
+<label class="chk"><input type="checkbox" name="ontime" value="1" {% if get.ontime != '0' %}checked{% endif %}> {% trans "Return filed correctly and on time (25% / 10% discount)" %}</label><input type="hidden" name="ontime" value="0">
+<button class="btn primary">{% trans "Calculate" %}</button></form>
+{% with c=res %}{% include "properties/_taxsteps.html" %}{% endwith %}</div>
+<div class="stack"><div class="card"><h2>{% trans "Your properties" %}</h2><div class="tblwrap"><table class="tbl num"><thead><tr><th>{% trans "Unit" %}</th><th class="r">{% trans "Market value" %}</th><th class="r">{% trans "Annual tax (est.)" %}</th><th>{% trans "Status" %}</th></tr></thead>
+{% for p, t in rows %}{% for c in t.rows %}<tr><td><a href="{% url 'properties:tab' p.pk 'tax' %}">{{ p.display_name }} — {{ c.unit }}</a></td><td class="r">{{ c.market_value|egp }}{% if c.estimated %}*{% endif %}</td><td class="r"><b>{% money c.annual %}</b></td><td>{% if t.due %}<span class="pill overdue">{% trans "Payable" %}</span>{% else %}<span class="pill partial">{% trans "From handover" %}</span>{% endif %}</td></tr>{% endfor %}{% endfor %}</table></div>
+<p class="small muted">* {% trans "Estimated from the contract price. The Tax Authority uses its own valuation." %}</p></div>
+<div class="card small"><h2>{% trans "How the tax is calculated" %}</h2><ol style="line-height:1.7;margin:0;padding-inline-start:18px">
+<li>{% trans "Capital value = 60% of market value; annual rental value = 3% of the capital value." %}</li>
+<li>{% trans "Deduct 30% for maintenance (residential) or 32% (non-residential)." %}</li>
+<li>{% trans "Deduct E£100,000 only for your family's one primary residence. Second homes get no exemption." %}</li>
+<li>{% trans "Tax = 10% of the rest; filing a correct return on time gives a 25% discount (10% non-residential)." %}</li>
+<li>{% trans "The tax is annual, paid in two instalments (end of June and end of December). Properties are re-valued every 5 years." %}</li>
+<li>{% trans "Only units that are ready for use are taxed — not units under construction." %}</li></ol>
+<p class="muted">{% trans "Law 196 of 2008 as amended in 2026." %} <a href="https://mof.gov.eg/en/media/learn-more/news-2" target="_blank" rel="noopener">{% trans "Ministry of Finance guide" %}</a>. {% trans "An estimate, not tax advice." %}</p></div></div></div>
+{% endblock %}

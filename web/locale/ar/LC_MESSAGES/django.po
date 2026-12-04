@@ -1,0 +1,7547 @@
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "%(d)s days overdue"
+msgstr "متأخر %(d)s يومًا"
+
+msgid "%(n)s file(s) uploaded."
+msgstr "تم رفع %(n)s ملف."
+
+msgid "%(n)s payments added."
+msgstr "تمت إضافة %(n)s دفعة."
+
+msgid "%(n)s payments imported."
+msgstr "تم استيراد %(n)s دفعة."
+
+msgid "%(n)s payments updated."
+msgstr "تم تحديث %(n)s دفعة."
+
+msgid "%(n)s photo(s) added."
+msgstr "تمت إضافة %(n)s صورة."
+
+msgid "%(n)s photo(s) deleted."
+msgstr "تم حذف %(n)s صورة."
+
+msgid "%(n)s receipt(s) attached."
+msgstr "تم إرفاق %(n)s إيصال."
+
+msgid "%(p)s properties and %(d)s files."
+msgstr "%(p)s عقار و%(d)s ملف."
+
+msgid "1 bedroom"
+msgstr "غرفة نوم واحدة"
+
+msgid "2 bedrooms"
+msgstr "غرفتا نوم"
+
+msgid "3 bedrooms"
+msgstr "3 غرف نوم"
+
+msgid "3% of capital value"
+msgstr "3% من القيمة الرأسمالية"
+
+msgid "4 bedrooms"
+msgstr "4 غرف نوم"
+
+msgid "5+ bedrooms"
+msgstr "5 غرف نوم أو أكثر"
+
+msgid "60% of market value"
+msgstr "60% من القيمة السوقية"
+
+msgid "About this property"
+msgstr "عن هذا العقار"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Add a property"
+msgstr "إضافة عقار"
+
+msgid "Add contact"
+msgstr "إضافة جهة اتصال"
+
+msgid "Add location"
+msgstr "إضافة الموقع"
+
+msgid "Add payment"
+msgstr "إضافة دفعة"
+
+msgid "Add photos"
+msgstr "إضافة صور"
+
+msgid "Add photos in the Photos tab first."
+msgstr "أضف الصور من تبويب الصور أولًا."
+
+msgid "Add row"
+msgstr "إضافة صف"
+
+msgid "Add the full price"
+msgstr "أضف السعر الكامل"
+
+msgid "Add to the current plan"
+msgstr "إضافة إلى الخطة الحالية"
+
+msgid "Add type"
+msgstr "إضافة نوع"
+
+msgid "Add unit"
+msgstr "إضافة وحدة"
+
+msgid "Let's add your first property"
+msgstr "أضف عقارك الأول"
+
+msgid "Added “%(n)s”."
+msgstr "تمت إضافة «%(n)s»."
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid ""
+"After your password we email you a one-time code. Used when no authenticator"
+" app or passkey is set up."
+msgstr ""
+"بعد كلمة المرور نرسل لك رمزًا لمرة واحدة بالبريد الإلكتروني. يُستخدم عند عدم"
+" إعداد تطبيق مصادقة أو مفتاح مرور."
+
+msgid "All paid"
+msgstr "مدفوع بالكامل"
+
+msgid "All payments"
+msgstr "كل الدفعات"
+
+msgid "All payments, start to finish"
+msgstr "كل الدفعات من البداية للنهاية"
+
+msgid "All properties"
+msgstr "كل العقارات"
+
+msgid "All properties for sale"
+msgstr "كل العقارات المعروضة للبيع"
+
+msgid "All statuses"
+msgstr "كل الحالات"
+
+msgid "All years"
+msgstr "كل السنوات"
+
+msgid "All your paperwork in one place"
+msgstr "كل أوراقك في مكان واحد"
+
+msgid "Amount (E£)"
+msgstr "المبلغ (ج.م)"
+
+msgid "Amount each (E£)"
+msgstr "مبلغ كل دفعة (ج.م)"
+
+msgid "Amounts are entered in E£ and shown in your display currency."
+msgstr "تُدخل المبالغ بالجنيه المصري وتُعرض بعملة العرض التي اخترتها."
+
+msgid ""
+"An estimate of the annual real-estate tax for each unit under the 2026 "
+"rules."
+msgstr "تقدير للضريبة العقارية السنوية لكل وحدة وفق قواعد 2026."
+
+msgid "An estimate, not tax advice."
+msgstr "تقدير وليس استشارة ضريبية."
+
+msgid "Annual rental value"
+msgstr "القيمة الإيجارية السنوية"
+
+msgid "Annual tax"
+msgstr "الضريبة السنوية"
+
+msgid "Annual tax (est.)"
+msgstr "الضريبة السنوية (تقديرية)"
+
+msgid "Area insights"
+msgstr "معلومات المنطقة"
+
+msgid "Area, compound or title…"
+msgstr "المنطقة أو الكمبوند أو العنوان…"
+
+msgid "Attach receipts (PDF or photos)"
+msgstr "إرفاق إيصالات (PDF أو صور)"
+
+msgid "Authenticator app or passkey"
+msgstr "تطبيق مصادقة أو مفتاح مرور"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Bank accounts"
+msgstr "الحسابات البنكية"
+
+msgid "Bank transfer"
+msgstr "تحويل بنكي"
+
+msgid "Banks / ATMs"
+msgstr "بنوك / ماكينات صرف"
+
+msgid "Basement"
+msgstr "البدروم"
+
+msgid "Bathrooms"
+msgstr "الحمامات"
+
+msgid "Bedrooms"
+msgstr "غرف النوم"
+
+msgid "Broker"
+msgstr "الوسيط"
+
+msgid "Browse properties for sale"
+msgstr "تصفح العقارات المعروضة للبيع"
+
+msgid "Calculate"
+msgstr "احسب"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Capital value"
+msgstr "القيمة الرأسمالية"
+
+msgid ""
+"Capital value = 60% of market value; annual rental value = 3% of the capital"
+" value."
+msgstr ""
+"القيمة الرأسمالية = 60% من القيمة السوقية؛ القيمة الإيجارية السنوية = 3% من "
+"القيمة الرأسمالية."
+
+msgid "Cash"
+msgstr "نقدًا"
+
+msgid "Chalet"
+msgstr "شاليه"
+
+msgid "Change password"
+msgstr "تغيير كلمة المرور"
+
+msgid "Cheque"
+msgstr "شيك"
+
+msgid "Choose at least one file (max %(mb)s MB each)."
+msgstr "اختر ملفًا واحدًا على الأقل (بحد أقصى %(mb)s ميجابايت لكل ملف)."
+
+msgid "Churches"
+msgstr "كنائس"
+
+msgid "Club"
+msgstr "النادي"
+
+msgid "Club / Parking"
+msgstr "نادي / جراج"
+
+msgid "Club membership"
+msgstr "عضوية النادي"
+
+msgid "Combine in %(d)s"
+msgstr "دمج في %(d)s"
+
+msgid "Combine on dashboard"
+msgstr "دمج في لوحة المتابعة"
+
+msgid ""
+"Coming next: a full online selling service — verified documents, photos and "
+"video tours, and Egyptian and European paperwork handled online, for a 1% "
+"commission."
+msgstr ""
+"قريبًا: خدمة بيع كاملة عبر الإنترنت — مستندات موثقة وصور وجولات فيديو، "
+"وإنهاء الأوراق المصرية والأوروبية أونلاين، بعمولة 1% فقط."
+
+msgid "Coming up"
+msgstr "قادمة"
+
+msgid "Coming up:"
+msgstr "قادمة:"
+
+msgid "Commission"
+msgstr "العمولة"
+
+msgid ""
+"Complete your profile (name, phone, country) before listing — buyers need a "
+"way to reach you."
+msgstr ""
+"أكمل ملفك الشخصي (الاسم، الهاتف، الدولة) قبل عرض العقار — يحتاج المشترون إلى"
+" وسيلة للتواصل معك."
+
+msgid ""
+"Add your name, phone and country so reminders reach you and buyers can get "
+"in touch."
+msgstr ""
+"أكمل ملفك الشخصي (الاسم، الهاتف، الدولة) ليتمكن المشترون من التواصل معك "
+"وتصلك التذكيرات."
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Completed — the annual tax applies."
+msgstr "مكتمل — تُستحق الضريبة السنوية."
+
+msgid "Construction"
+msgstr "الإنشاء"
+
+msgid "Construction & delivery date"
+msgstr "الإنشاء وموعد التسليم"
+
+msgid "Contact"
+msgstr "جهة اتصال"
+
+msgid "Contact the owner"
+msgstr "تواصل مع المالك"
+
+msgid "Contacts"
+msgstr "جهات الاتصال"
+
+msgid "Contacts saved."
+msgstr "تم حفظ جهات الاتصال."
+
+msgid "Contract"
+msgstr "العقد"
+
+msgid "Contract value"
+msgstr "قيمة العقد"
+
+msgid ""
+"Contracts, receipts, plans and photos for every unit, with your own document"
+" types."
+msgstr ""
+"العقود والإيصالات والمخططات والصور لكل وحدة، مع أنواع مستندات خاصة بك."
+
+msgid "Copied to %(n)s propert(ies)."
+msgstr "تم النسخ إلى %(n)s عقار."
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Copy details"
+msgstr "نسخ البيانات"
+
+msgid "Copy details to…"
+msgstr "نسخ البيانات إلى…"
+
+msgid ""
+"Copy from <b>%(n)s</b>. Each property keeps its own copy — changing one "
+"later never changes the others."
+msgstr ""
+"النسخ من <b>%(n)s</b>. كل عقار يحتفظ بنسخته — تعديل أحدها لاحقًا لا يغيّر "
+"الباقي."
+
+msgid ""
+"Copy the selected details? Existing values on the targets will be replaced."
+msgstr "نسخ البيانات المحددة؟ سيتم استبدال القيم الحالية في العقارات الهدف."
+
+msgid "Copy to"
+msgstr "نسخ إلى"
+
+msgid "Core & shell"
+msgstr "على الطوب (نصف تشطيب خارجي)"
+
+msgid "Correspondence"
+msgstr "المراسلات"
+
+msgid ""
+"Could not read that file — save it as .xlsx or .csv, or paste the rows "
+"instead."
+msgstr "تعذرت قراءة الملف — احفظه بصيغة xlsx أو csv، أو الصق الصفوف."
+
+msgid "Create a free account"
+msgstr "أنشئ حسابًا مجانيًا"
+
+msgid "Create free account"
+msgstr "حساب مجاني"
+
+msgid "Create property"
+msgstr "إنشاء العقار"
+
+msgid "Current owner(s)"
+msgstr "المالك الحالي"
+
+msgid "Current ownership"
+msgstr "الملكية الحالية"
+
+msgid "Dark"
+msgstr "داكن"
+
+msgid "Dashboard"
+msgstr "لوحة المتابعة"
+
+msgid "Date TBC"
+msgstr "التاريخ لم يُحدد"
+
+msgid "Date paid"
+msgstr "تاريخ الدفع"
+
+msgid "Deduct 30% for maintenance (residential) or 32% (non-residential)."
+msgstr "يُخصم 30% مقابل الصيانة (سكني) أو 32% (غير سكني)."
+
+msgid ""
+"Deduct E£100,000 only for your family's one primary residence. Second homes "
+"get no exemption."
+msgstr ""
+"يُخصم 100,000 جنيه فقط للمسكن الرئيسي الواحد للأسرة. لا إعفاء للمسكن الثاني."
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete account"
+msgstr "حذف الحساب"
+
+msgid "Delete my account"
+msgstr "حذف حسابي"
+
+msgid "Delete my current properties first"
+msgstr "احذف عقاراتي الحالية أولًا"
+
+msgid "Delete permanently"
+msgstr "حذف نهائي"
+
+msgid "Delete property"
+msgstr "حذف العقار"
+
+msgid "Delete selected"
+msgstr "حذف المحدد"
+
+msgid "Delete the selected payments?"
+msgstr "حذف الدفعات المحددة؟"
+
+msgid "Delete the selected photos?"
+msgstr "حذف الصور المحددة؟"
+
+msgid "Delete this document?"
+msgstr "حذف هذا المستند؟"
+
+msgid "Delete this payment and its receipts?"
+msgstr "حذف هذه الدفعة وإيصالاتها؟"
+
+msgid "Delete this receipt?"
+msgstr "حذف هذا الإيصال؟"
+
+msgid "Delete your account and all data permanently?"
+msgstr "حذف حسابك وكل بياناتك نهائيًا؟"
+
+msgid "Deleted."
+msgstr "تم الحذف."
+
+msgid "Deposit"
+msgstr "مقدم"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Developer & website"
+msgstr "المطور والموقع الإلكتروني"
+
+msgid "Developer website"
+msgstr "موقع المطور"
+
+msgid "Development"
+msgstr "المشروع"
+
+msgid "Direct from developer"
+msgstr "مباشرة من المطور"
+
+msgid "Display currency"
+msgstr "عملة العرض"
+
+msgid "Document deleted."
+msgstr "تم حذف المستند."
+
+msgid "Document type"
+msgstr "نوع المستند"
+
+msgid "Documents"
+msgstr "المستندات"
+
+msgid "Down payment"
+msgstr "دفعة مقدمة"
+
+msgid "Due"
+msgstr "مستحق"
+
+msgid "Due date"
+msgstr "تاريخ الاستحقاق"
+
+msgid "Due date not set"
+msgstr "تاريخ الاستحقاق غير محدد"
+
+msgid "Due within 30 days"
+msgstr "مستحق خلال 30 يومًا"
+
+msgid "Duplex"
+msgstr "دوبلكس"
+
+msgid "Each half-yearly instalment"
+msgstr "كل قسط نصف سنوي"
+
+msgid "Edit price, over & broker"
+msgstr "تعديل السعر والأوفر والوسيط"
+
+msgid "Egyptian property tax calculator"
+msgstr "حاسبة الضريبة العقارية المصرية"
+
+msgid "Egyptian property tax, explained"
+msgstr "الضريبة العقارية المصرية بوضوح"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Email addresses"
+msgstr "عناوين البريد الإلكتروني"
+
+msgid "Email code at sign-in"
+msgstr "رمز بالبريد عند تسجيل الدخول"
+
+msgid ""
+"Email reminders before each payment is due, and while anything is overdue."
+msgstr "تذكير بالبريد قبل موعد كل دفعة، وطالما هناك متأخرات."
+
+msgid ""
+"Estimated from the contract price. The Tax Authority uses its own valuation."
+msgstr "مقدّرة من سعر العقد. مصلحة الضرائب تعتمد تقديرها الخاص."
+
+msgid "Every 6 months"
+msgstr "كل 6 أشهر"
+
+msgid ""
+"Every cell saves as soon as you change it. Overdue rows are red, payments "
+"due within 30 days are orange."
+msgstr ""
+"كل خانة تُحفظ فور تعديلها. الصفوف المتأخرة باللون الأحمر، والمستحقة خلال 30 "
+"يومًا بالبرتقالي."
+
+msgid "Everything (ZIP: data, Excel and all files)"
+msgstr "كل شيء (ZIP: البيانات وExcel وكل الملفات)"
+
+msgid ""
+"Excel (.xlsx) or CSV, or paste rows copied from Excel. Each row needs a date"
+" and an amount; a description, a “paid” column (yes/no), a payment date and "
+"a paid amount are optional."
+msgstr ""
+"ملف Excel أو CSV، أو الصق صفوفًا من Excel. كل صف يحتاج تاريخًا ومبلغًا؛ "
+"الوصف وعمود «مدفوع» وتاريخ الدفع والمبلغ المدفوع اختيارية."
+
+msgid "Excel only"
+msgstr "Excel فقط"
+
+msgid "Export file (.json or .zip)"
+msgstr "ملف التصدير (.json أو .zip)"
+
+msgid "Export your data"
+msgstr "تصدير بياناتك"
+
+msgid "E£ due"
+msgstr "المستحق (ج.م)"
+
+msgid "E£ paid"
+msgstr "المدفوع (ج.م)"
+
+msgid "E£ per £1 (your rate)"
+msgstr "جنيه لكل إسترليني (سعرك)"
+
+msgid "Fees / Commission"
+msgstr "رسوم / عمولة"
+
+msgid "File (.xlsx, .csv)"
+msgstr "ملف (xlsx، csv)"
+
+msgid "Files (pictures, PDFs and office documents)"
+msgstr "الملفات (أي نوع)"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Final contract"
+msgstr "عقد نهائي"
+
+msgid "Finishing"
+msgstr "التشطيب"
+
+msgid "First"
+msgstr "الأول"
+
+msgid "First due date"
+msgstr "تاريخ أول استحقاق"
+
+msgid "Floor & flat number not set"
+msgstr "لم يُحدد الدور ورقم الشقة"
+
+msgid "Floor plan"
+msgstr "مخطط الدور"
+
+msgid "For sale"
+msgstr "للبيع"
+
+msgid "Frequency"
+msgstr "التكرار"
+
+msgid "From handover"
+msgstr "بعد الاستلام"
+
+msgid "Full price"
+msgstr "السعر الكامل"
+
+msgid "Fully finished"
+msgstr "تشطيب كامل"
+
+msgid "Fully furnished"
+msgstr "مفروش بالكامل"
+
+msgid "Garden"
+msgstr "حديقة"
+
+msgid "Generate and add"
+msgstr "إنشاء وإضافة"
+
+msgid "Generate payments"
+msgstr "إنشاء الدفعات"
+
+msgid ""
+"Generate the deposit (one-off), then the installments, then any yearly "
+"payments as a separate series."
+msgstr ""
+"أنشئ المقدم (مرة واحدة)، ثم الأقساط، ثم الدفعات السنوية كسلسلة منفصلة."
+
+msgid "Go to my dashboard"
+msgstr "اذهب إلى لوحتي"
+
+msgid "Google Maps link or coordinates"
+msgstr "رابط خرائط جوجل أو الإحداثيات"
+
+msgid "Ground"
+msgstr "الأرضي"
+
+msgid "Gyms"
+msgstr "صالات رياضية"
+
+msgid "Handover documents"
+msgstr "مستندات الاستلام"
+
+msgid "Hello %(n)s,"
+msgstr "مرحبًا %(n)s،"
+
+msgid "Hospitals"
+msgstr "مستشفيات"
+
+msgid "How it was paid"
+msgstr "طريقة الدفع"
+
+msgid "How the tax is calculated"
+msgstr "طريقة حساب الضريبة"
+
+msgid "ID / ownership papers"
+msgstr "الهوية / أوراق الملكية"
+
+msgid "Import"
+msgstr "استيراد"
+
+msgid "Import from the offline app"
+msgstr "استيراد من التطبيق غير المتصل"
+
+msgid "Import plan"
+msgstr "استيراد الخطة"
+
+msgid "Imported %(p)s properties, %(n)s payments and %(d)s files."
+msgstr "تم استيراد %(p)s عقار و%(n)s دفعة و%(d)s ملف."
+
+msgid "Included"
+msgstr "مشمول"
+
+msgid "Included options (club, parking, features)"
+msgstr "المزايا المشمولة (النادي، الجراج، المزايا)"
+
+msgid "Installment"
+msgstr "قسط"
+
+msgid "Item"
+msgstr "البند"
+
+msgid ""
+"Language, display currency and theme. Amounts are always entered in E£."
+msgstr "اللغة وعملة العرض والمظهر. تُدخل المبالغ دائمًا بالجنيه المصري."
+
+msgid "Law 196 of 2008 as amended in 2026."
+msgstr "القانون 196 لسنة 2008 وتعديلاته في 2026."
+
+msgid "Layout plan"
+msgstr "مخطط الوحدة"
+
+msgid "Leave empty to use the latest market rate."
+msgstr "اتركه فارغًا لاستخدام أحدث سعر للسوق."
+
+msgid "Less exemption threshold"
+msgstr "ناقص حد الإعفاء"
+
+msgid "Less maintenance"
+msgstr "ناقص مصاريف الصيانة"
+
+msgid "Less on-time return discount"
+msgstr "ناقص خصم تقديم الإقرار في موعده"
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "Light / dark theme"
+msgstr "المظهر الفاتح / الداكن"
+
+msgid ""
+"List a property for sale and reach Egyptians living in Europe and the USA."
+msgstr "اعرض عقارك للبيع وتواصل مع المصريين المقيمين في أوروبا وأمريكا."
+
+msgid "Listed directly by their owners. Contact the owner from each listing."
+msgstr "معروضة مباشرة من ملاكها. تواصل مع المالك من صفحة كل عقار."
+
+msgid "Listed for sale"
+msgstr "معروض للبيع"
+
+msgid "Listing saved."
+msgstr "تم حفظ العرض."
+
+msgid "Lives in"
+msgstr "يقيم في"
+
+msgid "Location"
+msgstr "الموقع"
+
+msgid "Maintain"
+msgstr "الصيانة"
+
+msgid "Maintenance & Services"
+msgstr "الصيانة والخدمات"
+
+msgid "Maintenance documents"
+msgstr "مستندات الصيانة"
+
+msgid "Maintenance requests, contractors and service charges."
+msgstr "طلبات الصيانة والمقاولون ورسوم الخدمات."
+
+msgid "Manage"
+msgstr "الإدارة"
+
+msgid "Manage, maintain and sell your property in Egypt"
+msgstr "أدر عقارك في مصر وصِنه وبِعه"
+
+msgid "Management System"
+msgstr "نظام الإدارة"
+
+msgid "Mark all paid up to today"
+msgstr "اعتبار كل المستحق حتى اليوم مدفوعًا"
+
+msgid "Mark dates up to today as paid"
+msgstr "اعتبار التواريخ حتى اليوم مدفوعة"
+
+msgid "Mark every payment due up to today as paid in full?"
+msgstr "تسجيل كل الدفعات المستحقة حتى اليوم كمدفوعة بالكامل؟"
+
+msgid "Mark every payment due up to today as paid?"
+msgstr "تسجيل كل الدفعات المستحقة حتى اليوم كمدفوعة؟"
+
+msgid "Mark paid in full"
+msgstr "تسجيل كمدفوع بالكامل"
+
+msgid "Mark selected paid"
+msgstr "تسجيل المحدد كمدفوع"
+
+msgid "Mark selected unpaid"
+msgstr "تسجيل المحدد كغير مدفوع"
+
+msgid "Market rate on that day"
+msgstr "سعر السوق في ذلك اليوم"
+
+msgid "Market value"
+msgstr "القيمة السوقية"
+
+msgid "Market value estimated from the contract price — set it in Units."
+msgstr "القيمة السوقية مقدرة من سعر العقد — حددها في الوحدات."
+
+msgid "Market value of the unit (E£)"
+msgstr "القيمة السوقية للوحدة (ج.م)"
+
+msgid "Master plan"
+msgstr "المخطط العام"
+
+msgid "Match my device"
+msgstr "حسب جهازي"
+
+msgid "Message"
+msgstr "الرسالة"
+
+msgid "Ministry of Finance guide"
+msgstr "دليل وزارة المالية"
+
+msgid "Monthly"
+msgstr "شهري"
+
+msgid "Mosques"
+msgstr "مساجد"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid ""
+"Nearby schools, nurseries and hospitals, internet providers and typical "
+"utility bills."
+msgstr ""
+"المدارس والحضانات والمستشفيات القريبة، ومزودو الإنترنت ومتوسط الفواتير."
+
+msgid "Never miss an installment"
+msgstr "لا تفوّت أي قسط"
+
+msgid "New contact"
+msgstr "جهة اتصال جديدة"
+
+msgid "New enquiry about %(t)s"
+msgstr "استفسار جديد عن %(t)s"
+
+msgid "New enquiry about your listing “%(t)s”"
+msgstr "استفسار جديد عن عقارك المعروض «%(t)s»"
+
+msgid "New payment type…"
+msgstr "نوع دفعة جديد…"
+
+msgid "New unit"
+msgstr "وحدة جديدة"
+
+msgid "Next 12 months"
+msgstr "الـ 12 شهرًا القادمة"
+
+msgid "Next due"
+msgstr "الاستحقاق القادم"
+
+msgid "Next payment"
+msgstr "الدفعة القادمة"
+
+msgid "Next payments"
+msgstr "الدفعات القادمة"
+
+msgid ""
+"Nicknames for the accounts you pay from (e.g. HSBC Current ••1234) — no full"
+" account numbers needed."
+msgstr ""
+"أسماء مختصرة للحسابات التي تدفع منها (مثال: HSBC جاري ••1234) — لا حاجة "
+"لأرقام الحسابات كاملة."
+
+msgid "No accounts yet."
+msgstr "لا توجد حسابات بعد."
+
+msgid "No contacts"
+msgstr "لا جهات اتصال"
+
+msgid "Nothing matches that search — try another word."
+msgstr "لا توجد مستندات مطابقة."
+
+msgid "No documents here yet — pick a type and upload your first one."
+msgstr "لا توجد مستندات بعد — اختر النوع وارفع الملفات."
+
+msgid "No due date"
+msgstr "بدون تاريخ استحقاق"
+
+msgid "No payments found — each row needs a date and an amount."
+msgstr "لم يتم العثور على دفعات — كل صف يحتاج تاريخًا ومبلغًا."
+
+msgid "No payments match these filters."
+msgstr "لا توجد دفعات مطابقة."
+
+msgid "No photos yet."
+msgstr "لا توجد صور بعد."
+
+msgid "No properties are listed yet."
+msgstr "لا توجد عقارات معروضة بعد."
+
+msgid "Nothing due soon — you're all caught up."
+msgstr "لا دفعات قادمة."
+
+msgid "Non-residential"
+msgstr "غير سكني"
+
+msgid "Not due yet"
+msgstr "غير مستحقة بعد"
+
+msgid "Not included"
+msgstr "غير مشمول"
+
+msgid ""
+"Not taxed while under construction. Below is the estimated yearly tax after "
+"handover."
+msgstr "لا ضريبة أثناء الإنشاء. أدناه الضريبة السنوية التقديرية بعد الاستلام."
+
+msgid "Not yet paid"
+msgstr "غير مدفوع بعد"
+
+msgid "Notes"
+msgstr "ملاحظات"
+
+msgid "Nothing outstanding"
+msgstr "لا يوجد متبقٍ"
+
+msgid "Notifications"
+msgstr "الإشعارات"
+
+msgid "Number of payments"
+msgstr "عدد الدفعات"
+
+msgid "Nurseries"
+msgstr "حضانات"
+
+msgid "On"
+msgstr "مفعّل"
+
+msgid ""
+"One card per flat or villa. Villas, twin houses and townhouses use plot "
+"number and levels instead of floor and flat number."
+msgstr ""
+"بطاقة لكل شقة أو فيلا. الفيلات والتوين هاوس والتاون هاوس تستخدم رقم القطعة "
+"والأدوار بدل الدور ورقم الشقة."
+
+msgid "One platform, built module by module"
+msgstr "منصة واحدة تُبنى وحدة تلو الأخرى"
+
+msgid "One-off (single payment)"
+msgstr "مرة واحدة (دفعة واحدة)"
+
+msgid "Only completed units are taxed"
+msgstr "الضريبة على الوحدات المكتملة فقط"
+
+msgid ""
+"Only the title, price, description, area, unit details and the photos you "
+"tick are public. Payment plans, documents, prices you paid and contacts stay"
+" private."
+msgstr ""
+"العنوان والسعر والوصف والمنطقة وتفاصيل الوحدة والصور التي تختارها فقط هي "
+"العامة. خطط السداد والمستندات والأسعار التي دفعتها وجهات الاتصال تبقى خاصة."
+
+msgid ""
+"Only units that are ready for use are taxed — not units under construction."
+msgstr ""
+"تخضع للضريبة الوحدات الصالحة للاستخدام فقط — وليس الوحدات تحت الإنشاء."
+
+msgid "Open my dashboard"
+msgstr "افتح لوحتي"
+
+msgid "Open profile"
+msgstr "افتح الملف الشخصي"
+
+msgid "Open your dashboard:"
+msgstr "افتح لوحتك:"
+
+msgid ""
+"Opens Google Maps around this property. Built-in area insights — schools, "
+"hospitals, internet providers and speeds, typical electricity, gas and water"
+" bills — are planned for the Area insights module."
+msgstr ""
+"يفتح خرائط جوجل حول هذا العقار. معلومات المنطقة المدمجة — المدارس "
+"والمستشفيات ومزودو الإنترنت وسرعاته ومتوسط فواتير الكهرباء والغاز والمياه — "
+"مخططة لوحدة معلومات المنطقة."
+
+msgid "Optional (paid separately)"
+msgstr "اختياري (برسوم منفصلة)"
+
+msgid "Original buyer"
+msgstr "المشتري الأصلي"
+
+msgid "Original price"
+msgstr "السعر الأصلي"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "Outstanding"
+msgstr "المتبقي"
+
+msgid "Outstanding by year"
+msgstr "المتبقي حسب السنة"
+
+msgid "Over"
+msgstr "الأوفر"
+
+msgid "Overdue"
+msgstr "متأخر"
+
+msgid "Overdue:"
+msgstr "متأخرة:"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "P2B transfer"
+msgstr "تحويل P2B"
+
+msgid "P2B via (person / service)"
+msgstr "P2B عن طريق (شخص / خدمة)"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Paid so far"
+msgstr "المدفوع حتى الآن"
+
+msgid "Parking"
+msgstr "الجراج"
+
+msgid "Payable"
+msgstr "مستحقة"
+
+msgid "Payment deleted."
+msgstr "تم حذف الدفعة."
+
+msgid "Payment plan"
+msgstr "خطة السداد"
+
+msgid "Payment plan saved."
+msgstr "تم حفظ خطة السداد."
+
+msgid "Payment plan — edit any row"
+msgstr "خطة السداد — عدّل أي صف"
+
+msgid "Payment plan — replaces the target's whole plan (copied as unpaid)"
+msgstr "خطة السداد — تستبدل خطة العقار الهدف بالكامل (تُنسخ كغير مدفوعة)"
+
+msgid "Payment receipts"
+msgstr "إيصالات الدفع"
+
+msgid "Payment saved."
+msgstr "تم حفظ الدفعة."
+
+msgid "Payment schedule"
+msgstr "جدول الدفعات"
+
+msgid "Payments"
+msgstr "الدفعات"
+
+msgid "Penthouse"
+msgstr "بنتهاوس"
+
+msgid ""
+"This permanently deletes your account and everything in it — properties, "
+"payments, documents and photos. Please download an export first, just in "
+"case."
+msgstr "يحذف حسابك وعقاراتك ودفعاتك ومستنداتك وصورك نهائيًا. نزّل نسخة أولًا."
+
+msgid "Pharmacies"
+msgstr "صيدليات"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Phone (optional)"
+msgstr "الهاتف (اختياري)"
+
+msgid "Photos"
+msgstr "الصور"
+
+msgid "Photos shown on the listing"
+msgstr "الصور المعروضة في الإعلان"
+
+msgid "Plan total"
+msgstr "إجمالي الخطة"
+
+msgid "Preferences"
+msgstr "التفضيلات"
+
+msgid "Preliminary contract"
+msgstr "عقد ابتدائي"
+
+msgid "Print"
+msgstr "طباعة"
+
+msgid "Print A4 report"
+msgstr "طباعة تقرير A4"
+
+msgid "Print report"
+msgstr "طباعة التقرير"
+
+msgid "Printed"
+msgstr "تاريخ الطباعة"
+
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+msgid "Properties"
+msgstr "العقارات"
+
+msgid "Properties for sale"
+msgstr "عقارات للبيع"
+
+msgid "Property"
+msgstr "العقار"
+
+msgid "Property added. Now add its units and payment plan."
+msgstr "تمت إضافة العقار. أضف الآن وحداته وخطة السداد."
+
+msgid "Property deleted."
+msgstr "تم حذف العقار."
+
+msgid "Property tax"
+msgstr "الضريبة العقارية"
+
+msgid "Property tax (per year)"
+msgstr "الضريبة العقارية (سنويًا)"
+
+msgid "Property tax calculator"
+msgstr "حاسبة الضريبة العقارية"
+
+msgid "Purchase"
+msgstr "الشراء"
+
+msgid "Purchase & ownership"
+msgstr "الشراء والملكية"
+
+msgid "Purchase type"
+msgstr "نوع الشراء"
+
+msgid "Purchase type & broker"
+msgstr "نوع الشراء والوسيط"
+
+msgid "Quarterly"
+msgstr "ربع سنوي"
+
+msgid "Rate E£/£"
+msgstr "السعر ج.م/£"
+
+msgid "Receipts"
+msgstr "الإيصالات"
+
+msgid "Receipts, method, notes"
+msgstr "الإيصالات وطريقة الدفع والملاحظات"
+
+msgid "Recently listed for sale"
+msgstr "أحدث العقارات المعروضة للبيع"
+
+msgid ""
+"Record what each transfer really cost you in £, $ or €, and compare it with "
+"the market rate on the day."
+msgstr ""
+"سجّل التكلفة الفعلية لكل تحويل بالإسترليني أو الدولار أو اليورو، وقارنها "
+"بسعر السوق في يومها."
+
+msgid "Registered (Shahr Aqari)"
+msgstr "مسجل (شهر عقاري)"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Remove all unpaid"
+msgstr "حذف كل غير المدفوع"
+
+msgid "Remove all unpaid payments? Paid ones are kept."
+msgstr "حذف كل الدفعات غير المدفوعة؟ المدفوعة تبقى."
+
+msgid "Replace only unpaid payments"
+msgstr "استبدال الدفعات غير المدفوعة فقط"
+
+msgid "Replace the whole current plan"
+msgstr "استبدال الخطة الحالية بالكامل"
+
+msgid "Report"
+msgstr "تقرير"
+
+msgid "Resale"
+msgstr "إعادة بيع"
+
+msgid "Reservation"
+msgstr "حجز"
+
+msgid "Reservation form"
+msgstr "استمارة الحجز"
+
+msgid "Residential"
+msgstr "سكني"
+
+msgid "Restaurants"
+msgstr "مطاعم"
+
+msgid "Return filed correctly and on time (25% / 10% discount)"
+msgstr "تقديم الإقرار صحيحًا وفي موعده (خصم 25% / 10%)"
+
+msgid "Roof"
+msgstr "الروف"
+
+msgid "SMS codes will be added later (they need a paid SMS provider)."
+msgstr "رموز الرسائل النصية ستُضاف لاحقًا (تحتاج مزود رسائل مدفوع)."
+
+msgid ""
+"Sales agents, account managers, site engineers, lawyers — add as many as you"
+" need."
+msgstr ""
+"مسؤولو المبيعات، مديرو الحسابات، مهندسو الموقع، المحامون — أضف ما تحتاجه."
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Save payment plan"
+msgstr "حفظ خطة السداد"
+
+msgid "Saved."
+msgstr "تم الحفظ."
+
+msgid "Schools"
+msgstr "مدارس"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search documents…"
+msgstr "بحث في المستندات…"
+
+msgid "Search…"
+msgstr "بحث…"
+
+msgid "Second"
+msgstr "الثاني"
+
+msgid "Security"
+msgstr "الأمان"
+
+msgid "See all"
+msgstr "عرض الكل"
+
+msgid "See every pound in your currency"
+msgstr "شاهد كل جنيه بعملتك"
+
+msgid "Select all"
+msgstr "تحديد الكل"
+
+msgid "Sell"
+msgstr "البيع"
+
+msgid "Sell / listing"
+msgstr "البيع / العرض"
+
+msgid "Semi-finished"
+msgstr "نصف تشطيب"
+
+msgid "Send message"
+msgstr "إرسال الرسالة"
+
+msgid "Set up"
+msgstr "إعداد"
+
+msgid "Shared documents (not unit or payment specific)"
+msgstr "المستندات المشتركة (غير الخاصة بوحدة أو دفعة)"
+
+msgid "Show"
+msgstr "عرض"
+
+msgid "Show separately"
+msgstr "عرض منفصل"
+
+msgid "Show separately on dashboard"
+msgstr "عرض منفصل في لوحة المتابعة"
+
+msgid "Shown to buyers on your listings. Leave empty to hide."
+msgstr "يظهر للمشترين في إعلاناتك. اتركه فارغًا للإخفاء."
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+msgid "Sold"
+msgstr "مُباع"
+
+msgid ""
+"Just the basics for now — you can add the units, payment plan, contacts and "
+"documents next, in your own time."
+msgstr ""
+"ابدأ بالأساسيات — ستضيف الوحدات وخطة السداد وجهات الاتصال والمستندات بعد "
+"ذلك."
+
+msgid ""
+"Start with its name and price. You can add the payment plan afterwards — "
+"type it in, let us generate it, or upload it from Excel."
+msgstr ""
+"ابدأ بالاسم والسعر، ثم أضف خطة السداد — اكتبها أو أنشئها تلقائيًا أو ارفعها "
+"من Excel."
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Studio"
+msgstr "استوديو"
+
+msgid "Summary"
+msgstr "الملخص"
+
+msgid "Supermarkets"
+msgstr "سوبر ماركت"
+
+msgid ""
+"Tax = 10% of the rest; filing a correct return on time gives a 25% discount "
+"(10% non-residential)."
+msgstr ""
+"الضريبة = 10% من الباقي؛ تقديم الإقرار صحيحًا وفي موعده يمنح خصم 25% (10% "
+"لغير السكني)."
+
+msgid "Tax at 10%"
+msgstr "الضريبة بنسبة 10%"
+
+msgid "Taxable amount"
+msgstr "الوعاء الخاضع للضريبة"
+
+msgid "Thank you — your message is on its way to the owner."
+msgstr "شكرًا — تم إرسال رسالتك إلى المالك."
+
+msgid "That file could not be imported: %(e)s"
+msgstr "تعذر استيراد الملف: %(e)s"
+
+msgid ""
+"The owner hasn't written a description yet — feel free to ask them anything."
+msgstr "لم يضف المالك وصفًا بعد."
+
+msgid ""
+"The strongest option: Google Authenticator, Microsoft Authenticator, "
+"1Password, or a passkey (Face ID / Touch ID / Windows Hello)."
+msgstr ""
+"الخيار الأقوى: Google Authenticator أو Microsoft Authenticator أو 1Password،"
+" أو مفتاح مرور (Face ID / Touch ID / Windows Hello)."
+
+msgid ""
+"The tax is annual, paid in two instalments (end of June and end of "
+"December). Properties are re-valued every 5 years."
+msgstr ""
+"الضريبة سنوية تُدفع على قسطين (نهاية يونيو ونهاية ديسمبر). يُعاد تقدير "
+"العقارات كل 5 سنوات."
+
+msgid "Third"
+msgstr "الثالث"
+
+msgid "This is my family's primary residence (only one unit can be exempt)"
+msgstr "هذا هو المسكن الرئيسي لأسرتي (وحدة واحدة فقط معفاة)"
+
+msgid ""
+"This permanently deletes <b>%(n)s</b> with all its payments, documents, "
+"receipts and photos."
+msgstr "سيتم حذف <b>%(n)s</b> نهائيًا مع كل دفعاته ومستنداته وإيصالاته وصوره."
+
+msgid ""
+"Tip: in Google Maps, right-click the exact spot and click the coordinates to"
+" copy them, then paste them here."
+msgstr ""
+"نصيحة: في خرائط جوجل اضغط بزر الفأرة الأيمن على الموقع ثم اضغط الإحداثيات "
+"لنسخها والصقها هنا."
+
+msgid ""
+"Tip: open one unit and use “Copy details to…” to copy shared details "
+"(developer, delivery, location, contacts, documents) to the others."
+msgstr ""
+"نصيحة: افتح وحدة واستخدم «نسخ البيانات إلى…» لنسخ البيانات المشتركة (المطور،"
+" التسليم، الموقع، جهات الاتصال، المستندات) إلى الباقي."
+
+msgid "Title deed / registration"
+msgstr "سند الملكية / التسجيل"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Total commitment"
+msgstr "إجمالي الالتزامات"
+
+msgid "Total over one 5-year assessment cycle"
+msgstr "الإجمالي خلال دورة تقدير مدتها 5 سنوات"
+
+msgid "Townhouse"
+msgstr "تاون هاوس"
+
+msgid ""
+"Track every installment, receipt and contract for the homes you are buying "
+"in Egypt — in pounds and in the currency you earn. Free for owners living in"
+" Europe, the USA and beyond."
+msgstr ""
+"تابع كل قسط وإيصال وعقد للعقارات التي تشتريها في مصر — بالجنيه وبالعملة التي"
+" تكسب بها. مجاني للملاك المقيمين في أوروبا وأمريكا وغيرها."
+
+msgid ""
+"Track payment plans, receipts, documents, photos and property tax for every "
+"property you own."
+msgstr ""
+"تابع خطط السداد والإيصالات والمستندات والصور والضريبة العقارية لكل عقار "
+"تملكه."
+
+msgid "Twin house"
+msgstr "توين هاوس"
+
+msgid "Two-factor sign-in"
+msgstr "تسجيل الدخول بخطوتين"
+
+msgid ""
+"Two-factor sign-in (authenticator app, passkey or email code) · Export or "
+"delete your data at any time · English & العربية · Light & dark"
+msgstr ""
+"تسجيل دخول بخطوتين (تطبيق مصادقة أو مفتاح مرور أو رمز بالبريد) · صدّر أو "
+"احذف بياناتك في أي وقت · English والعربية · فاتح وداكن"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Type DELETE to confirm"
+msgstr "اكتب DELETE للتأكيد"
+
+msgid "Type DELETE to confirm."
+msgstr "اكتب DELETE للتأكيد."
+
+msgid "Type “%(n)s” to confirm"
+msgstr "اكتب «%(n)s» للتأكيد"
+
+msgid "Under construction"
+msgstr "تحت الإنشاء"
+
+msgid "Under transfer / resale"
+msgstr "قيد النقل / إعادة البيع"
+
+msgid "Unit"
+msgstr "وحدة"
+
+msgid "Unit 1"
+msgstr "الوحدة 1"
+
+msgid "Unit specs (type, bedrooms, bathrooms, size, garden, levels)"
+msgstr "مواصفات الوحدة (النوع، الغرف، الحمامات، المساحة، الحديقة، الأدوار)"
+
+msgid "Units"
+msgstr "الوحدات"
+
+msgid "Units saved."
+msgstr "تم حفظ الوحدات."
+
+msgid "Units, payment plan, contacts, documents"
+msgstr "الوحدات وخطة السداد وجهات الاتصال والمستندات"
+
+msgid "Up to 25 MB per file. Only you can open these files."
+msgstr "حتى 25 ميجابايت لكل ملف. أنت فقط من يمكنه فتح هذه الملفات."
+
+msgid "Upload a payment plan"
+msgstr "رفع خطة سداد"
+
+msgid ""
+"Upload an export from this website (.zip), or the “Export for the web "
+"platform” file from the offline app (.json)."
+msgstr ""
+"ارفع ملف تصدير من هذا الموقع (.zip)، أو ملف «تصدير للمنصة الإلكترونية» من "
+"التطبيق غير المتصل (.json)."
+
+msgid "Upload documents"
+msgstr "رفع المستندات"
+
+msgid "Use"
+msgstr "الاستخدام"
+
+msgid "Utility documents"
+msgstr "مستندات المرافق"
+
+msgid "View public page"
+msgstr "عرض الصفحة العامة"
+
+msgid "Villa"
+msgstr "فيلا"
+
+msgid ""
+"We email you once before each payment is due, and weekly while a payment is "
+"overdue."
+msgstr ""
+"نرسل لك بريدًا مرة قبل موعد كل دفعة، وأسبوعيًا طالما هناك دفعة متأخرة."
+
+msgid "Welcome back, %(n)s"
+msgstr "مرحبًا، %(n)s"
+
+msgid "What to copy"
+msgstr "ما الذي يُنسخ"
+
+msgid "What was actually paid"
+msgstr "ما تم دفعه فعليًا"
+
+msgid "What's nearby"
+msgstr "ما القريب"
+
+msgid "WhatsApp"
+msgstr "واتساب"
+
+msgid "When applied"
+msgstr "عند التطبيق"
+
+msgid "Where do you live?"
+msgstr "أين تقيم؟"
+
+msgid "Whole property"
+msgstr "العقار بالكامل"
+
+msgid "Yearly"
+msgstr "سنوي"
+
+msgid "Yearly payment"
+msgstr "دفعة سنوية"
+
+msgid "You can change these emails in your notification settings."
+msgstr "يمكنك تغيير هذه الرسائل من إعدادات الإشعارات."
+
+msgid "You got"
+msgstr "حصلت على"
+
+msgid "You have no other properties."
+msgstr "ليس لديك عقارات أخرى."
+
+msgid "Your account"
+msgstr "حسابك"
+
+msgid "Your account and all its data have been deleted."
+msgstr "تم حذف حسابك وكل بياناته."
+
+msgid ""
+"Your account is protected by a password only. Turn on an authenticator app "
+"or the email code."
+msgstr "حسابك محمي بكلمة مرور فقط. فعّل تطبيق مصادقة أو رمز البريد."
+
+msgid "Your data"
+msgstr "بياناتك"
+
+msgid ""
+"Your details are private. Only the public contact email (and phone, if you "
+"allow it) appear on your listings."
+msgstr ""
+"بياناتك خاصة. يظهر في إعلاناتك بريد التواصل العام فقط (والهاتف إن سمحت)."
+
+msgid ""
+"We'll email your message straight to the owner. The sale itself is between "
+"the two of you."
+msgstr ""
+"تُرسل رسالتك إلى المالك بالبريد. المنصة لا تشارك في البيع الخاص حاليًا."
+
+msgid "Your name"
+msgstr "اسمك"
+
+msgid "Your profile"
+msgstr "ملفك الشخصي"
+
+msgid "Your properties"
+msgstr "عقاراتك"
+
+msgid "Your property in Egypt, managed from anywhere."
+msgstr "عقارك في مصر، تديره من أي مكان."
+
+msgid "a broker was used"
+msgstr "تم الشراء عن طريق وسيط"
+
+msgid "address"
+msgstr "العنوان"
+
+msgid "address / area"
+msgstr "العنوان / المنطقة"
+
+msgid "after handover"
+msgstr "بعد الاستلام"
+
+msgid "all"
+msgstr "الكل"
+
+msgid "allocated parking spaces"
+msgstr "أماكن الانتظار المخصصة"
+
+msgid "amount TBC"
+msgstr "المبلغ غير محدد"
+
+msgid "amount due (E£)"
+msgstr "المبلغ المستحق (ج.م)"
+
+msgid "ask for an emailed code at every sign-in"
+msgstr "اطلب رمزًا بالبريد عند كل تسجيل دخول"
+
+msgid "asking price"
+msgstr "السعر المطلوب"
+
+msgid "asking price currency"
+msgstr "عملة السعر المطلوب"
+
+msgid "at market"
+msgstr "بسعر السوق"
+
+msgid "bathrooms"
+msgstr "الحمامات"
+
+msgid "bed"
+msgstr "غرف"
+
+msgid "bedrooms"
+msgstr "غرف النوم"
+
+msgid "broker commission (%)"
+msgstr "عمولة الوسيط (%)"
+
+msgid "broker commission (E£) — leave empty to calculate"
+msgstr "عمولة الوسيط (ج.م) — اتركه فارغًا للحساب"
+
+msgid "broker company"
+msgstr "شركة الوسيط"
+
+msgid "broker email"
+msgstr "بريد الوسيط"
+
+msgid "broker name"
+msgstr "اسم الوسيط"
+
+msgid "broker notes"
+msgstr "ملاحظات الوسيط"
+
+msgid "broker phone(s)"
+msgstr "هاتف الوسيط"
+
+msgid "building"
+msgstr "المبنى"
+
+msgid "by end of June and end of December"
+msgstr "قبل نهاية يونيو ونهاية ديسمبر"
+
+msgid "calculated on the contract value"
+msgstr "محسوبة على قيمة العقد"
+
+msgid "calculated on the original property price (without the over)"
+msgstr "محسوبة على السعر الأصلي للعقار (بدون الأوفر)"
+
+msgid "city"
+msgstr "المدينة"
+
+msgid "club details"
+msgstr "تفاصيل النادي"
+
+msgid "club membership"
+msgstr "عضوية النادي"
+
+msgid "coming soon"
+msgstr "قريبًا"
+
+msgid "company"
+msgstr "الشركة"
+
+msgid "construction status"
+msgstr "حالة الإنشاء"
+
+msgid "country of residence"
+msgstr "دولة الإقامة"
+
+msgid "current owner(s)"
+msgstr "المالك الحالي"
+
+msgid "date paid"
+msgstr "تاريخ الدفع"
+
+msgid "days before a payment is due"
+msgstr "عدد الأيام قبل موعد الدفعة"
+
+msgid "delivery date"
+msgstr "تاريخ التسليم"
+
+msgid "delivery note (e.g. Summer 2027)"
+msgstr "ملاحظة التسليم (مثال: صيف 2027)"
+
+msgid "description"
+msgstr "الوصف"
+
+msgid "developer"
+msgstr "المطور"
+
+msgid "developer website"
+msgstr "موقع المطور"
+
+msgid "development / compound"
+msgstr "المشروع / الكمبوند"
+
+msgid "difference"
+msgstr "الفرق"
+
+msgid "display currency"
+msgstr "عملة العرض"
+
+msgid "document type"
+msgstr "نوع المستند"
+
+msgid "due"
+msgstr "مستحق"
+
+msgid "due date"
+msgstr "تاريخ الاستحقاق"
+
+msgid "due soon"
+msgstr "مستحق قريبًا"
+
+msgid "e.g. HSBC Current ••1234"
+msgstr "مثال: HSBC جاري ••1234"
+
+msgid "email"
+msgstr "البريد الإلكتروني"
+
+msgid "email me about upcoming and late payments"
+msgstr "أرسل لي بريدًا عن الدفعات القادمة والمتأخرة"
+
+msgid "est."
+msgstr "تقديريًا"
+
+msgid "finishing"
+msgstr "التشطيب"
+
+msgid "flat number"
+msgstr "رقم الشقة"
+
+msgid "floor"
+msgstr "الدور"
+
+msgid "full name"
+msgstr "الاسم الكامل"
+
+msgid "full price — contract value (E£)"
+msgstr "السعر الكامل — قيمة العقد (ج.م)"
+
+msgid "in %(d)s days"
+msgstr "بعد %(d)s يومًا"
+
+msgid "job title / role"
+msgstr "المسمى الوظيفي"
+
+msgid "keep reminding me weekly while a payment is overdue"
+msgstr "ذكّرني أسبوعيًا طالما هناك دفعة متأخرة"
+
+msgid "label"
+msgstr "الاسم"
+
+msgid "land area (m²)"
+msgstr "مساحة الأرض (م²)"
+
+msgid "language"
+msgstr "اللغة"
+
+msgid "levels"
+msgstr "الأدوار"
+
+msgid "list this property for sale on the public site"
+msgstr "اعرض هذا العقار للبيع على الموقع العام"
+
+msgid "listing description"
+msgstr "وصف الإعلان"
+
+msgid "listing title"
+msgstr "عنوان الإعلان"
+
+msgid "market"
+msgstr "السوق"
+
+msgid "market value for tax (E£)"
+msgstr "القيمة السوقية للضريبة (ج.م)"
+
+msgid "mobile phone"
+msgstr "الهاتف المحمول"
+
+msgid "month to set aside"
+msgstr "شهريًا للادخار"
+
+msgid "name"
+msgstr "الاسم"
+
+msgid "nickname (e.g. HSBC Current ••1234)"
+msgstr "اسم مختصر (مثال: HSBC جاري ••1234)"
+
+msgid "notes"
+msgstr "ملاحظات"
+
+msgid "original buyer"
+msgstr "المشتري الأصلي"
+
+msgid "original buyer email"
+msgstr "بريد المشتري الأصلي"
+
+msgid "original buyer notes"
+msgstr "ملاحظات المشتري الأصلي"
+
+msgid "original buyer phone(s)"
+msgstr "هاتف المشتري الأصلي"
+
+msgid "original property price (E£)"
+msgstr "السعر الأصلي للعقار (ج.م)"
+
+msgid "other features (comma separated)"
+msgstr "مزايا أخرى (افصل بفاصلة)"
+
+msgid "outstanding"
+msgstr "المتبقي"
+
+msgid "over amount (E£)"
+msgstr "مبلغ الأوفر (ج.م)"
+
+msgid "overdue"
+msgstr "متأخر"
+
+msgid "ownership notes"
+msgstr "ملاحظات الملكية"
+
+msgid "ownership status"
+msgstr "حالة الملكية"
+
+msgid "paid"
+msgstr "مدفوع"
+
+msgid "parking details"
+msgstr "تفاصيل الجراج"
+
+msgid "payment method"
+msgstr "طريقة الدفع"
+
+msgid "phone(s)"
+msgstr "الهاتف"
+
+msgid "photos"
+msgstr "صور"
+
+msgid "plot / villa number"
+msgstr "رقم القطعة / الفيلا"
+
+msgid "primary residence"
+msgstr "المسكن الرئيسي"
+
+msgid "private garden"
+msgstr "حديقة خاصة"
+
+msgid "public contact email"
+msgstr "بريد التواصل العام"
+
+msgid "purchase type"
+msgstr "نوع الشراء"
+
+msgid "reference"
+msgstr "المرجع"
+
+msgid "residential use"
+msgstr "استخدام سكني"
+
+msgid "show my phone on my listings"
+msgstr "أظهر هاتفي في إعلاناتي"
+
+msgid "show on public listing"
+msgstr "اعرضها في الإعلان العام"
+
+msgid "size / built-up area (m²)"
+msgstr "المساحة / مساحة البناء (م²)"
+
+msgid "source account"
+msgstr "الحساب المحوَّل منه"
+
+msgid "still to pay"
+msgstr "المتبقي للدفع"
+
+msgid "theme"
+msgstr "المظهر"
+
+msgid "type"
+msgstr "النوع"
+
+msgid "units"
+msgstr "الوحدات"
+
+msgid "yr"
+msgstr "سنة"
+
+msgid "£ paid"
+msgstr "المدفوع (£)"
+
+msgid "£ paid (actual cost)"
+msgstr "المدفوع بالإسترليني (التكلفة الفعلية)"
+
+msgid "…or a new document type"
+msgstr "…أو نوع مستند جديد"
+
+msgid "…or paste rows from Excel"
+msgstr "…أو الصق صفوفًا من Excel"
+
+msgid "%(n)s overdue payment"
+msgid_plural "%(n)s overdue payments"
+msgstr[0] "%(n)s دفعة متأخرة"
+msgstr[1] "%(n)s دفعة متأخرة"
+msgstr[2] "%(n)s دفعة متأخرة"
+msgstr[3] "%(n)s دفعة متأخرة"
+msgstr[4] "%(n)s دفعة متأخرة"
+msgstr[5] "%(n)s دفعة متأخرة"
+
+msgid "%(n)s payment due within 30 days"
+msgid_plural "%(n)s payments due within 30 days"
+msgstr[0] "%(n)s دفعة مستحقة خلال 30 يومًا"
+msgstr[1] "%(n)s دفعة مستحقة خلال 30 يومًا"
+msgstr[2] "%(n)s دفعة مستحقة خلال 30 يومًا"
+msgstr[3] "%(n)s دفعة مستحقة خلال 30 يومًا"
+msgstr[4] "%(n)s دفعة مستحقة خلال 30 يومًا"
+msgstr[5] "%(n)s دفعة مستحقة خلال 30 يومًا"
+
+msgid "%(n)s property"
+msgid_plural "%(n)s properties"
+msgstr[0] "%(n)s عقار"
+msgstr[1] "%(n)s عقار"
+msgstr[2] "%(n)s عقار"
+msgstr[3] "%(n)s عقار"
+msgstr[4] "%(n)s عقار"
+msgstr[5] "%(n)s عقار"
+
+msgid "%(n)s payment due soon"
+msgid_plural "%(n)s payments due soon"
+msgstr[0] "%(n)s دفعة مستحقة قريبًا"
+msgstr[1] "%(n)s دفعة مستحقة قريبًا"
+msgstr[2] "%(n)s دفعة مستحقة قريبًا"
+msgstr[3] "%(n)s دفعة مستحقة قريبًا"
+msgstr[4] "%(n)s دفعة مستحقة قريبًا"
+msgstr[5] "%(n)s دفعة مستحقة قريبًا"
+
+msgid "%(c)s paid"
+msgstr "المدفوع %(c)s"
+
+msgid "%(code)s is your %(site)s code. It expires in 10 minutes."
+msgstr "%(code)s هو رمز %(site)s. صالح لمدة 10 دقائق."
+
+msgid "%(u)s can sign in again."
+msgstr "يمكن لـ %(u)s تسجيل الدخول مرة أخرى."
+
+msgid "%(u)s is suspended and signed out."
+msgstr "تم إيقاف %(u)s وتسجيل خروجه."
+
+msgid "API access token"
+msgstr "رمز الوصول إلى API"
+
+msgid "API version"
+msgstr "إصدار API"
+
+msgid "Active in 30 days"
+msgstr "نشطون خلال 30 يومًا"
+
+msgid "Actual cost in %(c)s (what left your account)"
+msgstr "التكلفة الفعلية بـ %(c)s (ما خرج من حسابك)"
+
+msgid "Add a contact"
+msgstr "أضف جهة اتصال"
+
+msgid "Add reminder"
+msgstr "أضف تذكيرًا"
+
+msgid "Admin"
+msgstr "مسؤول"
+
+msgid "Admin access updated for %(u)s."
+msgstr "تم تحديث صلاحية المسؤول لـ %(u)s."
+
+msgid "Admins"
+msgstr "المسؤولون"
+
+msgid "After my password"
+msgstr "بعد كلمة المرور"
+
+msgid "All amounts in Egyptian pounds (E£)."
+msgstr "كل المبالغ بالجنيه المصري (ج.م)."
+
+msgid "All contacts for this property"
+msgstr "كل جهات الاتصال لهذا العقار"
+
+msgid "Amounts are entered in E£ and shown in %(c)s."
+msgstr "تُدخل المبالغ بالجنيه المصري وتُعرض بـ %(c)s."
+
+msgid ""
+"Anything else: insurance, club membership renewal, gas safety check, rent "
+"collection…"
+msgstr "أي شيء آخر: التأمين، تجديد عضوية النادي، فحص الغاز، تحصيل الإيجار…"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Apply this change?"
+msgstr "تطبيق هذا التغيير؟"
+
+msgid "Authenticator"
+msgstr "تطبيق المصادقة"
+
+msgid "Authenticator app (strongest)"
+msgstr "تطبيق المصادقة (الأقوى)"
+
+msgid "Back soon"
+msgstr "نعود قريبًا"
+
+msgid "British pound (£)"
+msgstr "الجنيه الإسترليني (£)"
+
+msgid "Call"
+msgstr "اتصال"
+
+msgid "Change"
+msgstr "تغيير"
+
+msgid "Change & verify"
+msgstr "تغيير وتأكيد"
+
+msgid ""
+"Change what you are reminded about in each property's Reminders tab, or in "
+"your notification settings."
+msgstr ""
+"غيّر ما يتم تذكيرك به من تبويب التذكيرات لكل عقار، أو من إعدادات التنبيهات."
+
+msgid "Change your reminders:"
+msgstr "تغيير التذكيرات:"
+
+msgid "Changes apply within about 30 seconds — no restart needed."
+msgstr "تُطبَّق التغييرات خلال 30 ثانية تقريبًا — دون إعادة تشغيل."
+
+msgid ""
+"Click Set up. In the app tap + (Google) or + → Other account (Microsoft) and"
+" scan the QR code."
+msgstr ""
+"اضغط «إعداد». في التطبيق اضغط + (جوجل) أو + ← حساب آخر (مايكروسوفت) وامسح "
+"رمز QR."
+
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "Contact details"
+msgstr "بيانات الاتصال"
+
+msgid "Continue"
+msgstr "متابعة"
+
+msgid "Currency"
+msgstr "العملة"
+
+msgid "Database tables (advanced)"
+msgstr "جداول قاعدة البيانات (متقدم)"
+
+msgid "Don't send (write to log)"
+msgstr "لا ترسل (سجّل فقط)"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Done."
+msgstr "تم."
+
+msgid ""
+"Drag the cards into the order you want (or use the arrows). The order is "
+"saved automatically."
+msgstr ""
+"اسحب البطاقات بالترتيب الذي تريده (أو استخدم الأسهم). يُحفظ الترتيب "
+"تلقائيًا."
+
+msgid "Egyptian pound (E£) — I pay locally"
+msgstr "الجنيه المصري (ج.م) — أدفع محليًا"
+
+msgid "Email / SMS settings"
+msgstr "إعدادات البريد / الرسائل"
+
+msgid "Email marked as verified for %(u)s."
+msgstr "تم تأكيد البريد لـ %(u)s."
+
+msgid "Email me a code"
+msgstr "أرسل لي رمزًا بالبريد"
+
+msgid "Email settings saved. Send a test email to check them."
+msgstr "تم حفظ إعدادات البريد. أرسل رسالة تجريبية للتحقق."
+
+msgid "Email, name or phone"
+msgstr "البريد أو الاسم أو الهاتف"
+
+msgid "Enquiries"
+msgstr "الاستفسارات"
+
+msgid "Enter an amount, e.g. 298,775"
+msgstr "أدخل مبلغًا، مثل 298,775"
+
+msgid "Enter your code"
+msgstr "أدخل الرمز"
+
+msgid "Please add your mobile number first."
+msgstr "أدخل رقم هاتفك المحمول."
+
+msgid "Euro (€)"
+msgstr "اليورو (€)"
+
+msgid "Every 3 months"
+msgstr "كل 3 أشهر"
+
+msgid "Every month"
+msgstr "كل شهر"
+
+msgid "Every year"
+msgstr "كل سنة"
+
+msgid "Everyone"
+msgstr "الجميع"
+
+msgid "Fetch exchange rates now"
+msgstr "جلب أسعار الصرف الآن"
+
+msgid "How to set this up (10 minutes)"
+msgstr "طريقة الإعداد (10 دقائق)"
+
+msgid "If you can read this, email sending works."
+msgstr "إذا وصلتك هذه الرسالة فإرسال البريد يعمل."
+
+msgid "Include the country code, e.g. +44 for the UK or +20 for Egypt."
+msgstr "أضف رمز الدولة، مثل ‎+44 لبريطانيا أو ‎+20 لمصر."
+
+msgid ""
+"Install Google Authenticator or Microsoft Authenticator from the App Store "
+"or Google Play."
+msgstr ""
+"ثبّت Google Authenticator أو Microsoft Authenticator من App Store أو Google "
+"Play."
+
+msgid "Jobs & rates"
+msgstr "المهام والأسعار"
+
+msgid "Joined"
+msgstr "تاريخ التسجيل"
+
+msgid "Last sign-in"
+msgstr "آخر دخول"
+
+msgid "Latest exchange rate"
+msgstr "آخر سعر صرف"
+
+msgid "Latest rate"
+msgstr "آخر سعر"
+
+msgid "Leave empty to keep the saved value."
+msgstr "اتركه فارغًا للاحتفاظ بالقيمة المحفوظة."
+
+msgid "Leave empty to use the daily market rate."
+msgstr "اتركه فارغًا لاستخدام سعر السوق اليومي."
+
+msgid "Leave off if the device uses its built-in self-signed certificate."
+msgstr "اتركه مغلقًا إذا كان الجهاز يستخدم شهادته الذاتية."
+
+msgid "Main"
+msgstr "رئيسي"
+
+msgid "Maintenance"
+msgstr "الصيانة"
+
+msgid "Make admin"
+msgstr "اجعله مسؤولًا"
+
+msgid "Mark email verified"
+msgstr "تأكيد البريد"
+
+msgid "Microsoft 365 (Graph API, modern sign-in)"
+msgstr "مايكروسوفت 365 (Graph API، تسجيل دخول حديث)"
+
+msgid "Mobile number"
+msgstr "رقم الهاتف المحمول"
+
+msgid "Mobile number verified."
+msgstr "تم تأكيد رقم الهاتف."
+
+msgid "Move earlier"
+msgstr "تقديم"
+
+msgid "Move later"
+msgstr "تأخير"
+
+msgid "My own reminders"
+msgstr "تذكيراتي الخاصة"
+
+msgid "New code sent."
+msgstr "تم إرسال رمز جديد."
+
+msgid "New reminder"
+msgstr "تذكير جديد"
+
+msgid "Next 4 months"
+msgstr "الأشهر الأربعة القادمة"
+
+msgid "No mail server is set in .env — emails are written to the log."
+msgstr "لا يوجد خادم بريد في ‎.env — تُسجَّل الرسائل في السجل."
+
+msgid "No users found."
+msgstr "لا يوجد مستخدمون."
+
+msgid "None"
+msgstr "بدون"
+
+msgid "Not verified"
+msgstr "غير مؤكد"
+
+msgid "Nothing to remind you about in the next 4 months."
+msgstr "لا توجد تذكيرات خلال الأشهر الأربعة القادمة."
+
+msgid "OVERDUE"
+msgstr "متأخر"
+
+msgid "Off"
+msgstr "متوقف"
+
+msgid "Once"
+msgstr "مرة واحدة"
+
+msgid "Open"
+msgstr "مفتوح"
+
+msgid "Open chat"
+msgstr "فتح المحادثة"
+
+msgid "Passkeys (Face ID, fingerprint, Windows Hello) and recovery codes"
+msgstr "مفاتيح المرور (بصمة الوجه أو الإصبع، Windows Hello) ورموز الاسترداد"
+
+msgid "Password only (not recommended)"
+msgstr "كلمة المرور فقط (غير مستحسن)"
+
+msgid "Pause / resume the website"
+msgstr "إيقاف / تشغيل الموقع"
+
+msgid "Pause the website? Only admins will be able to use it."
+msgstr "إيقاف الموقع؟ سيتمكن المسؤولون فقط من استخدامه."
+
+msgid "Payment"
+msgstr "دفعة"
+
+msgid ""
+"Just a moment — please wait a few seconds before asking for another code."
+msgstr "يرجى الانتظار بضع ثوانٍ قبل طلب رمز آخر."
+
+msgid "Preview today's reminders"
+msgstr "معاينة تذكيرات اليوم"
+
+msgid ""
+"Prices and payment plans are in Egyptian pounds. Choose the currency you pay"
+" with and how you want to see the amounts."
+msgstr ""
+"الأسعار وخطط السداد بالجنيه المصري. اختر العملة التي تدفع بها وكيف تريد عرض "
+"المبالغ."
+
+msgid "Questions?"
+msgstr "أسئلة؟"
+
+msgid "Rate E£/%(c)s"
+msgstr "سعر ج.م/%(c)s"
+
+msgid "Registration"
+msgstr "التسجيل"
+
+msgid "Remind me about"
+msgstr "ذكّرني بـ"
+
+msgid "Reminder"
+msgstr "تذكير"
+
+msgid "Reminders"
+msgstr "التذكيرات"
+
+msgid ""
+"Reminders and exchange rates run automatically every day at %(h)s:00 (UK "
+"time)."
+msgstr ""
+"تعمل التذكيرات وأسعار الصرف تلقائيًا يوميًا الساعة %(h)s:00 (بتوقيت "
+"بريطانيا)."
+
+msgid "Reminders are switched off for your account."
+msgstr "التذكيرات متوقفة لحسابك."
+
+msgid "Reminders saved."
+msgstr "تم حفظ التذكيرات."
+
+msgid "Reminders sent daily at"
+msgstr "ترسل التذكيرات يوميًا الساعة"
+
+msgid "Remove admin"
+msgstr "إزالة صلاحية المسؤول"
+
+msgid "Remove the saved value"
+msgstr "حذف القيمة المحفوظة"
+
+msgid "Reorder"
+msgstr "إعادة الترتيب"
+
+msgid "Reset two-factor"
+msgstr "إعادة ضبط التحقق الثنائي"
+
+msgid "Restore access"
+msgstr "استعادة الوصول"
+
+msgid "Resume"
+msgstr "استئناف"
+
+msgid "SMS"
+msgstr "رسائل SMS"
+
+msgid "SMS codes are not available yet."
+msgstr "رموز الرسائل النصية غير متاحة بعد."
+
+msgid "SMS enabled"
+msgstr "تفعيل الرسائل النصية"
+
+msgid "SMS reminders are not available yet."
+msgstr "التذكير بالرسائل النصية غير متاح بعد."
+
+msgid "SMS settings saved. Send a test message to check them."
+msgstr "تم حفظ إعدادات الرسائل. أرسل رسالة تجريبية للتحقق."
+
+msgid "SMSEagle address"
+msgstr "عنوان جهاز SMSEagle"
+
+msgid "SMTP server"
+msgstr "خادم SMTP"
+
+msgid "Security settings saved."
+msgstr "تم حفظ إعدادات الأمان."
+
+msgid "Send a new code"
+msgstr "أرسل رمزًا جديدًا"
+
+msgid "Send a test SMS"
+msgstr "إرسال رسالة نصية تجريبية"
+
+msgid "Send a test email"
+msgstr "إرسال بريد تجريبي"
+
+msgid "Send reminders now"
+msgstr "إرسال التذكيرات الآن"
+
+msgid "Send reminders now?"
+msgstr "إرسال التذكيرات الآن؟"
+
+msgid "Send test"
+msgstr "إرسال تجربة"
+
+msgid "Sending failed: %(e)s"
+msgstr "فشل الإرسال: %(e)s"
+
+msgid "Sign-in code"
+msgstr "رمز الدخول"
+
+msgid "Site"
+msgstr "الموقع"
+
+msgid "Site admin"
+msgstr "إدارة الموقع"
+
+msgid "Site settings saved."
+msgstr "تم حفظ إعدادات الموقع."
+
+msgid "Suspend access"
+msgstr "إيقاف الوصول"
+
+msgid "Suspended"
+msgstr "موقوف"
+
+msgid "Tax"
+msgstr "الضريبة"
+
+msgid "Test SMS sent to %(to)s. Device replied: %(r)s"
+msgstr "تم إرسال رسالة تجريبية إلى %(to)s. رد الجهاز: %(r)s"
+
+msgid "Test email from %(s)s"
+msgstr "بريد تجريبي من %(s)s"
+
+msgid "Test email sent to %(to)s."
+msgstr "تم إرسال بريد تجريبي إلى %(to)s."
+
+msgid "Test message from %(s)s."
+msgstr "رسالة تجريبية من %(s)s."
+
+msgid "Text me a code"
+msgstr "أرسل لي رمزًا"
+
+msgid "Text me a code (SMS)"
+msgstr "أرسل لي رمزًا برسالة نصية"
+
+msgid "That code has expired — no problem, just ask for a new one."
+msgstr "انتهت صلاحية الرمز. اطلب رمزًا جديدًا."
+
+msgid "That code doesn't match — please check it and try again."
+msgstr "الرمز غير صحيح."
+
+msgid "The text message could not be sent (%(e)s)."
+msgstr "تعذر إرسال الرسالة النصية (%(e)s)."
+
+msgid "The website is live again."
+msgstr "عاد الموقع للعمل."
+
+msgid "The website is paused — only admins can use it."
+msgstr "الموقع متوقف — المسؤولون فقط يمكنهم استخدامه."
+
+msgid "The website is paused. Only admins can use it."
+msgstr "تم إيقاف الموقع. المسؤولون فقط يمكنهم استخدامه."
+
+msgid "That's a few too many tries. Please ask for a new code."
+msgstr "محاولات كثيرة. اطلب رمزًا جديدًا."
+
+msgid "Turn on"
+msgstr "تشغيل"
+
+msgid ""
+"Two-factor methods removed for %(u)s. They will get an email code at sign-"
+"in."
+msgstr "تمت إزالة طرق التحقق الثنائي لـ %(u)s. سيصله رمز بالبريد عند الدخول."
+
+msgid ""
+"Type the 6-digit code from the app to finish, then save the recovery codes "
+"somewhere safe."
+msgstr ""
+"اكتب الرمز المكون من 6 أرقام من التطبيق، ثم احفظ رموز الاسترداد في مكان آمن."
+
+msgid "US dollar ($)"
+msgstr "الدولار الأمريكي ($)"
+
+msgid ""
+"Use Google Authenticator or Microsoft Authenticator on your phone. When it "
+"is on, it replaces the email or SMS code."
+msgstr ""
+"استخدم Google Authenticator أو Microsoft Authenticator على هاتفك. عند تفعيله"
+" يحل محل رمز البريد أو الرسالة."
+
+msgid "Use server settings (.env)"
+msgstr "استخدم إعدادات الخادم (.env)"
+
+msgid "Used for SMS sign-in codes, phone verification and SMS reminders."
+msgstr "يُستخدم لرموز الدخول وتأكيد الهاتف والتذكير بالرسائل النصية."
+
+msgid "Used for sign-in codes, reminders and enquiries."
+msgstr "يُستخدم لرموز الدخول والتذكيرات والاستفسارات."
+
+msgid "Used when you sign in with your password."
+msgstr "يُستخدم عند الدخول بكلمة المرور."
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "Users"
+msgstr "المستخدمون"
+
+msgid "Using the server file (.env): %(env_host)s."
+msgstr "يستخدم ملف الخادم (.env): %(env_host)s."
+
+msgid "Verified"
+msgstr "مؤكد"
+
+msgid "Verify"
+msgstr "تأكيد"
+
+msgid "Verify your mobile number first (below)."
+msgstr "أكّد رقم هاتفك أولًا (بالأسفل)."
+
+msgid ""
+"To get reminders by text, please verify your mobile number in Security "
+"first."
+msgstr "أكّد رقم هاتفك من صفحة الأمان لتصلك التذكيرات بالرسائل."
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid ""
+"We remind you before payments, maintenance fees, property tax and your own "
+"reminders are due. Choose what to be reminded about for each property in its"
+" Reminders tab."
+msgstr ""
+"نذكّرك قبل مواعيد الدفعات ورسوم الصيانة والضريبة العقارية وتذكيراتك الخاصة. "
+"اختر ما تريد التذكير به لكل عقار من تبويب التذكيرات."
+
+msgid "We texted a 6-digit code to %(masked)s."
+msgstr "أرسلنا رمزًا من 6 أرقام إلى %(masked)s."
+
+msgid "We texted a code to %(n)s."
+msgstr "أرسلنا رمزًا إلى %(n)s."
+
+msgid "We'll be back soon"
+msgstr "سنعود قريبًا"
+
+msgid "Website live"
+msgstr "الموقع يعمل"
+
+msgid "Website paused"
+msgstr "الموقع متوقف"
+
+msgid "WhatsApp number (if different)"
+msgstr "رقم واتساب (إن كان مختلفًا)"
+
+msgid "Where to find the token"
+msgstr "أين تجد الرمز"
+
+msgid ""
+"With “other currencies” off you only see one currency everywhere: no second "
+"amounts and no exchange rates."
+msgstr ""
+"عند إيقاف «العملات الأخرى» تظهر عملة واحدة فقط في كل مكان: بدون مبالغ ثانية "
+"أو أسعار صرف."
+
+msgid "You can't do that to your own account."
+msgstr "لا يمكنك فعل ذلك لحسابك."
+
+msgid "Your authenticator app is on, so it is used instead of this setting."
+msgstr "تطبيق المصادقة مفعّل، لذلك يُستخدم بدلًا من هذا الإعداد."
+
+msgid "Your default is %(d)s days."
+msgstr "الافتراضي لديك %(d)s يومًا."
+
+msgid "actual cost in my main currency"
+msgstr "التكلفة الفعلية بعملتي الرئيسية"
+
+msgid "allow new users to register"
+msgstr "السماح بتسجيل مستخدمين جدد"
+
+msgid "also show other currencies and exchange rates"
+msgstr "عرض العملات الأخرى وأسعار الصرف أيضًا"
+
+msgid "amount (E£, optional)"
+msgstr "المبلغ (ج.م، اختياري)"
+
+msgid "application (client) ID"
+msgstr "معرّف التطبيق (Client ID)"
+
+msgid "by SMS (text message)"
+msgstr "برسالة نصية"
+
+msgid "by email"
+msgstr "بالبريد الإلكتروني"
+
+msgid "check the SMSEagle certificate"
+msgstr "التحقق من شهادة SMSEagle"
+
+msgid "client secret"
+msgstr "السر (Client secret)"
+
+msgid "days before (empty = my default)"
+msgstr "عدد الأيام قبل الموعد (فارغ = الافتراضي)"
+
+msgid "default: remind me this many days before"
+msgstr "الافتراضي: ذكّرني قبل هذا العدد من الأيام"
+
+msgid "e.g. https://10.10.10.60"
+msgstr "مثل https://10.10.10.60"
+
+msgid "files"
+msgstr "ملفات"
+
+msgid "how to send email"
+msgstr "طريقة إرسال البريد"
+
+msgid "installments and other payments"
+msgstr "الأقساط والدفعات الأخرى"
+
+msgid "listed for sale"
+msgstr "معروض للبيع"
+
+msgid "mailbox to send from"
+msgstr "صندوق البريد المرسِل"
+
+msgid "main contact (shown on the dashboard)"
+msgstr "جهة الاتصال الرئيسية (تظهر في لوحة التحكم)"
+
+msgid "main currency (the money you pay with)"
+msgstr "العملة الرئيسية (التي تدفع بها)"
+
+msgid "maintenance & service fees"
+msgstr "رسوم الصيانة والخدمات"
+
+msgid "message shown while paused"
+msgstr "الرسالة أثناء الإيقاف"
+
+msgid "more"
+msgstr "المزيد"
+
+msgid "my own exchange rate (E£ per 1 unit of my main currency)"
+msgstr "سعر الصرف الخاص بي (ج.م لكل وحدة من عملتي)"
+
+msgid "new in 30 days"
+msgstr "جديد خلال 30 يومًا"
+
+msgid "next date"
+msgstr "التاريخ القادم"
+
+msgid "on"
+msgstr "مفعّل"
+
+msgid "password"
+msgstr "كلمة المرور"
+
+msgid "pause the website (only admins can use it)"
+msgstr "إيقاف الموقع (للمسؤولين فقط)"
+
+msgid "port"
+msgstr "المنفذ"
+
+msgid "property tax (end of June and end of December)"
+msgstr "الضريبة العقارية (نهاية يونيو ونهاية ديسمبر)"
+
+msgid "remind days before"
+msgstr "التذكير قبل (أيام)"
+
+msgid "repeat"
+msgstr "التكرار"
+
+msgid "security"
+msgstr "الأمان"
+
+msgid "send from"
+msgstr "الإرسال من"
+
+msgid "send me reminders"
+msgstr "أرسل لي تذكيرات"
+
+msgid "send reminders at (hour, UK time)"
+msgstr "وقت إرسال التذكيرات (ساعة، بتوقيت بريطانيا)"
+
+msgid "show amounts in"
+msgstr "عرض المبالغ بـ"
+
+msgid "site name"
+msgstr "اسم الموقع"
+
+msgid "support email shown to users"
+msgstr "بريد الدعم الظاهر للمستخدمين"
+
+msgid "suspended"
+msgstr "موقوف"
+
+msgid "tenant ID"
+msgstr "معرّف المستأجر (Tenant ID)"
+
+msgid "text added to every SMS"
+msgstr "نص يضاف لكل رسالة"
+
+msgid "text me a code at every sign-in"
+msgstr "أرسل لي رمزًا عند كل دخول"
+
+msgid "username"
+msgstr "اسم المستخدم"
+
+msgid "what"
+msgstr "ماذا"
+
+msgid "Property tax instalment"
+msgstr "قسط الضريبة العقارية"
+
+msgid ""
+"Add the exact coordinates (latitude, longitude) above to see the map and "
+"nearby places."
+msgstr ""
+"أضف الإحداثيات الدقيقة (خط العرض، خط الطول) بالأعلى لعرض الخريطة والأماكن "
+"القريبة."
+
+msgid "All"
+msgstr "الكل"
+
+msgid "All types"
+msgstr "كل الأنواع"
+
+msgid "Banks & ATMs"
+msgstr "البنوك وماكينات الصراف"
+
+msgid ""
+"Editing the whole plan row by row and uploading Excel files work best on a "
+"computer (Full site link at the bottom)."
+msgstr ""
+"تعديل الخطة كاملة صفًا بصف ورفع ملفات Excel أسهل على الكمبيوتر (رابط الموقع "
+"الكامل بالأسفل)."
+
+msgid "Feature request"
+msgstr "طلب ميزة"
+
+msgid "Feature requests"
+msgstr "طلبات الميزات"
+
+msgid "Feedback"
+msgstr "الملاحظات"
+
+msgid "Feedback & ideas"
+msgstr "الملاحظات والأفكار"
+
+msgid "Full site"
+msgstr "الموقع الكامل"
+
+msgid "General feedback"
+msgstr "ملاحظة عامة"
+
+msgid "Gyms & sports"
+msgstr "النوادي الرياضية"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Hospitals & clinics"
+msgstr "المستشفيات والعيادات"
+
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+msgid "Map"
+msgstr "الخريطة"
+
+msgid "Mark this payment as paid in full?"
+msgstr "تسجيل هذه الدفعة كمدفوعة بالكامل؟"
+
+msgid "More"
+msgstr "المزيد"
+
+msgid "My messages"
+msgstr "رسائلي"
+
+msgid "My properties"
+msgstr "عقاراتي"
+
+msgid "New"
+msgstr "جديد"
+
+msgid "No ideas yet — yours could be the first!"
+msgstr "لا توجد طلبات بعد — كن الأول."
+
+msgid "Not planned"
+msgstr "غير مخطط"
+
+msgid "Nothing here."
+msgstr "لا يوجد شيء."
+
+msgid "Open in Google Maps"
+msgstr "فتح في خرائط جوجل"
+
+msgid "Petrol stations"
+msgstr "محطات الوقود"
+
+msgid "Phone view"
+msgstr "عرض الهاتف"
+
+msgid "Places within %(r)s m from OpenStreetMap — may be incomplete."
+msgstr "أماكن ضمن %(r)s متر من OpenStreetMap — قد تكون غير مكتملة."
+
+msgid "Planned"
+msgstr "مخطط"
+
+msgid "Reply from us"
+msgstr "ردنا"
+
+msgid "Reply to your message: %(t)s"
+msgstr "رد على رسالتك: %(t)s"
+
+msgid "Restaurants & cafés"
+msgstr "المطاعم والمقاهي"
+
+msgid "Satellite"
+msgstr "قمر صناعي"
+
+msgid "Save & email reply"
+msgstr "حفظ وإرسال الرد"
+
+msgid "See every payment of this property"
+msgstr "عرض كل دفعات هذا العقار"
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Send feedback"
+msgstr "أرسل ملاحظة"
+
+msgid "Send us a message"
+msgstr "أرسل لنا رسالة"
+
+msgid "Show nearby"
+msgstr "عرض الأماكن القريبة"
+
+msgid "Something isn't working"
+msgstr "شيء لا يعمل"
+
+msgid "Soon"
+msgstr "قريبًا"
+
+msgid "Street map"
+msgstr "خريطة الشوارع"
+
+msgid ""
+"Tell us what would make this better, report a problem, or vote for the "
+"features you'd like next. We read everything."
+msgstr "أخبرنا بما نحسّنه، أو أبلغ عن مشكلة، أو صوّت للميزات التي تريدها."
+
+msgid "Thank you! We read every message."
+msgstr "شكرًا لك! نقرأ كل رسالة."
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "To pay"
+msgstr "للدفع"
+
+msgid ""
+"Use the arrows to move a property up or down. The order is saved "
+"automatically."
+msgstr "استخدم الأسهم لتحريك العقار لأعلى أو لأسفل. يُحفظ الترتيب تلقائيًا."
+
+msgid "Use the full site"
+msgstr "استخدم الموقع الكامل"
+
+msgid "Vote"
+msgstr "صوّت"
+
+msgid "You haven't sent us anything yet — we'd love to hear from you."
+msgstr "لم ترسل شيئًا بعد."
+
+msgid "details"
+msgstr "التفاصيل"
+
+msgid "due in 30 days"
+msgstr "مستحقة خلال 30 يومًا"
+
+msgid "language, currency, theme"
+msgstr "اللغة، العملة، المظهر"
+
+msgid "nearby places server (Overpass API)"
+msgstr "خادم الأماكن القريبة (Overpass API)"
+
+msgid "nearby search radius (metres)"
+msgstr "نطاق البحث (متر)"
+
+msgid "new"
+msgstr "جديد"
+
+msgid "page"
+msgstr "الصفحة"
+
+msgid "reply from us"
+msgstr "ردنا"
+
+msgid "status"
+msgstr "الحالة"
+
+msgid "title"
+msgstr "العنوان"
+
+msgid "6-digit code from your phone"
+msgstr "رمز من 6 أرقام من هاتفك"
+
+msgid "Admin settings"
+msgstr "إعدادات المسؤول"
+
+msgid "Authenticator app"
+msgstr "تطبيق المصادقة"
+
+msgid "Confirm it's you"
+msgstr "تأكيد هويتك"
+
+msgid "Database tables"
+msgstr "جداول قاعدة البيانات"
+
+msgid "Email me the code instead"
+msgstr "أرسل الرمز بالبريد بدلًا من ذلك"
+
+msgid "Face ID, fingerprint, Windows Hello"
+msgstr "بصمة الوجه أو الإصبع، Windows Hello"
+
+msgid "Lost or changed your phone? Use a saved code"
+msgstr "فقدت هاتفك أو غيّرته؟ استخدم رمزًا محفوظًا"
+
+msgid ""
+"No access to your authenticator? Ask the site administrator to reset your "
+"two-factor sign-in."
+msgstr ""
+"لا يمكنك الوصول لتطبيق المصادقة؟ اطلب من مسؤول الموقع إعادة ضبط التحقق "
+"الثنائي."
+
+msgid "No, ask every time"
+msgstr "لا، اسألني كل مرة"
+
+msgid ""
+"Open Google Authenticator or Microsoft Authenticator on your phone and type "
+"the 6-digit code for this site."
+msgstr ""
+"افتح Google Authenticator أو Microsoft Authenticator على هاتفك واكتب الرمز "
+"المكون من 6 أرقام لهذا الموقع."
+
+msgid "Other ways to sign in"
+msgstr "طرق أخرى لتسجيل الدخول"
+
+msgid "Passkey or security key"
+msgstr "مفتاح المرور أو مفتاح الأمان"
+
+msgid "Recovery code"
+msgstr "رمز الاسترداد"
+
+msgid "Remember this device?"
+msgstr "تذكر هذا الجهاز؟"
+
+msgid "Sign In"
+msgstr "تسجيل الدخول"
+
+msgid "Text me a new code"
+msgstr "أرسل لي رمزًا جديدًا"
+
+msgid "Text me a new code in %s"
+msgstr "إرسال رمز جديد بعد %s"
+
+msgid "The email could not be sent (%(e)s)."
+msgstr "تعذر إرسال البريد (%(e)s)."
+
+msgid ""
+"Type one of the recovery codes you saved when you set up two-factor sign-in."
+" Each code works once."
+msgstr ""
+"اكتب أحد رموز الاسترداد التي حفظتها عند إعداد التحقق الثنائي. كل رمز يعمل "
+"مرة واحدة."
+
+msgid "We emailed a 6-digit code to %(email)s."
+msgstr "أرسلنا رمزًا من 6 أرقام إلى %(email)s."
+
+msgid "We emailed a code to %(e)s."
+msgstr "أرسلنا رمزًا إلى %(e)s."
+
+msgid "Yes, this is my device"
+msgstr "نعم، هذا جهازي"
+
+msgid "Your %(site)s sign-in code"
+msgstr "رمز الدخول إلى %(site)s"
+
+msgid "email, SMS, users, feedback"
+msgstr "البريد، الرسائل، المستخدمون، الملاحظات"
+
+msgid "recovery code"
+msgstr "رمز الاسترداد"
+
+msgid "Send a new code in %s"
+msgstr "إرسال رمز جديد بعد %s"
+
+msgid "Check your spam or junk folder too."
+msgstr "تحقق من مجلد الرسائل غير المرغوب فيها أيضًا."
+
+msgid "Use a different account"
+msgstr "استخدم حسابًا آخر"
+
+msgid "Need help?"
+msgstr "تحتاج مساعدة؟"
+
+msgid ""
+"We've sent a code to %(recipient)s. It expires shortly, so enter it soon."
+msgstr "أرسلنا رمزًا إلى %(recipient)s. ينتهي قريبًا، لذا أدخله سريعًا."
+
+msgid ""
+"On your own phone or computer we can skip the code for %(period)s. Don't "
+"choose this on a shared or public computer."
+msgstr ""
+"على هاتفك أو جهازك الخاص يمكننا تخطي الرمز لمدة %(period)s. لا تختر ذلك على "
+"جهاز مشترك أو عام."
+
+msgid "Looking for settings?"
+msgstr "تبحث عن الإعدادات؟"
+
+msgid ""
+"Email (SMTP / Microsoft 365), SMS, pausing the site and users are in Site "
+"admin:"
+msgstr ""
+"البريد (SMTP / مايكروسوفت 365) والرسائل وإيقاف الموقع والمستخدمون موجودة في "
+"إدارة الموقع:"
+
+msgid ""
+"Nearby places could not be loaded right now. Please try again in a few "
+"minutes."
+msgstr "تعذر تحميل الأماكن القريبة الآن. حاول مرة أخرى بعد بضع دقائق."
+
+msgid "Within"
+msgstr "ضمن"
+
+msgid "No name on the map"
+msgstr "بدون اسم على الخريطة"
+
+msgid "Nothing found for:"
+msgstr "لم يُعثر على:"
+
+msgid "try a larger distance."
+msgstr "جرّب مسافة أكبر."
+
+msgid "Search again (ignore saved results)"
+msgstr "ابحث من جديد (تجاهل النتائج المحفوظة)"
+
+msgid "Forget all saved nearby-place searches?"
+msgstr "حذف كل عمليات البحث المحفوظة عن الأماكن القريبة؟"
+
+msgid "Clear saved nearby places"
+msgstr "مسح الأماكن القريبة المحفوظة"
+
+msgid ""
+"Places come from OpenStreetMap, which is filled in by volunteers — new "
+"compounds may be missing places. Searches are saved for 14 days; ↻ searches "
+"again."
+msgstr ""
+"الأماكن من OpenStreetMap التي يحدّثها متطوعون — قد تنقص أماكن في الكمبوندات "
+"الجديدة. تُحفظ نتائج البحث 14 يومًا؛ ↻ للبحث من جديد."
+
+msgid "Still to pay"
+msgstr "المتبقي للدفع"
+
+msgid "Next"
+msgstr "القادمة"
+
+msgid "Fully paid"
+msgstr "مدفوع بالكامل"
+
+msgid "No payments here yet"
+msgstr "لا توجد دفعات بعد"
+
+msgid "Map & nearby"
+msgstr "الخريطة والأماكن القريبة"
+
+msgid "Edit details"
+msgstr "تعديل البيانات"
+
+#, python-format
+msgid "%(p)s% paid"
+msgstr "مدفوع %(p)s%"
+
+#, python-format
+msgid "%(d)s of %(t)s steps done"
+msgstr "تم %(d)s من %(t)s خطوات"
+
+#, python-format
+msgid "%(u)s asked to list %(p)s for sale%(o)s."
+msgstr "طلب %(u)s عرض %(p)s للبيع%(o)s."
+
+#, python-format
+msgid "%(u)s sent their ID for seller verification."
+msgstr "أرسل %(u)s هويته للتحقق كبائع."
+
+msgid "= discounted by the owner."
+msgstr "= خصم من المالك."
+
+msgid "A percentage between 0 and 100."
+msgstr "نسبة بين 0 و 100."
+
+msgid "Allow “Over”"
+msgstr "السماح بـ«الأوفر»"
+
+msgid "Allowed by the admin."
+msgstr "مسموح من المسؤول."
+
+msgid "Approve"
+msgstr "موافقة"
+
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+msgid "Ask for changes"
+msgstr "طلب تعديلات"
+
+msgid "Ask for more"
+msgstr "طلب معلومات إضافية"
+
+msgid "At least 3 photos"
+msgstr "3 صور على الأقل"
+
+msgid "At least one contact (developer / sales)"
+msgstr "جهة اتصال واحدة على الأقل (المطور / المبيعات)"
+
+msgid ""
+"Before a property can be listed for sale we check who the seller is. This "
+"protects buyers and you. Your ID is only seen by our admin team and is never"
+" shown on listings."
+msgstr ""
+"قبل عرض أي عقار للبيع نتحقق من هوية البائع، لحماية المشترين ولحمايتك. لا "
+"يطّلع على هويتك إلا فريق الإدارة ولا تظهر أبدًا في الإعلانات."
+
+msgid "Almost there — before you list"
+msgstr "قبل أن تعرض عقارك"
+
+msgid "British pounds (£)"
+msgstr "الجنيه الإسترليني (£)"
+
+msgid "Buyers will see:"
+msgstr "سيرى المشترون:"
+
+msgid "Cancel request"
+msgstr "إلغاء الطلب"
+
+msgid "Changes needed"
+msgstr "مطلوب تعديلات"
+
+msgid "Contract uploaded"
+msgstr "تم رفع العقد"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Discount"
+msgstr "الخصم"
+
+msgid "Discounted only"
+msgstr "المخفّضة فقط"
+
+msgid "Driving licence"
+msgstr "رخصة القيادة"
+
+msgid ""
+"Each payment the owner made is valued in foreign currency at the exchange "
+"rate on the day it was paid, then converted back at today’s rate — so the "
+"price keeps the real value of the money paid."
+msgstr ""
+"كل دفعة سددها المالك تُقيَّم بالعملة الأجنبية بسعر الصرف يوم سدادها، ثم "
+"تُحوَّل بسعر اليوم — فيحافظ السعر على القيمة الحقيقية للمبالغ المدفوعة."
+
+msgid "Egyptian national ID"
+msgstr "بطاقة الرقم القومي"
+
+msgid "Enter the discount."
+msgstr "أدخل قيمة الخصم."
+
+msgid "Exact location on the map"
+msgstr "الموقع الدقيق على الخريطة"
+
+msgid "E£ today"
+msgstr "ج.م اليوم"
+
+msgid "Finish the checklist first."
+msgstr "أكمل قائمة المتطلبات أولًا."
+
+msgid "Fix"
+msgstr "إكمال"
+
+msgid ""
+"Good news — your identity is verified. You can now request your properties "
+"to be listed for sale."
+msgstr "خبر سار — تم التحقق من هويتك. يمكنك الآن طلب عرض عقاراتك للبيع."
+
+msgid "Hidden from the For sale page."
+msgstr "تم الإخفاء من صفحة البيع."
+
+msgid "Hide from the For sale page"
+msgstr "إخفاء من صفحة البيع"
+
+msgid ""
+"I confirm I am the owner (or legally authorised to sell) and the details are"
+" true"
+msgstr "أؤكد أنني المالك (أو مفوض قانونيًا بالبيع) وأن البيانات صحيحة"
+
+msgid "ID document"
+msgstr "وثيقة الهوية"
+
+msgid "Inflation-protected cost"
+msgstr "التكلفة المحمية من التضخم"
+
+msgid "Inflation-protected price"
+msgstr "سعر محمي من التضخم"
+
+msgid "Layout or floor plan uploaded"
+msgstr "تم رفع المسقط أو المخطط"
+
+msgid "Listing details saved."
+msgstr "تم حفظ بيانات الإعلان."
+
+msgid "Listing request withdrawn."
+msgstr "تم سحب طلب الإعلان."
+
+msgid "Listing status"
+msgstr "حالة الإعلان"
+
+#, python-format
+msgid "Listing to approve: %(p)s"
+msgstr "إعلان بانتظار الموافقة: %(p)s"
+
+msgid "Listings"
+msgstr "الإعلانات"
+
+msgid "Master plan uploaded"
+msgstr "تم رفع المخطط العام"
+
+msgid "Message to the member (needed when asking for more information)"
+msgstr "رسالة للعضو (مطلوبة عند طلب معلومات إضافية)"
+
+msgid "Message to the owner (optional)"
+msgstr "رسالة للمالك (اختياري)"
+
+msgid "Missing:"
+msgstr "ناقص:"
+
+msgid "More information needed"
+msgstr "مطلوب معلومات إضافية"
+
+msgid "Name, development, developer and full price"
+msgstr "الاسم والمشروع والمطور والسعر الكامل"
+
+msgid ""
+"Needs the admin's permission — we'll review it with your listing request."
+msgstr "يحتاج موافقة المسؤول — سنراجعه مع طلب الإعلان."
+
+msgid "No discount"
+msgstr "بدون خصم"
+
+msgid "Not requested"
+msgstr "لم يُطلب"
+
+msgid "Not started"
+msgstr "لم يبدأ"
+
+msgid "Open ID"
+msgstr "فتح الهوية"
+
+msgid "Open proof of ownership"
+msgstr "فتح إثبات الملكية"
+
+msgid "Over requested"
+msgstr "الأوفر المطلوب"
+
+msgid ""
+"Paid to the owner. The buyer then continues the remaining installments with "
+"the developer."
+msgstr "يُدفع للمالك، ثم يستكمل المشتري باقي الأقساط مع المطور."
+
+msgid "Passport"
+msgstr "جواز السفر"
+
+msgid "Payment plan with the payments made so far"
+msgstr "خطة السداد مع الدفعات المسددة"
+
+msgid "Percentage (%)"
+msgstr "نسبة (%)"
+
+msgid "Please check your details."
+msgstr "يرجى مراجعة بياناتك."
+
+msgid "Price"
+msgstr "السعر"
+
+msgid "Price & listing"
+msgstr "السعر والإعلان"
+
+msgid "Price to you (paid by the buyer)"
+msgstr "المبلغ لك (يدفعه المشتري)"
+
+msgid ""
+"Prices protect what owners really paid: each payment is valued in US$ or £ "
+"at the rate on the day it was made."
+msgstr ""
+"الأسعار تحمي ما دفعه الملاك فعلًا: كل دفعة تُقيَّم بالدولار أو الإسترليني "
+"بسعر يوم سدادها."
+
+msgid "Profile name"
+msgstr "الاسم في الملف"
+
+msgid ""
+"Public: title, price, description, area, unit details and the photos you "
+"tick. Private: your payments, documents, contacts and ID."
+msgstr ""
+"علني: العنوان والسعر والوصف والمنطقة وتفاصيل الوحدة والصور التي تختارها. "
+"خاص: دفعاتك ومستنداتك وجهات الاتصال وهويتك."
+
+msgid "Remaining installments the buyer takes over"
+msgstr "الأقساط المتبقية التي يتحملها المشتري"
+
+msgid "Remove from website"
+msgstr "إزالة من الموقع"
+
+msgid "Remove this listing from the website?"
+msgstr "إزالة هذا الإعلان من الموقع؟"
+
+msgid "Request listing"
+msgstr "طلب عرض للبيع"
+
+msgid "Residence permit"
+msgstr "تصريح الإقامة"
+
+msgid "Seller verification"
+msgstr "التحقق من البائع"
+
+#, python-format
+msgid "Seller verification to review: %(u)s"
+msgstr "تحقق بائع للمراجعة: %(u)s"
+
+msgid "Seller verification: more information needed"
+msgstr "التحقق من البائع: مطلوب معلومات إضافية"
+
+msgid "Seller verified"
+msgstr "بائع موثّق"
+
+msgid "Send for verification"
+msgstr "إرسال للتحقق"
+
+msgid "Sent for approval. We'll email you when it's approved."
+msgstr "أُرسل للموافقة. سنراسلك عند الموافقة."
+
+#, python-format
+msgid "Sent on %(d)s — waiting for review. We'll email you."
+msgstr "أُرسل في %(d)s — بانتظار المراجعة. سنراسلك."
+
+#, python-format
+msgid "Sent on %(d)s. We'll email you when it's approved."
+msgstr "أُرسل في %(d)s. سنراسلك عند الموافقة."
+
+msgid "Show on the For sale page"
+msgstr "إظهار في صفحة البيع"
+
+msgid ""
+"Thank you — we'll review your details and email you, usually within 2 "
+"working days."
+msgstr "شكرًا — سنراجع بياناتك ونراسلك، عادةً خلال يومي عمل."
+
+#, python-format
+msgid ""
+"The Egyptian pound has lost much of its value. To protect you, each payment "
+"is valued in %(c)s at the rate on the day you paid it, then converted back "
+"to E£ at today's rate."
+msgstr ""
+"فقد الجنيه المصري كثيرًا من قيمته. لحمايتك، تُقيَّم كل دفعة بـ %(c)s بسعر "
+"يوم سدادها ثم تُحوَّل للجنيه بسعر اليوم."
+
+msgid "The Over amount can't be negative."
+msgstr "لا يمكن أن يكون الأوفر سالبًا."
+
+msgid "This listing isn't approved yet."
+msgstr "لم تتم الموافقة على هذا الإعلان بعد."
+
+msgid "US dollars ($)"
+msgstr "الدولار الأمريكي ($)"
+
+msgid "Unit details: type, size and bedrooms"
+msgstr "تفاصيل الوحدة: النوع والمساحة والغرف"
+
+msgid "Update my details"
+msgstr "تحديث بياناتي"
+
+#, python-format
+msgid "Value protected in %(c)s"
+msgstr "القيمة محمية بـ %(c)s"
+
+msgid "Value today"
+msgstr "القيمة اليوم"
+
+msgid "Verify the seller first"
+msgstr "تحقق من البائع أولًا"
+
+msgid "Verify the seller first (Seller verification)."
+msgstr "تحقق من البائع أولًا (التحقق من البائع)."
+
+msgid "Waiting for approval"
+msgstr "بانتظار الموافقة"
+
+msgid "Waiting for review"
+msgstr "بانتظار المراجعة"
+
+msgid "We need a little more information:"
+msgstr "نحتاج بعض المعلومات الإضافية:"
+
+msgid "What your payments are worth today"
+msgstr "قيمة دفعاتك اليوم"
+
+msgid "Withdraw listing"
+msgstr "سحب الإعلان"
+
+msgid "Withdraw this listing? You would need approval again."
+msgstr "سحب الإعلان؟ ستحتاج لموافقة جديدة."
+
+#, python-format
+msgid "Worth in %(c)s when paid"
+msgstr "القيمة بـ %(c)s وقت السداد"
+
+msgid "You are verified as a seller."
+msgstr "أنت بائع موثّق."
+
+msgid ""
+"You can now show it on the For sale page from the property's Sell / listing "
+"tab."
+msgstr "يمكنك الآن إظهاره في صفحة البيع من تبويب البيع / الإعلان."
+
+msgid "You paid"
+msgstr "دفعت"
+
+msgid "You're verified as a seller"
+msgstr "تم توثيقك كبائع"
+
+msgid "Your identity verified by us"
+msgstr "التحقق من هويتك"
+
+#, python-format
+msgid "Your listing is approved: %(p)s"
+msgstr "تمت الموافقة على إعلانك: %(p)s"
+
+#, python-format
+msgid "Your listing needs changes: %(p)s"
+msgstr "إعلانك يحتاج تعديلات: %(p)s"
+
+msgid "Your profile: name, phone and country"
+msgstr "ملفك: الاسم والهاتف والدولة"
+
+msgid "Your property is now on the For sale page."
+msgstr "عقارك الآن في صفحة البيع."
+
+msgid "Your recorded amount"
+msgstr "المبلغ الذي سجلته"
+
+msgid "an “Over” amount is allowed (admin)"
+msgstr "مسموح بـ«أوفر» (المسؤول)"
+
+msgid "asks to add an Over amount"
+msgstr "يطلب إضافة أوفر"
+
+msgid "checklist"
+msgstr "المتطلبات"
+
+msgid "discount"
+msgstr "الخصم"
+
+msgid "discount value"
+msgstr "قيمة الخصم"
+
+msgid "full name as on your ID"
+msgstr "الاسم الكامل كما في الهوية"
+
+msgid "hidden"
+msgstr "مخفي"
+
+msgid "in Egyptian pounds, over the years"
+msgstr "بالجنيه المصري على مدار السنوات"
+
+msgid "installments"
+msgstr "أقساط"
+
+msgid "listing status"
+msgstr "حالة الإعلان"
+
+msgid "message from the admin"
+msgstr "رسالة من المسؤول"
+
+msgid "nationality"
+msgstr "الجنسية"
+
+msgid "not allowed yet"
+msgstr "غير مسموح بعد"
+
+msgid "photo or scan of your ID"
+msgstr "صورة أو مسح للهوية"
+
+msgid "proof of ownership (optional — e.g. contract first page)"
+msgstr "إثبات الملكية (اختياري — مثل الصفحة الأولى من العقد)"
+
+msgid "remaining installments with the developer"
+msgstr "الأقساط المتبقية مع المطور"
+
+msgid "requested"
+msgstr "تاريخ الطلب"
+
+msgid "reviewed by"
+msgstr "راجعه"
+
+msgid "seller not verified"
+msgstr "البائع غير موثّق"
+
+msgid "seller verified"
+msgstr "البائع موثّق"
+
+msgid "sent"
+msgstr "أُرسل"
+
+#, python-format
+msgid "today %(c)s1 = E£%(r)s"
+msgstr "اليوم 1%(c)s = %(r)s ج.م"
+
+msgid "value my payments in"
+msgstr "قيّم دفعاتي بـ"
+
+msgid "view"
+msgstr "عرض"
+
+msgid "visible"
+msgstr "ظاهر"
+
+msgid "visible for sale"
+msgstr "ظاهر للبيع"
+
+msgid "“Over” — amount on top of my costs (E£)"
+msgstr "«الأوفر» — مبلغ فوق تكلفتي (ج.م)"
+
+msgid ""
+"✓ = the amount you recorded as actually paid in that currency. ≈ = monthly "
+"average rate (exact daily rates start in March 2024). Property tax payments "
+"are not included."
+msgstr ""
+"✓ = المبلغ الذي سجلته كمدفوع فعليًا بتلك العملة. ≈ = متوسط سعر شهري (الأسعار"
+" اليومية الدقيقة من مارس 2024). لا تشمل دفعات الضريبة العقارية."
+
+#, python-format
+msgid "%(p)s% complete"
+msgstr "مكتمل %(p)s%"
+
+#, python-format
+msgid "%(u)s cancelled their request (%(svc)s)."
+msgstr "ألغى %(u)s طلبه (%(svc)s)."
+
+msgid "A contact with a phone number"
+msgstr "جهة اتصال برقم هاتف"
+
+msgid "A property for sale you are thinking of buying."
+msgstr "عقار معروض للبيع تفكر في شرائه."
+
+msgid "About"
+msgstr "نبذة"
+
+msgid "About the property for sale:"
+msgstr "عن العقار المعروض:"
+
+msgid "Accepted"
+msgstr "مقبول"
+
+msgid "Add developer"
+msgstr "إضافة مطور"
+
+msgid "Add solicitor"
+msgstr "إضافة محامٍ"
+
+msgid "Address and exact map location"
+msgstr "العنوان والموقع الدقيق"
+
+msgid "Ain Sokhna"
+msgstr "العين السخنة"
+
+msgid "Ain Sokhna & Galala"
+msgstr "العين السخنة والجلالة"
+
+msgid "Alexandria"
+msgstr "الإسكندرية"
+
+#, python-format
+msgid "All %(n)s projects"
+msgstr "كل المشروعات (%(n)s)"
+
+msgid "All Egypt"
+msgstr "كل مصر"
+
+msgid "All of Egypt"
+msgstr "كل مصر"
+
+msgid "Any city / area"
+msgstr "أي مدينة / منطقة"
+
+msgid "Any service"
+msgstr "أي خدمة"
+
+msgid "Any type"
+msgstr "أي نوع"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Appearance saved."
+msgstr "تم حفظ المظهر."
+
+msgid ""
+"Applies to every page for every visitor. Each colour theme has a light and a"
+" dark version (visitors still choose light or dark)."
+msgstr ""
+"يُطبَّق على كل الصفحات لكل الزوار. لكل نمط ألوان نسخة فاتحة وداكنة (ويختار "
+"الزائر بينهما)."
+
+msgid "Approved property solicitors"
+msgstr "محامو العقارات المعتمدون"
+
+msgid "Approved solicitors"
+msgstr "المحامون المعتمدون"
+
+msgid ""
+"Ask for the full payment plan, maintenance deposit and delivery date in "
+"writing."
+msgstr "اطلب خطة السداد الكاملة ووديعة الصيانة وموعد التسليم كتابةً."
+
+msgid "At least one payment receipt"
+msgstr "إيصال دفع واحد على الأقل"
+
+msgid "Bar Association no."
+msgstr "رقم القيد بالنقابة"
+
+msgid "Bar Association registration no."
+msgstr "رقم القيد بنقابة المحامين"
+
+msgid "Before you buy"
+msgstr "قبل أن تشتري"
+
+msgid ""
+"Built-in Egyptian illustrations are used until you upload your own photos. "
+"Use photos you own or are licensed to use (landscape, at least 1600 px "
+"wide)."
+msgstr ""
+"تُستخدم رسومات مصرية مدمجة حتى ترفع صورك. استخدم صورًا تملكها أو مرخصة لك "
+"(أفقية، بعرض 1600 بكسل على الأقل)."
+
+msgid "Buyer's checks before purchase"
+msgstr "فحص المشتري قبل الشراء"
+
+msgid "Buyer's guide"
+msgstr "دليل المشتري"
+
+msgid "Buying property in Egypt"
+msgstr "شراء عقار في مصر"
+
+msgid "Cancel this request?"
+msgstr "إلغاء هذا الطلب؟"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Caption / credit (optional)"
+msgstr "وصف / حقوق الصورة (اختياري)"
+
+msgid "Central Cairo & Giza"
+msgstr "وسط القاهرة والجيزة"
+
+msgid ""
+"Check the developer's licence and the project's building permits, and visit "
+"the site."
+msgstr "تحقق من ترخيص المطور وتصاريح البناء للمشروع، وقم بزيارة الموقع."
+
+#, python-format
+msgid "Checked on the official website in %(c)s."
+msgstr "تمت المراجعة على الموقع الرسمي في %(c)s."
+
+msgid "Choose a solicitor before you buy"
+msgstr "اختر محاميًا قبل الشراء"
+
+msgid "Choose a solicitor to check the property you are thinking of buying."
+msgstr "اختر محاميًا لفحص العقار الذي تفكر في شرائه."
+
+msgid "Choose a solicitor to check this property"
+msgstr "اختر محاميًا لفحص هذا العقار"
+
+msgid "Choose a solicitor to review or authenticate your contract."
+msgstr "اختر محاميًا لمراجعة عقدك أو توثيقه."
+
+msgid "Choose an approved solicitor"
+msgstr "اختر محاميًا معتمدًا"
+
+msgid "Please choose a picture up to 8 MB."
+msgstr "اختر صورة حتى 8 ميجابايت."
+
+msgid "Choose the property whose contract should be checked."
+msgstr "اختر العقار المطلوب مراجعة عقده."
+
+msgid "Choose this solicitor"
+msgstr "اختر هذا المحامي"
+
+msgid "Client"
+msgstr "العميل"
+
+msgid "Client request"
+msgstr "طلب عميل"
+
+msgid "Colour theme"
+msgstr "نمط الألوان"
+
+msgid ""
+"Complete details and documents make reminders, reports and selling easier. A"
+" listing needs at least"
+msgstr ""
+"اكتمال البيانات والمستندات يسهّل التذكيرات والتقارير والبيع. يحتاج الإعلان "
+"على الأقل"
+
+msgid "Compound or keyword…"
+msgstr "الكمبوند أو كلمة بحث…"
+
+msgid "Compound, city or keyword…"
+msgstr "الكمبوند أو المدينة أو كلمة بحث…"
+
+msgid "Contract authentication & registration (Shahr Aqari)"
+msgstr "توثيق العقد وتسجيله (الشهر العقاري)"
+
+msgid "Contract review"
+msgstr "مراجعة العقد"
+
+msgid "Declined"
+msgstr "مرفوض"
+
+msgid "Delta & Canal"
+msgstr "الدلتا والقناة"
+
+msgid "Delta & Canal (Mansoura, Ismailia, Port Said)"
+msgstr "الدلتا والقناة (المنصورة، الإسماعيلية، بورسعيد)"
+
+msgid "Demo"
+msgstr "تجريبي"
+
+msgid "Demo — not a real firm"
+msgstr "تجريبي — ليس مكتبًا حقيقيًا"
+
+msgid "Desert sand"
+msgstr "رمال الصحراء"
+
+msgid ""
+"Details come from each developer's official website and change over time — "
+"always confirm with the developer. Spotted something out of date?"
+msgstr ""
+"البيانات من الموقع الرسمي لكل مطور وقد تتغير — تأكد دائمًا من المطور. وجدت "
+"معلومة قديمة؟"
+
+msgid "Details complete"
+msgstr "اكتمال البيانات"
+
+msgid "Developer, project or area…"
+msgstr "المطور أو المشروع أو المنطقة…"
+
+msgid ""
+"Developers and their projects across Egypt — Cairo, the North Coast, the Red"
+" Sea, Ain Sokhna and more — with official websites and hotlines."
+msgstr ""
+"المطورون ومشروعاتهم في كل مصر — القاهرة والساحل الشمالي والبحر الأحمر والعين"
+" السخنة وغيرها — مع المواقع الرسمية والخطوط الساخنة."
+
+msgid "Developers guide"
+msgstr "دليل المطورين"
+
+msgid "Device font"
+msgstr "خط الجهاز"
+
+msgid "Download report"
+msgstr "تحميل التقرير"
+
+msgid "East Cairo"
+msgstr "شرق القاهرة"
+
+msgid "East Cairo (New Cairo, Mostakbal City, Madinaty, Shorouk)"
+msgstr "شرق القاهرة (القاهرة الجديدة، مستقبل سيتي، مدينتي، الشروق)"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid ""
+"Edit a developer to change its contact details or add, edit and remove its "
+"projects."
+msgstr "عدّل المطور لتغيير بيانات الاتصال أو إضافة مشروعاته وتعديلها وحذفها."
+
+msgid "Emerald"
+msgstr "زمردي"
+
+msgid "Explore Egypt"
+msgstr "استكشف مصر"
+
+msgid "Fee quoted"
+msgstr "الأتعاب المقترحة"
+
+msgid "Filled in from the map when left empty."
+msgstr "تُملأ من الخريطة إذا تُركت فارغة."
+
+msgid "Find property for sale"
+msgstr "ابحث عن عقار للبيع"
+
+#, python-format
+msgid "For %(s)s · received %(d)s"
+msgstr "إلى %(s)s · وصل في %(d)s"
+
+msgid ""
+"For resale, get the developer's clearance (mukhalasa) showing what was paid "
+"and what is left."
+msgstr "في إعادة البيع، احصل على مخالصة المطور التي توضح المدفوع والمتبقي."
+
+msgid "Full width, top menu"
+msgstr "عرض كامل، قائمة علوية"
+
+msgid "Graphite"
+msgstr "رمادي"
+
+msgid "Guide"
+msgstr "الدليل"
+
+msgid ""
+"Have an independent property solicitor review the contract before you sign "
+"or transfer money."
+msgstr "اجعل محامي عقارات مستقلًا يراجع العقد قبل التوقيع أو تحويل أي مبلغ."
+
+msgid "Have your contract reviewed"
+msgstr "راجِع عقدك مع محامٍ"
+
+msgid "Help selling my property"
+msgstr "المساعدة في بيع عقاري"
+
+msgid "Hidden"
+msgstr "مخفي"
+
+msgid "Hide"
+msgstr "إخفاء"
+
+msgid "Home page (large photo)"
+msgstr "الصفحة الرئيسية (صورة كبيرة)"
+
+msgid "Homes for sale & developers"
+msgstr "عقارات للبيع ومطورون"
+
+msgid "How complete is this property?"
+msgstr "ما مدى اكتمال بيانات هذا العقار؟"
+
+msgid "How complete the details and documents are"
+msgstr "مدى اكتمال البيانات والمستندات"
+
+msgid ""
+"Independent lawyers we have approved to review and authenticate property "
+"contracts, check a property before you buy, and handle powers of attorney."
+msgstr ""
+"محامون مستقلون اعتمدناهم لمراجعة عقود العقارات وتوثيقها وفحص العقار قبل "
+"الشراء وإعداد التوكيلات."
+
+msgid "Layout"
+msgstr "التخطيط"
+
+msgid "Layout or floor plan"
+msgstr "المسقط أو المخطط"
+
+msgid "Leave empty for the default."
+msgstr "اتركه فارغًا للافتراضي."
+
+msgid ""
+"Homes listed directly by verified owners, at prices that protect what they "
+"really paid."
+msgstr "معروضة مباشرة من ملاك موثقين، بأسعار تحمي ما دفعوه فعلًا."
+
+msgid "Menu across the top"
+msgstr "قائمة في الأعلى"
+
+msgid "Menu down the side"
+msgstr "قائمة جانبية"
+
+msgid "Midnight"
+msgstr "منتصف الليل"
+
+msgid "My solicitor requests"
+msgstr "طلباتي للمحامين"
+
+msgid "Name, development, developer, price, finishing and status"
+msgstr "الاسم والمشروع والمطور والسعر والتشطيب والحالة"
+
+msgid "New Administrative Capital"
+msgstr "العاصمة الإدارية الجديدة"
+
+msgid "New Capital"
+msgstr "العاصمة الجديدة"
+
+msgid "New request"
+msgstr "طلب جديد"
+
+#, python-format
+msgid "New request from %(site)s: %(svc)s"
+msgstr "طلب جديد من %(site)s: %(svc)s"
+
+msgid "Nile blue"
+msgstr "أزرق النيل"
+
+msgid "No approved solicitors yet in this area."
+msgstr "لا يوجد محامون معتمدون في هذه المنطقة بعد."
+
+msgid "No documents shared."
+msgstr "لا توجد مستندات مشاركة."
+
+msgid "We couldn't find a match — try another area or fewer filters."
+msgstr "لا توجد عقارات مطابقة — جرّب منطقة أخرى."
+
+msgid "No requests yet."
+msgstr "لا توجد طلبات بعد."
+
+msgid "No reviews yet"
+msgstr "لا توجد تقييمات بعد"
+
+msgid "No reviews yet."
+msgstr "لا توجد تقييمات بعد."
+
+msgid ""
+"No solicitors yet. Add the lawyers you trust; they appear on the website "
+"once approved."
+msgstr ""
+"لا يوجد محامون بعد. أضف المحامين الذين تثق بهم؛ يظهرون على الموقع بعد "
+"اعتمادهم."
+
+msgid "North Coast"
+msgstr "الساحل الشمالي"
+
+msgid "North Coast (Sahel, Ras El Hekma, New Alamein)"
+msgstr "الساحل الشمالي (الساحل، رأس الحكمة، العلمين الجديدة)"
+
+msgid "Nothing found."
+msgstr "لا توجد نتائج."
+
+msgid "Office"
+msgstr "المكتب"
+
+msgid "Photo added."
+msgstr "تمت إضافة الصورة."
+
+msgid "Post review"
+msgstr "نشر التقييم"
+
+msgid "Power of attorney (Tawkeel)"
+msgstr "توكيل"
+
+msgid "Profile & reviews"
+msgstr "الملف والتقييمات"
+
+msgid "Projects"
+msgstr "المشروعات"
+
+#, python-format
+msgid "Property details at least %(n)s%% complete (now %(p)s%%)"
+msgstr "بيانات العقار مكتملة بنسبة %(n)s%% على الأقل (الآن %(p)s%%)"
+
+msgid "Property for sale"
+msgstr "عقار للبيع"
+
+msgid "Purchase type and ownership status"
+msgstr "نوع الشراء وحالة الملكية"
+
+msgid "Red Sea"
+msgstr "البحر الأحمر"
+
+msgid "Red Sea (Hurghada, El Gouna, Sahl Hasheesh)"
+msgstr "البحر الأحمر (الغردقة، الجونة، سهل حشيش)"
+
+msgid "Red Sea sunset"
+msgstr "غروب البحر الأحمر"
+
+msgid "Region and city"
+msgstr "المنطقة والمدينة"
+
+msgid ""
+"Register the contract (Shahr Aqari) or authenticate it at the notary when "
+"possible."
+msgstr "سجّل العقد في الشهر العقاري أو وثّقه بالتوثيق عند الإمكان."
+
+msgid "Remove this photo?"
+msgstr "حذف هذه الصورة؟"
+
+msgid "Request"
+msgstr "طلب"
+
+#, python-format
+msgid "Request %(n)s"
+msgstr "طلب %(n)s"
+
+msgid "Request cancelled"
+msgstr "تم إلغاء الطلب"
+
+msgid "Requests"
+msgstr "الطلبات"
+
+msgid "Review your experience"
+msgstr "قيّم تجربتك"
+
+msgid "Reviews"
+msgstr "التقييمات"
+
+msgid "Save and email the client"
+msgstr "حفظ ومراسلة العميل"
+
+msgid "Saved — the member has been emailed."
+msgstr "تم الحفظ — وتمت مراسلة العضو."
+
+msgid "Send request"
+msgstr "إرسال الطلب"
+
+#, python-format
+msgid ""
+"Sent to %(s)s. They will contact you; you can follow it under My solicitor "
+"requests."
+msgstr "أُرسل إلى %(s)s. سيتواصل معك؛ يمكنك متابعته في طلباتي للمحامين."
+
+msgid "Sent to the solicitor"
+msgstr "أُرسل للمحامي"
+
+msgid "Sharp"
+msgstr "حادة"
+
+msgid "Shown"
+msgstr "ظاهر"
+
+msgid "Soft"
+msgstr "ناعمة"
+
+#, python-format
+msgid "Solicitor request: %(svc)s"
+msgstr "طلب محامٍ: %(svc)s"
+
+msgid "Solicitors"
+msgstr "المحامون"
+
+msgid ""
+"Solicitors are independent: they agree their fees and work directly with "
+"you. Reviews come only from members who completed a request through this "
+"site."
+msgstr ""
+"المحامون مستقلون: يتفقون على الأتعاب ويعملون معك مباشرة. التقييمات فقط من "
+"أعضاء أكملوا طلبًا عبر الموقع."
+
+msgid "South Sinai"
+msgstr "جنوب سيناء"
+
+msgid "South Sinai (Sharm El Sheikh, Dahab)"
+msgstr "جنوب سيناء (شرم الشيخ، دهب)"
+
+msgid "Tell us"
+msgstr "أخبرنا"
+
+msgid "Thank you for your review."
+msgstr "شكرًا على تقييمك."
+
+msgid "The client cancelled this request."
+msgstr "ألغى العميل هذا الطلب."
+
+msgid ""
+"The solicitor gets a private link to the contract, plans, receipts and title"
+" documents of the chosen property — nothing else."
+msgstr ""
+"يحصل المحامي على رابط خاص لعقد العقار المختار ومخططاته وإيصالاته ومستندات "
+"ملكيته فقط."
+
+msgid "Thinking of buying here? Have the contract checked first:"
+msgstr "تفكر في الشراء هنا؟ راجِع العقد أولًا:"
+
+msgid "This private link is only for you. Please don't forward it."
+msgstr "هذا الرابط الخاص لك وحدك. يرجى عدم إعادة إرساله."
+
+msgid "Unit details (type, size, rooms, floor / flat or plot)"
+msgstr "تفاصيل الوحدة (النوع، المساحة، الغرف، الدور / الشقة أو القطعة)"
+
+#, python-format
+msgid "Update from %(s)s: %(st)s"
+msgstr "تحديث من %(s)s: %(st)s"
+
+msgid "Upload"
+msgstr "رفع"
+
+msgid "Uploaded"
+msgstr "المرفوعة"
+
+msgid "Upper Egypt"
+msgstr "صعيد مصر"
+
+msgid "Upper Egypt (Luxor, Aswan)"
+msgstr "صعيد مصر (الأقصر، أسوان)"
+
+msgid "Verified client"
+msgstr "عميل موثّق"
+
+msgid "Very round"
+msgstr "دائرية جدًا"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "View home page"
+msgstr "عرض الصفحة الرئيسية"
+
+msgid "Want a lawyer to check or authenticate your contract?"
+msgstr "تريد محاميًا يراجع عقدك أو يوثقه؟"
+
+msgid "Website"
+msgstr "الموقع"
+
+msgid "West Cairo"
+msgstr "غرب القاهرة"
+
+msgid "West Cairo (Sheikh Zayed, 6th of October)"
+msgstr "غرب القاهرة (الشيخ زايد، 6 أكتوبر)"
+
+msgid "What do you need?"
+msgstr "ماذا تحتاج؟"
+
+msgid "A few things still to add"
+msgstr "ما الذي ينقص"
+
+msgid "Write a review"
+msgstr "اكتب تقييمًا"
+
+msgid ""
+"Your name, email and phone are shared with this solicitor so they can "
+"contact you. They will confirm their fee before starting."
+msgstr ""
+"يُشارك اسمك وبريدك وهاتفك مع هذا المحامي للتواصل معك. سيؤكد أتعابه قبل "
+"البدء."
+
+msgid ""
+"Your own property (its contract and plans are shared with the solicitor)."
+msgstr "عقارك (يُشارك عقده ومخططاته مع المحامي)."
+
+msgid "Your reply"
+msgstr "ردك"
+
+msgid "region"
+msgstr "المنطقة"
+
+msgid "city / area"
+msgstr "المدينة / المنطقة"
+
+msgid "service"
+msgstr "الخدمة"
+
+msgid "phone for the solicitor"
+msgstr "هاتف للمحامي"
+
+msgid "share my contract, plans and receipts with the solicitor"
+msgstr "مشاركة عقدي ومخططاتي وإيصالاتي مع المحامي"
+
+msgid "message"
+msgstr "الرسالة"
+
+msgid "rating"
+msgstr "التقييم"
+
+msgid "your review"
+msgstr "تقييمك"
+
+msgid "needs"
+msgstr "يحتاج"
+
+msgid "checked"
+msgstr "روجع"
+
+msgid "open"
+msgstr "فتح"
+
+msgid "colour theme"
+msgstr "نمط الألوان"
+
+msgid "layout"
+msgstr "التخطيط"
+
+msgid "font"
+msgstr "الخط"
+
+msgid "corners"
+msgstr "الحواف"
+
+msgid "home page headline"
+msgstr "عنوان الصفحة الرئيسية"
+
+msgid "minimum property completion to request a listing (%)"
+msgstr "الحد الأدنى لاكتمال بيانات العقار لطلب الإعلان (%)"
+
+msgid "verified client"
+msgstr "عميل موثّق"
+
+msgid "contract value"
+msgstr "قيمة العقد"
+
+msgid "Your property in Egypt, wherever you live."
+msgstr "عقارك في مصر، أينما كنت."
+
+msgid "Every installment, receipt and contract in one place"
+msgstr "كل قسط وإيصال وعقد في مكان واحد"
+
+msgid "See what you really paid in £, € or $"
+msgstr "اعرف ما دفعته فعلاً بالجنيه الإسترليني أو اليورو أو الدولار"
+
+msgid "Reminders by email or SMS before payments are due"
+msgstr "تذكيرات بالبريد أو الرسائل قبل مواعيد الدفع"
+
+msgid "Sell with a price that protects your money's value"
+msgstr "بِع بسعر يحمي قيمة أموالك"
+
+msgid "Two-factor sign-in · your documents stay private"
+msgstr "تسجيل دخول بخطوتين · مستنداتك تبقى خاصة"
+
+msgid "Welcome back"
+msgstr "أهلاً بعودتك"
+
+msgid "Good to see you again. Sign in to pick up where you left off."
+msgstr "سجّل الدخول لإدارة عقاراتك."
+
+msgid "Forgot password?"
+msgstr "نسيت كلمة المرور؟"
+
+msgid "Show password"
+msgstr "إظهار كلمة المرور"
+
+msgid "Keep me signed in on this device"
+msgstr "ابقَ مسجلاً على هذا الجهاز"
+
+msgid "or"
+msgstr "أو"
+
+msgid "Sign in with a passkey"
+msgstr "الدخول بمفتاح المرور"
+
+msgid "Email me a sign-in code"
+msgstr "أرسل لي رمز دخول بالبريد"
+
+msgid "New here?"
+msgstr "جديد هنا؟"
+
+msgid "Create your free account"
+msgstr "أنشئ حسابك المجاني"
+
+msgid "It takes about a minute, and everything you add stays private to you."
+msgstr "يستغرق دقيقة. تبدأ بحساب فارغ وخاص."
+
+msgid ""
+"At least 10 characters. A short sentence is easy to remember and hard to "
+"guess."
+msgstr "10 أحرف على الأقل. جملة قصيرة سهلة التذكر وصعبة التخمين."
+
+msgid "Repeat password"
+msgstr "أعد كلمة المرور"
+
+msgid "Create account"
+msgstr "إنشاء الحساب"
+
+msgid ""
+"We'll email you a code to confirm your address. You can export or delete "
+"your data at any time."
+msgstr "سنرسل لك رمزاً لتأكيد بريدك. يمكنك تصدير بياناتك أو حذفها في أي وقت."
+
+msgid "Sign up with a passkey"
+msgstr "التسجيل بمفتاح المرور"
+
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+msgid "Explore"
+msgstr "استكشف"
+
+msgid "Homes for sale"
+msgstr "عقارات للبيع"
+
+msgid "Discounted homes"
+msgstr "عقارات مخفّضة"
+
+msgid "Profile & security"
+msgstr "الملف الشخصي والأمان"
+
+msgid "Forgot password"
+msgstr "نسيت كلمة المرور"
+
+msgid "Sign in to message us"
+msgstr "سجّل الدخول لمراسلتنا"
+
+msgid ""
+"Manage, maintain and sell your property in Egypt — from wherever you live."
+msgstr "أدِر عقارك في مصر وحافظ عليه وبِعه — من أي مكان تعيش فيه."
+
+msgid ""
+"Prices and dates in listings are set by owners and developers and may "
+"change. Not legal or financial advice."
+msgstr ""
+"الأسعار والمواعيد في الإعلانات يحددها الملاك والمطورون وقد تتغير. ليست "
+"استشارة قانونية أو مالية."
+
+msgid "Homes across Egypt"
+msgstr "عقارات في أنحاء مصر"
+
+msgid "Villas & pools"
+msgstr "فيلات وحمامات سباحة"
+
+msgid "Apartments & compounds"
+msgstr "شقق وكمبوندات"
+
+msgid "Move-in ready"
+msgstr "جاهز للسكن"
+
+msgid "Night & gold"
+msgstr "ليلي وذهبي"
+
+msgid "Showcase — big home page, dark header"
+msgstr "عرض — صفحة رئيسية كبيرة وشريط علوي داكن"
+
+msgid "Sign-in & register pages"
+msgstr "صفحات الدخول والتسجيل"
+
+msgid "Page footer"
+msgstr "تذييل الصفحة"
+
+msgid "Luxor & Upper Egypt"
+msgstr "الأقصر وصعيد مصر"
+
+msgid "Interiors"
+msgstr "تصميمات داخلية"
+
+msgid "For owners and buyers of property in Egypt, wherever they live"
+msgstr "لملاك ومشتري العقارات في مصر، أينما كانوا"
+
+msgid "Your home in Egypt,"
+msgstr "بيتك في مصر،"
+
+msgid "managed from anywhere."
+msgstr "تديره من أي مكان."
+
+msgid ""
+"North Coast · Red Sea · New Capital · East & West Cairo · Ain Sokhna · "
+"Alexandria · Upper Egypt"
+msgstr ""
+"الساحل الشمالي · البحر الأحمر · العاصمة الجديدة · شرق وغرب القاهرة · العين "
+"السخنة · الإسكندرية · الصعيد"
+
+msgid "Where"
+msgstr "أين"
+
+msgid "Any"
+msgstr "أي نوع"
+
+msgid "Discounted"
+msgstr "مخفّض"
+
+msgid "Search homes for sale"
+msgstr "ابحث عن عقارات للبيع"
+
+msgid "Featured"
+msgstr "مميز"
+
+msgid "Hand-picked this week"
+msgstr "مختارات هذا الأسبوع"
+
+msgid "Verified seller"
+msgstr "بائع موثّق"
+
+msgid "Asking"
+msgstr "السعر المطلوب"
+
+msgid "Recently listed"
+msgstr "أُضيف مؤخراً"
+
+msgid "Apartments"
+msgstr "شقق"
+
+msgid "Villas"
+msgstr "فيلات"
+
+msgid "Deals"
+msgstr "عروض"
+
+msgid "How it works"
+msgstr "كيف يعمل"
+
+msgid "Three steps to peace of mind"
+msgstr "ثلاث خطوات لراحة البال"
+
+msgid "Add your property"
+msgstr "أضف عقارك"
+
+msgid ""
+"Unit, payment plan, contract and contacts — or import them from the offline "
+"app."
+msgstr ""
+"الوحدة وخطة السداد والعقد وجهات الاتصال — أو استوردها من التطبيق غير المتصل."
+
+msgid "Track every payment"
+msgstr "تابع كل دفعة"
+
+msgid ""
+"Reminders before each installment, and what it really cost you in £, € or $."
+msgstr ""
+"تذكيرات قبل كل قسط، وتكلفته الفعلية عليك بالإسترليني أو اليورو أو الدولار."
+
+msgid "Sell with confidence"
+msgstr "بِع بثقة"
+
+msgid ""
+"A verified listing priced to protect your money's value, with approved "
+"solicitors."
+msgstr "إعلان موثّق بسعر يحمي قيمة أموالك، مع محامين معتمدين."
+
+msgid "Destinations"
+msgstr "الوجهات"
+
+msgid "Homes & developers"
+msgstr "عقارات ومطورون"
+
+msgid "Free for owners"
+msgstr "مجاني للملاك"
+
+msgid "Everything about your unit, in one private place."
+msgstr "كل ما يخص وحدتك، في مكان خاص واحد."
+
+msgid ""
+"Contracts, receipts, plans and photos. Property-tax estimates. Two-factor "
+"sign-in."
+msgstr ""
+"العقود والإيصالات والمخططات والصور. تقدير الضريبة العقارية. دخول بخطوتين."
+
+msgid "Guides & trusted help"
+msgstr "أدلة ومساعدة موثوقة"
+
+msgid "Developers guide — who builds where, with their projects and contacts"
+msgstr "دليل المطورين — من يبني وأين، مع مشروعاتهم وبيانات الاتصال"
+
+msgid "Approved solicitors — reviews, contract checks and authentication"
+msgstr "محامون معتمدون — تقييمات ومراجعة العقود وتوثيقها"
+
+msgid "Discounted listings — owners selling below their protected value"
+msgstr "إعلانات مخفّضة — ملاك يبيعون بأقل من القيمة المحمية"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Photo credits"
+msgstr "حقوق الصور"
+
+msgid ""
+"Photos on this site are used under free licences or belong to the site "
+"owner. Thank you to the photographers."
+msgstr ""
+"الصور في هذا الموقع مستخدمة بتراخيص حرة أو مملوكة لصاحب الموقع. شكراً "
+"للمصورين."
+
+msgid "Source: Wikimedia Commons"
+msgstr "المصدر: ويكيميديا كومنز"
+
+msgid ""
+"Use real photos of Egypt on every page. Pick them from Wikimedia Commons "
+"(free licences only — the photographer is credited automatically on the "
+"Photo credits page), or upload photos you own."
+msgstr ""
+"استخدم صوراً حقيقية لمصر في كل صفحة. اخترها من ويكيميديا كومنز (تراخيص حرة "
+"فقط — يُذكر المصور تلقائياً في صفحة حقوق الصور)، أو ارفع صوراً تملكها."
+
+msgid "Fill every empty place with real photos"
+msgstr "املأ كل الأماكن الفارغة بصور حقيقية"
+
+msgid "also replace the ones I already have"
+msgstr "واستبدل الموجودة أيضاً"
+
+msgid "Choose a photo"
+msgstr "اختر صورة"
+
+msgid "Upload my own photo instead"
+msgstr "ارفع صورتي الخاصة"
+
+msgid "In use"
+msgstr "مستخدمة"
+
+msgid "Search Wikimedia Commons, e.g. El Gouna marina"
+msgstr "ابحث في ويكيميديا كومنز، مثل: مارينا الجونة"
+
+msgid "Searching…"
+msgstr "جارٍ البحث…"
+
+msgid "No suitable photos found — try other words."
+msgstr "لم نجد صوراً مناسبة — جرّب كلمات أخرى."
+
+msgid "Could not reach Wikimedia Commons from the server."
+msgstr "تعذّر الوصول إلى ويكيميديا كومنز من الخادم."
+
+msgid "Photo added: %(name)s"
+msgstr "تمت إضافة الصورة: %(name)s"
+
+msgid "Could not add that photo: %(err)s"
+msgstr "تعذّرت إضافة الصورة: %(err)s"
+
+msgid ""
+"Downloading photos in the background — refresh this page in a minute or two."
+msgstr "جارٍ تنزيل الصور في الخلفية — حدّث الصفحة بعد دقيقة أو دقيقتين."
+
+msgid "Aqar — paper, night & gold (magazine style)"
+msgstr "عقار — ورقي وليلي وذهبي (أسلوب المجلات)"
+
+msgid "For owners and buyers of property in Egypt"
+msgstr "لملاك ومشتري العقارات في مصر"
+
+msgid ""
+"Track every installment, receipt and contract — and find homes for sale from"
+" verified owners across Egypt."
+msgstr ""
+"تابع كل قسط وإيصال وعقد — واعثر على عقارات للبيع من ملاك موثّقين في أنحاء "
+"مصر."
+
+msgid "Region"
+msgstr "المنطقة"
+
+msgid "Property type"
+msgstr "نوع العقار"
+
+msgid "Offers"
+msgstr "العروض"
+
+msgid "All listings"
+msgstr "كل الإعلانات"
+
+msgid "Developers and destinations"
+msgstr "المطورون والوجهات"
+
+msgid "Hand-picked"
+msgstr "مختارات"
+
+msgid "The latest homes from verified owners."
+msgstr "أحدث العقارات من ملاك موثّقين."
+
+msgid "Three steps to peace of mind."
+msgstr "ثلاث خطوات لراحة البال."
+
+msgid ""
+"Free for owners. Your documents stay private, protected by two-factor sign-"
+"in."
+msgstr "مجاني للملاك. مستنداتك تبقى خاصة ومحمية بتسجيل دخول بخطوتين."
+
+msgid "%(n)s regions. A choice for every goal."
+msgstr "%(n)s مناطق. خيارات لكل هدف."
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Exclusive offer"
+msgstr "عرض حصري"
+
+msgid "Below the protected value."
+msgstr "أقل من القيمة المحمية."
+
+msgid "Before discount"
+msgstr "قبل الخصم"
+
+msgid "Seller"
+msgstr "البائع"
+
+msgid "View this home"
+msgstr "شاهد هذا العقار"
+
+msgid "Installment calculator"
+msgstr "حاسبة الأقساط"
+
+msgid "What would the installments be?"
+msgstr "كم ستكون الأقساط؟"
+
+msgid ""
+"A quick estimate for a developer payment plan with no interest. Your "
+"contract decides the real figures."
+msgstr ""
+"تقدير سريع لخطة سداد من المطور بدون فوائد. عقدك هو الذي يحدد الأرقام "
+"الفعلية."
+
+msgid "Property price (E£)"
+msgstr "سعر العقار (ج.م)"
+
+msgid "Years"
+msgstr "السنوات"
+
+msgid "Every 3 months, about"
+msgstr "كل 3 أشهر، حوالي"
+
+msgid "Per month, about"
+msgstr "شهرياً، حوالي"
+
+msgid "Number of installments"
+msgstr "عدد الأقساط"
+
+msgid "Guides & trusted help."
+msgstr "أدلة ومساعدة موثوقة."
+
+msgid "Who builds where — projects and contacts across Egypt"
+msgstr "من يبني وأين — مشروعات وبيانات اتصال في أنحاء مصر"
+
+msgid "Reviews, contract checks and authentication"
+msgstr "تقييمات ومراجعة العقود وتوثيقها"
+
+msgid "Owners selling below their protected value"
+msgstr "ملاك يبيعون بأقل من القيمة المحمية"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "some payments need your attention."
+msgstr "بعض الدفعات تحتاج انتباهك."
+
+msgid "here is what is coming up."
+msgstr "إليك ما هو قادم."
+
+msgid ""
+"Change what you are reminded about in each property's Reminders tab, or in "
+"your"
+msgstr "غيّر ما تُذكَّر به من تبويب التذكيرات لكل عقار، أو من"
+
+msgid "notification settings"
+msgstr "إعدادات الإشعارات"
+
+msgid "See the email design"
+msgstr "شاهد تصميم البريد"
+
+msgid "Payment reminder"
+msgstr "تذكير بالدفع"
+
+msgid "Notification"
+msgstr "إشعار"
+
+msgid "Sahel — sand, deep teal & copper"
+msgstr "ساحل — رملي وأخضر مزرق داكن ونحاسي"
+
+msgid "homes for sale from verified owners"
+msgstr "عقارات للبيع من ملاك موثّقين"
+
+msgid "developers in the guide"
+msgstr "مطوراً في الدليل"
+
+msgid "projects across Egypt"
+msgstr "مشروعاً في أنحاء مصر"
+
+msgid "regions, coast to Upper Egypt"
+msgstr "مناطق، من الساحل إلى الصعيد"
+
+msgid "Explore Egypt, region by region."
+msgstr "استكشف مصر، منطقة بمنطقة."
+
+msgid "Size"
+msgstr "المساحة"
+
+msgid "Universities"
+msgstr "الجامعات"
+
+msgid "nearby places come from"
+msgstr "مصدر الأماكن القريبة"
+
+msgid "OpenStreetMap (free)"
+msgstr "خريطة الشارع المفتوحة (مجاناً)"
+
+msgid "Google Places (needs an API key)"
+msgstr "أماكن جوجل (يتطلب مفتاح API)"
+
+msgid "Google Places API key"
+msgstr "مفتاح Google Places API"
+
+msgid "Google map"
+msgstr "خريطة جوجل"
+
+msgid "Google satellite"
+msgstr "قمر صناعي جوجل"
+
+msgid "Places from Google"
+msgstr "الأماكن من جوجل"
+
+msgid "Places from OpenStreetMap"
+msgstr "الأماكن من خريطة الشارع المفتوحة"
+
+msgid "Google map could not be loaded, showing the standard map instead"
+msgstr "تعذّر تحميل خريطة جوجل، تُعرض الخريطة العادية بدلاً منها"
+
+msgid ""
+"Places come from Google (up to 20 nearest per type). Searches are saved for "
+"14 days; ↻ searches again."
+msgstr ""
+"الأماكن من جوجل (حتى أقرب 20 لكل نوع). تُحفظ نتائج البحث 14 يوماً؛ ↻ للبحث "
+"من جديد."
+
+msgid "Test the Google key now"
+msgstr "اختبر مفتاح جوجل الآن"
+
+msgid "Google maps & places"
+msgstr "خرائط وأماكن جوجل"
+
+msgid ""
+"Google refused the map key. In Google Cloud enable “Maps JavaScript API” for"
+" this key and allow this website address — see Site admin → Site."
+msgstr ""
+"رفضت جوجل مفتاح الخريطة. فعّل «Maps JavaScript API» لهذا المفتاح في Google "
+"Cloud واسمح بعنوان هذا الموقع — راجع إدارة الموقع ← الموقع."
+
+msgid "Illustrative photo"
+msgstr "صورة توضيحية"
+
+msgid "Illustrative photo — the owner has not added photos yet"
+msgstr "صورة توضيحية — لم يضف المالك صوراً بعد"
+
+msgid "Photo on Pexels"
+msgstr "الصورة على Pexels"
+
+msgid "Search, e.g. El Gouna marina"
+msgstr "ابحث، مثل: مارينا الجونة"
+
+msgid "Could not get photos from that source."
+msgstr "تعذّر جلب الصور من هذا المصدر."
+
+msgid "Pexels API key (free, from pexels.com/api)"
+msgstr "مفتاح Pexels API (مجاني من pexels.com/api)"
+
+msgid ""
+"Pexels offers free stock photos. Create a free account at pexels.com/api, "
+"copy the API key here and save — then you can pick Pexels photos below."
+msgstr ""
+"يوفر Pexels صوراً مجانية. أنشئ حساباً مجانياً على pexels.com/api وانسخ مفتاح"
+" API هنا واحفظ — ثم اختر صور Pexels أدناه."
+
+msgid "Sharing"
+msgstr "المشاركة"
+
+msgid "Share this property"
+msgstr "شارك هذا العقار"
+
+msgid "Their email address"
+msgstr "بريدهم الإلكتروني"
+
+msgid "Name (optional)"
+msgstr "الاسم (اختياري)"
+
+msgid "e.g. my brother"
+msgstr "مثال: أخي"
+
+msgid "Also show documents and photos"
+msgstr "اعرض المستندات والصور أيضاً"
+
+msgid "Also email them the payment reminders"
+msgstr "أرسل لهم تذكيرات الدفع أيضاً"
+
+msgid "Share"
+msgstr "مشاركة"
+
+msgid "Shared with"
+msgstr "تمت المشاركة مع"
+
+msgid "since"
+msgstr "منذ"
+
+msgid "Stop sharing"
+msgstr "إيقاف المشاركة"
+
+msgid "Stop sharing with this person?"
+msgstr "إيقاف المشاركة مع هذا الشخص؟"
+
+msgid "You haven't shared this property with anyone yet."
+msgstr "غير مشارك مع أحد."
+
+msgid ""
+"The people you add can see this property's details, every charge and what "
+"has been paid — they cannot change anything. They sign in (or create a free "
+"account) with the email address you enter here, and the property appears on "
+"their dashboard."
+msgstr ""
+"الأشخاص الذين تضيفهم يرون تفاصيل هذا العقار وكل الرسوم وما تم دفعه — ولا "
+"يمكنهم تغيير أي شيء. يسجلون الدخول (أو ينشئون حساباً مجانياً) بالبريد الذي "
+"تدخله هنا، فيظهر العقار في لوحتهم."
+
+msgid "Shared with me"
+msgstr "مشارَك معي"
+
+msgid "view only"
+msgstr "للعرض فقط"
+
+msgid "Shared with you — view only"
+msgstr "مشارَك معك — للعرض فقط"
+
+msgid "Shared by %(n)s"
+msgstr "شاركه %(n)s"
+
+msgid "Total of all charges"
+msgstr "إجمالي كل الرسوم"
+
+msgid "Charges by type"
+msgstr "الرسوم حسب النوع"
+
+msgid "Latest updates"
+msgstr "آخر التحديثات"
+
+msgid "All charges"
+msgstr "كل الرسوم"
+
+msgid "Amount due"
+msgstr "المبلغ المستحق"
+
+msgid "No payments recorded yet."
+msgstr "لم تُسجَّل دفعات بعد."
+
+msgid "No charges have been added yet."
+msgstr "لم تُضف رسوم بعد."
+
+msgid "Remove from my dashboard"
+msgstr "إزالة من لوحتي"
+
+msgid "Remove this shared property from your dashboard?"
+msgstr "إزالة هذا العقار المشارَك من لوحتك؟"
+
+msgid "Main picture"
+msgstr "الصورة الرئيسية"
+
+msgid "Set as main"
+msgstr "تعيين كرئيسية"
+
+msgid "Main picture set."
+msgstr "تم تعيين الصورة الرئيسية."
+
+msgid "Use as the main picture of this property"
+msgstr "استخدمها كصورة رئيسية لهذا العقار"
+
+msgid ""
+"the ★ main picture is shown on your dashboard, the property page and its "
+"listing"
+msgstr "الصورة الرئيسية ★ تظهر في لوحتك وصفحة العقار وإعلانه"
+
+msgid "%(who)s shared a property with you"
+msgstr "%(who)s شارك عقاراً معك"
+
+msgid "Shared with %(e)s — we emailed them."
+msgstr "تمت المشاركة مع %(e)s — وأرسلنا له بريداً."
+
+msgid "Sharing stopped for that person."
+msgstr "تم إيقاف المشاركة مع هذا الشخص."
+
+msgid "That is your own address."
+msgstr "هذا بريدك أنت."
+
+msgid "Please enter a valid email address."
+msgstr "أدخل بريداً إلكترونياً صحيحاً."
+
+msgid "You no longer see that property."
+msgstr "لم تعد ترى هذا العقار."
+
+msgid "number of lifts in the building"
+msgstr "عدد المصاعد في المبنى"
+
+msgid "number of floors in the building"
+msgstr "عدد طوابق المبنى"
+
+msgid "contract date"
+msgstr "تاريخ التعاقد"
+
+msgid "What the building or compound offers"
+msgstr "ما يقدمه المبنى أو الكمبوند"
+
+msgid "what the building or compound offers"
+msgstr "ما يقدمه المبنى أو الكمبوند"
+
+msgid "the price is negotiable"
+msgstr "السعر قابل للتفاوض"
+
+msgid "today's price of the same unit from the developer (E£), if you know it"
+msgstr "سعر نفس الوحدة من المطور اليوم (ج.م)، إن كنت تعرفه"
+
+msgid "garden area (m²)"
+msgstr "مساحة الحديقة (م²)"
+
+msgid "roof / terrace area (m²)"
+msgstr "مساحة الروف / التراس (م²)"
+
+msgid "what the photo shows"
+msgstr "ماذا تُظهر الصورة"
+
+msgid "Save descriptions"
+msgstr "حفظ الأوصاف"
+
+msgid "Descriptions saved."
+msgstr "تم حفظ الأوصاف."
+
+msgid "What does this photo show?"
+msgstr "ماذا تُظهر هذه الصورة؟"
+
+msgid "Photo description"
+msgstr "وصف الصورة"
+
+msgid ""
+"Pick the ★ main picture — it is the one shown on your dashboard, the "
+"property page and the listing. Add a short description under each photo so "
+"people know what they are looking at."
+msgstr ""
+"اختر الصورة الرئيسية ★ — وهي التي تظهر في لوحتك وصفحة العقار والإعلان. أضف "
+"وصفاً قصيراً تحت كل صورة ليعرف الناس ما يشاهدونه."
+
+msgid "No photos yet — add a few and your property will look much better."
+msgstr "لا توجد صور بعد — أضف بعضها وسيبدو عقارك أفضل كثيراً."
+
+msgid "Building entrance"
+msgstr "مدخل المبنى"
+
+msgid "Building front"
+msgstr "واجهة المبنى"
+
+msgid "Reception / lobby"
+msgstr "الاستقبال / اللوبي"
+
+msgid "Lift"
+msgstr "مصعد"
+
+msgid "Hallway"
+msgstr "الممر"
+
+msgid "Living room"
+msgstr "غرفة المعيشة"
+
+msgid "Dining room"
+msgstr "غرفة الطعام"
+
+msgid "Kitchen"
+msgstr "المطبخ"
+
+msgid "Master bedroom"
+msgstr "غرفة النوم الرئيسية"
+
+msgid "Bedroom 2"
+msgstr "غرفة نوم 2"
+
+msgid "Bedroom 3"
+msgstr "غرفة نوم 3"
+
+msgid "Bathroom"
+msgstr "الحمام"
+
+msgid "Master bathroom"
+msgstr "الحمام الرئيسي"
+
+msgid "Balcony"
+msgstr "الشرفة"
+
+msgid "Terrace"
+msgstr "التراس"
+
+msgid "Swimming pool"
+msgstr "حمام السباحة"
+
+msgid "View from the window"
+msgstr "الإطلالة من النافذة"
+
+msgid "Clubhouse"
+msgstr "النادي"
+
+msgid "Compound gate"
+msgstr "بوابة الكمبوند"
+
+msgid "Street view"
+msgstr "منظر الشارع"
+
+msgid "Site progress"
+msgstr "تقدم الموقع"
+
+msgid "Garage"
+msgstr "جراج"
+
+msgid "24-hour security"
+msgstr "أمن 24 ساعة"
+
+msgid "Close to services"
+msgstr "قريب من الخدمات"
+
+msgid "Gym"
+msgstr "صالة رياضية"
+
+msgid "Kids area"
+msgstr "منطقة أطفال"
+
+msgid "Mosque"
+msgstr "مسجد"
+
+msgid "Shops & restaurants"
+msgstr "محلات ومطاعم"
+
+msgid "Medical centre"
+msgstr "مركز طبي"
+
+msgid "School nearby"
+msgstr "مدرسة قريبة"
+
+msgid "Beach access"
+msgstr "وصول للشاطئ"
+
+msgid "Central air conditioning"
+msgstr "تكييف مركزي"
+
+msgid "Smart home"
+msgstr "منزل ذكي"
+
+msgid "Solar power"
+msgstr "طاقة شمسية"
+
+msgid "Storage room"
+msgstr "غرفة تخزين"
+
+msgid "Maid's room"
+msgstr "غرفة خادمة"
+
+msgid "Gated compound"
+msgstr "كمبوند مسوّر"
+
+msgid "Backup generator"
+msgstr "مولد احتياطي"
+
+msgid "Pool"
+msgstr "حمام السباحة"
+
+msgid "Lagoon"
+msgstr "لاجون"
+
+msgid "Sea"
+msgstr "البحر"
+
+msgid "Golf"
+msgstr "الجولف"
+
+msgid "Park"
+msgstr "حديقة عامة"
+
+msgid "Landscape"
+msgstr "لاندسكيب"
+
+msgid "Open view"
+msgstr "إطلالة مفتوحة"
+
+msgid "Street"
+msgstr "الشارع"
+
+msgid "Nile"
+msgstr "النيل"
+
+msgid "City"
+msgstr "المدينة"
+
+msgid "Reference"
+msgstr "المرجع"
+
+msgid "Save this home"
+msgstr "احفظ هذا العقار"
+
+msgid "Saved"
+msgstr "محفوظ"
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+msgid "Floor"
+msgstr "الطابق"
+
+msgid "Lifts"
+msgstr "المصاعد"
+
+msgid "Roof / terrace"
+msgstr "روف / تراس"
+
+msgid "Handover"
+msgstr "الاستلام"
+
+msgid "Ready to move in"
+msgstr "جاهز للسكن"
+
+msgid "Contract year"
+msgstr "سنة التعاقد"
+
+msgid "Contract price per m²"
+msgstr "سعر المتر عند التعاقد"
+
+msgid "Parking spaces"
+msgstr "أماكن الانتظار"
+
+msgid "What you get"
+msgstr "ما تحصل عليه"
+
+msgid "The payment plan you take over"
+msgstr "خطة السداد التي تستكملها"
+
+msgid "Still to pay the developer"
+msgstr "المتبقي للمطور"
+
+msgid "Next installment"
+msgstr "القسط القادم"
+
+msgid "Time left on the plan"
+msgstr "المدة المتبقية في الخطة"
+
+msgid "about %(y)s years"
+msgstr "حوالي %(y)s سنة"
+
+msgid "last payment"
+msgstr "آخر دفعة"
+
+msgid "Same unit from the developer today"
+msgstr "نفس الوحدة من المطور اليوم"
+
+msgid ""
+"This figure is the owner's own estimate — please check it with the "
+"developer."
+msgstr "هذا الرقم تقدير المالك — يُرجى التأكد من المطور."
+
+msgid ""
+"Good news: this home is fully paid — nothing left to pay the developer."
+msgstr "خبر سار: هذا العقار مدفوع بالكامل — لا شيء متبقٍ للمطور."
+
+msgid "Open to offers"
+msgstr "قابل للتفاوض"
+
+msgid "More homes nearby"
+msgstr "عقارات أخرى قريبة"
+
+msgid "Sort"
+msgstr "ترتيب"
+
+msgid "Saved homes"
+msgstr "العقارات المحفوظة"
+
+msgid "Newest first"
+msgstr "الأحدث أولاً"
+
+msgid "Lowest price"
+msgstr "الأقل سعراً"
+
+msgid "Highest price"
+msgstr "الأعلى سعراً"
+
+msgid "Biggest discount"
+msgstr "أكبر خصم"
+
+msgid "Least left to pay the developer"
+msgstr "الأقل متبقياً للمطور"
+
+msgid "Ready soonest"
+msgstr "الأقرب استلاماً"
+
+msgid "Most viewed"
+msgstr "الأكثر مشاهدة"
+
+msgid "monthly"
+msgstr "شهري"
+
+msgid "quarterly"
+msgstr "ربع سنوي"
+
+msgid "twice a year"
+msgstr "نصف سنوي"
+
+msgid "yearly"
+msgstr "سنوي"
+
+msgid "How soon are you looking to buy?"
+msgstr "متى تنوي الشراء؟"
+
+msgid "I'm ready — call me today"
+msgstr "جاهز — اتصلوا بي اليوم"
+
+msgid "Ready within a month"
+msgstr "جاهز خلال شهر"
+
+msgid "Within three months"
+msgstr "خلال ثلاثة أشهر"
+
+msgid "Just looking for now"
+msgstr "أتصفح فقط الآن"
+
+msgid "Phone or WhatsApp (optional)"
+msgstr "الهاتف أو واتساب (اختياري)"
+
+msgid "Timing"
+msgstr "التوقيت"
+
+msgid "Removed from your saved homes."
+msgstr "أُزيل من عقاراتك المحفوظة."
+
+msgid "Saved — find it under “Saved homes” on the For sale page."
+msgstr "تم الحفظ — تجده تحت «العقارات المحفوظة» في صفحة للبيع."
+
+msgid "Email not arrived?"
+msgstr "لم يصلك البريد؟"
+
+msgid "Text the code to %(sms_to)s"
+msgstr "أرسل الرمز برسالة نصية إلى %(sms_to)s"
+
+msgid "Text me the code in %s"
+msgstr "أرسل الرمز نصياً خلال %s"
+
+msgid "Done — we've texted the same code to %(n)s."
+msgstr "تم — أرسلنا نفس الرمز برسالة نصية إلى %(n)s."
+
+msgid "%(code)s is your %(site)s sign-in code."
+msgstr "%(code)s هو رمز الدخول إلى %(site)s."
+
+msgid ""
+"That's a few too many text messages. Please wait a little, or use the code "
+"in your email."
+msgstr "طلبت رسائل نصية كثيرة. انتظر قليلاً أو استخدم الرمز في بريدك."
+
+msgid ""
+"Sorry, the text message could not be sent (%(e)s). Please use the code in "
+"your email."
+msgstr "عذراً، تعذّر إرسال الرسالة النصية (%(e)s). استخدم الرمز في بريدك."
+
+msgid "Home page"
+msgstr "الصفحة الرئيسية"
+
+msgid "Show on the home page"
+msgstr "اعرض في الصفحة الرئيسية"
+
+msgid ""
+"Untick anything you don't want, to keep the home page short. The large photo"
+" with the headline and search always stays."
+msgstr ""
+"أزل علامة ما لا تريده لتبقى الصفحة الرئيسية قصيرة. الصورة الكبيرة مع العنوان"
+" والبحث تبقى دائماً."
+
+msgid "Figures strip (homes, developers, projects, regions)"
+msgstr "شريط الأرقام (عقارات، مطورون، مشروعات، مناطق)"
+
+msgid "Photo strip"
+msgstr "شريط الصور"
+
+msgid "Featured home"
+msgstr "العقار المميز"
+
+msgid "Latest homes for sale"
+msgstr "أحدث العقارات للبيع"
+
+msgid "How it works — three steps"
+msgstr "كيف يعمل — ثلاث خطوات"
+
+msgid "Regions of Egypt"
+msgstr "مناطق مصر"
+
+msgid "Best discount"
+msgstr "أفضل خصم"
+
+msgid "What the platform does (boxes)"
+msgstr "ما تقدمه المنصة (مربعات)"
+
+msgid "Closing invitation to register"
+msgstr "دعوة التسجيل في الختام"
+
+msgid ""
+"Tip: add your mobile number under Your account → Profile, and next time you "
+"can get this code by text message too."
+msgstr ""
+"نصيحة: أضف رقم هاتفك من حسابك ← الملف الشخصي، وفي المرة القادمة يمكنك استلام"
+" هذا الرمز برسالة نصية أيضاً."
+
+msgid "Messages"
+msgstr "الرسائل"
+
+msgid ""
+"Conversations between buyers and owners. Everything here is kept as a "
+"permanent, time-stamped record that neither side can change or delete."
+msgstr ""
+"محادثات بين المشترين والملاك. كل ما هنا يُحفظ كسجل دائم بتوقيت مثبت لا "
+"يستطيع أي طرف تغييره أو حذفه."
+
+msgid "Buyer"
+msgstr "المشتري"
+
+msgid "Owner"
+msgstr "المالك"
+
+msgid "Agreed"
+msgstr "تم الاتفاق"
+
+msgid ""
+"No conversations yet. When you message an owner from a listing — or a buyer "
+"messages you — it appears here."
+msgstr ""
+"لا توجد محادثات بعد. عندما تراسل مالكاً من إعلان — أو يراسلك مشترٍ — ستظهر "
+"هنا."
+
+msgid "All messages"
+msgstr "كل الرسائل"
+
+msgid "View the listing"
+msgstr "عرض الإعلان"
+
+msgid "Print the record"
+msgstr "طباعة السجل"
+
+msgid ""
+"This conversation is a permanent record: each entry is time-stamped, cannot "
+"be edited or deleted, and a copy is emailed to you both. Please write as "
+"carefully as you would in a letter."
+msgstr ""
+"هذه المحادثة سجل دائم: كل إدخال مؤرخ بالوقت ولا يمكن تعديله أو حذفه، وتُرسل "
+"نسخة بالبريد لكليكما. اكتب بعناية كما تكتب خطاباً."
+
+msgid "An offer was accepted"
+msgstr "تم قبول عرض"
+
+msgid ""
+"This records what you both agreed. The sale itself still needs a signed "
+"contract, and the transfer must be registered — please use a solicitor."
+msgstr ""
+"هذا يسجل ما اتفقتما عليه. البيع نفسه يحتاج عقداً موقعاً، ونقل الملكية يجب "
+"تسجيله — استعن بمحامٍ."
+
+msgid "Choose a solicitor"
+msgstr "اختر محامياً"
+
+msgid "Valid until"
+msgstr "صالح حتى"
+
+msgid "Waiting for an answer"
+msgstr "في انتظار الرد"
+
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+msgid "Expired"
+msgstr "منتهٍ"
+
+msgid "About the offer of"
+msgstr "بخصوص عرض"
+
+msgid "Withdraw this offer?"
+msgstr "سحب هذا العرض؟"
+
+msgid "Withdraw my offer"
+msgstr "سحب عرضي"
+
+msgid "Accept this offer"
+msgstr "اقبل هذا العرض"
+
+msgid "I accept this offer of %(c)s %(p)s on the terms written above."
+msgstr "أقبل هذا العرض بقيمة %(c)s %(p)s بالشروط المكتوبة أعلاه."
+
+msgid "Your password, to confirm it is you"
+msgstr "كلمة مرورك، للتأكد أنك أنت"
+
+msgid "Accept and record"
+msgstr "اقبل وسجّل"
+
+msgid "Decline this offer?"
+msgstr "رفض هذا العرض؟"
+
+msgid "Decline"
+msgstr "رفض"
+
+msgid ""
+"Say hello — introduce yourself and ask anything you'd like to know about the"
+" home."
+msgstr "قل مرحباً — عرّف بنفسك واسأل عما تريد معرفته عن العقار."
+
+msgid "Write your message…"
+msgstr "اكتب رسالتك…"
+
+msgid "Propose terms to the buyer"
+msgstr "اقترح شروطاً على المشتري"
+
+msgid "Make an offer"
+msgstr "قدّم عرضاً"
+
+msgid "a clear price and terms the other person can accept or decline"
+msgstr "سعر وشروط واضحة يستطيع الطرف الآخر قبولها أو رفضها"
+
+msgid "Deposit to hold the home (optional)"
+msgstr "عربون لحجز العقار (اختياري)"
+
+msgid "Offer valid until (optional)"
+msgstr "العرض صالح حتى (اختياري)"
+
+msgid ""
+"Terms — what is included, when you will pay, who pays the transfer fees, "
+"anything else you both rely on"
+msgstr ""
+"الشروط — ما المشمول، متى ستدفع، من يدفع رسوم نقل الملكية، وأي شيء آخر "
+"تعتمدان عليه"
+
+msgid ""
+"I mean this offer and understand it will be recorded and cannot be edited "
+"afterwards."
+msgstr "أقصد هذا العرض وأفهم أنه سيُسجَّل ولا يمكن تعديله لاحقاً."
+
+msgid "Send the offer"
+msgstr "أرسل العرض"
+
+msgid ""
+"There is an open offer above. It needs an answer (or to be withdrawn) before"
+" a new one can be made."
+msgstr "يوجد عرض مفتوح أعلاه. يجب الرد عليه (أو سحبه) قبل تقديم عرض جديد."
+
+msgid "Conversation record"
+msgstr "سجل المحادثة"
+
+msgid "printed"
+msgstr "طُبع"
+
+msgid "Started"
+msgstr "بدأت"
+
+msgid "Record check"
+msgstr "فحص السجل"
+
+msgid "Complete and unchanged: every entry's fingerprint matches."
+msgstr "كامل ولم يتغير: بصمة كل إدخال مطابقة."
+
+msgid ""
+"WARNING: the fingerprints do not match — this record may have been altered."
+msgstr "تحذير: البصمات غير متطابقة — ربما تم تغيير هذا السجل."
+
+msgid "Final fingerprint"
+msgstr "البصمة النهائية"
+
+msgid "Offer accepted"
+msgstr "تم قبول العرض"
+
+msgid "Offer"
+msgstr "عرض"
+
+msgid "Offer declined"
+msgstr "تم رفض العرض"
+
+msgid "Offer withdrawn"
+msgstr "تم سحب العرض"
+
+msgid ""
+"Offered by %(o)s, accepted by %(a)s on %(d)s (confirmed with their "
+"password)."
+msgstr "قدّمه %(o)s وقبله %(a)s في %(d)s (بتأكيد كلمة المرور)."
+
+msgid ""
+"This is a record of what was written on the platform and when. Each "
+"fingerprint is calculated from the entry and the one before it, so a later "
+"change anywhere would show. It is evidence of what was said and agreed; it "
+"is not a sale contract and does not transfer ownership."
+msgstr ""
+"هذا سجل لما كُتب على المنصة ومتى. كل بصمة تُحسب من الإدخال والذي قبله، فأي "
+"تغيير لاحق سيظهر. هو دليل على ما قيل واتُّفق عليه؛ وليس عقد بيع ولا ينقل "
+"الملكية."
+
+msgid "Print or save as PDF"
+msgstr "اطبع أو احفظ PDF"
+
+msgid "Property brochure"
+msgstr "كتيّب العقار"
+
+msgid "Share link is ON — anyone with the link can open this brochure."
+msgstr "رابط المشاركة مفعّل — أي شخص لديه الرابط يستطيع فتح هذا الكتيّب."
+
+msgid "Stop sharing the link"
+msgstr "أوقف مشاركة الرابط"
+
+msgid ""
+"To send this to someone, create a share link, or save it as a PDF and send "
+"the file."
+msgstr "لإرساله لشخص، أنشئ رابط مشاركة أو احفظه PDF وأرسل الملف."
+
+msgid "Create a share link"
+msgstr "أنشئ رابط مشاركة"
+
+msgid "Show the payment plan"
+msgstr "أظهر خطة السداد"
+
+msgid "Show my name and phone"
+msgstr "أظهر اسمي وهاتفي"
+
+msgid "Asking price"
+msgstr "السعر المطلوب"
+
+msgid "Amount"
+msgstr "المبلغ"
+
+msgid ""
+"Details are provided by the owner and should be checked before any "
+"agreement. This brochure is not an offer or a contract."
+msgstr ""
+"التفاصيل مقدمة من المالك ويجب التحقق منها قبل أي اتفاق. هذا الكتيّب ليس "
+"عرضاً ولا عقداً."
+
+msgid "Brochure"
+msgstr "كتيّب"
+
+msgid "Share with someone (view only)"
+msgstr "شارك مع شخص (عرض فقط)"
+
+msgid "Brochure to print or send"
+msgstr "كتيّب للطباعة أو الإرسال"
+
+msgid "Talk to the owner"
+msgstr "تحدث مع المالك"
+
+msgid ""
+"Chat here on the site. Messages and offers are time-stamped and kept as a "
+"record you can both print."
+msgstr ""
+"تحدث هنا على الموقع. الرسائل والعروض مؤرخة ومحفوظة كسجل يمكن لكليكما طباعته."
+
+msgid "Message the owner"
+msgstr "راسل المالك"
+
+msgid "See buyers' messages"
+msgstr "شاهد رسائل المشترين"
+
+msgid "Sign in to message the owner"
+msgstr "سجّل الدخول لمراسلة المالك"
+
+msgid "Or send a quick email"
+msgstr "أو أرسل بريداً سريعاً"
+
+msgid "Your offer has been sent and recorded."
+msgstr "تم إرسال عرضك وتسجيله."
+
+msgid "Accepted and recorded. You can print the agreement record below."
+msgstr "تم القبول والتسجيل. يمكنك طباعة سجل الاتفاق أدناه."
+
+msgid ""
+"To accept, tick the box and enter your password — that confirms it is really"
+" you."
+msgstr "للقبول، ضع علامة وأدخل كلمة مرورك — هذا يؤكد أنك أنت."
+
+msgid "That offer is no longer open."
+msgstr "هذا العرض لم يعد مفتوحاً."
+
+msgid "Please enter the price you are offering."
+msgstr "أدخل السعر الذي تعرضه."
+
+msgid "Fingerprint"
+msgstr "البصمة"
+
+msgid "Part-paid"
+msgstr "مدفوع جزئياً"
+
+msgid "Copy to another property"
+msgstr "انسخ إلى عقار آخر"
+
+msgid "…or make a new property as a copy, named"
+msgstr "…أو أنشئ عقاراً جديداً كنسخة، باسم"
+
+msgid ""
+"Creates a new property with the same details and units, then copies what you"
+" tick below into it."
+msgstr ""
+"يُنشئ عقاراً جديداً بنفس التفاصيل والوحدات، ثم ينسخ إليه ما تختاره أدناه."
+
+msgid "Photos — with their descriptions and the main picture"
+msgstr "الصور — مع أوصافها والصورة الرئيسية"
+
+msgid "Documents — contracts, plans, brochures, videos (not payment receipts)"
+msgstr "المستندات — العقود والمخططات والكتيبات والفيديو (عدا إيصالات الدفع)"
+
+msgid ""
+"Photos and files the other property already has are not copied twice. "
+"Payment receipts stay with their own payments."
+msgstr ""
+"الصور والملفات الموجودة بالفعل في العقار الآخر لا تُنسخ مرتين. إيصالات الدفع"
+" تبقى مع دفعاتها."
+
+msgid "You have no other properties yet — make a new one below."
+msgstr "ليس لديك عقارات أخرى بعد — أنشئ واحداً أدناه."
+
+msgid "Choose at least one property to copy to, or type a name for a new one."
+msgstr "اختر عقاراً واحداً على الأقل للنسخ إليه، أو اكتب اسماً لعقار جديد."
+
+msgid "%(m)s photo(s) and file(s) copied too."
+msgstr "وتم نسخ %(m)s صورة وملف أيضاً."
+
+msgid "e.g. %(n)s (copy)"
+msgstr "مثال: %(n)s (نسخة)"
+
+msgid ""
+"Each property keeps its own copy — changing or deleting one later never "
+"changes the others."
+msgstr "كل عقار يحتفظ بنسخته — تغيير أحدها أو حذفه لاحقاً لا يغيّر الباقي."
+
+msgid ""
+"Copy from <b>%(n)s</b>. Each property keeps its own copy — changing or "
+"deleting one later never changes the others."
+msgstr ""
+"النسخ من <b>%(n)s</b>. كل عقار يحتفظ بنسخته — تغيير أحدها أو حذفه لاحقاً لا "
+"يغيّر الباقي."
+
+msgid "%(n)s+ bedrooms"
+msgstr "%(n)s+ غرف نوم"
+
+msgid ""
+"%(name)s (%(email)s, %(phone)s) asks for: %(svc)s.\n"
+"\n"
+"%(msg)s\n"
+"\n"
+"Open the request, see the shared documents and reply here:\n"
+"%(link)s"
+msgstr ""
+"%(name)s (%(email)s، %(phone)s) يطلب: %(svc)s.\n"
+"\n"
+"%(msg)s\n"
+"\n"
+"افتح الطلب واطّلع على المستندات المشتركة وردّ من هنا:\n"
+"%(link)s"
+
+msgid "%(ref)s · %(kind)s about “%(t)s”"
+msgstr "%(ref)s · %(kind)s بخصوص «%(t)s»"
+
+msgid "A broker"
+msgstr "وسيط عقاري"
+
+msgid "A company or developer"
+msgstr "شركة أو مطوّر"
+
+msgid "A fair price before you sell"
+msgstr "سعر عادل قبل أن تبيع"
+
+msgid "A property can be shared with up to 10 people."
+msgstr "يمكن مشاركة العقار مع 10 أشخاص كحد أقصى."
+
+msgid ""
+"A quick estimate. Leave interest at 0% for a developer plan, or set a bank's"
+" rate to see a mortgage. Your contract decides the real figures."
+msgstr ""
+"تقدير سريع. اترك الفائدة 0% لخطة المطوّر، أو اختر فائدة البنك لترى التمويل "
+"العقاري. عقدك هو ما يحدد الأرقام الحقيقية."
+
+msgid "A short note (optional)"
+msgstr "ملاحظة قصيرة (اختياري)"
+
+msgid "A solicitor reviews the contract"
+msgstr "محامٍ يراجع العقد"
+
+msgid ""
+"API permissions → Add → Microsoft Graph → Application permissions → "
+"Mail.Send → Grant admin consent."
+msgstr ""
+"API permissions ← Add ← Microsoft Graph ← Application permissions ← "
+"Mail.Send ← Grant admin consent."
+
+msgid "About your request %(ref)s: this home may suit you."
+msgstr "بخصوص طلبك %(ref)s: قد يناسبك هذا العقار."
+
+msgid "All kinds"
+msgstr "كل الأنواع"
+
+msgid "All regions"
+msgstr "كل المناطق"
+
+msgid "All requests"
+msgstr "كل الطلبات"
+
+msgid "Already shared with %(e)s."
+msgstr "تمت المشاركة مع %(e)s من قبل."
+
+msgid "An owner"
+msgstr "مالك"
+
+msgid "Any home"
+msgstr "أي عقار"
+
+msgid "Any status"
+msgstr "أي حالة"
+
+msgid "Anywhere"
+msgstr "أي مكان"
+
+msgid "Apartment"
+msgstr "شقة"
+
+msgid ""
+"As declared by the owner. Ask an approved solicitor to check the papers "
+"before you pay anything."
+msgstr ""
+"حسب إقرار المالك. اطلب من محامٍ معتمد مراجعة الأوراق قبل أن تدفع أي مبلغ."
+
+msgid "Ask us for help"
+msgstr "اطلب مساعدتنا"
+
+msgid "Bank"
+msgstr "بنك"
+
+msgid "Bank or developer finance"
+msgstr "تمويل بنكي أو من المطوّر"
+
+msgid "Boundaries"
+msgstr "الحدود"
+
+msgid "Boundaries (for land, villas and buildings)"
+msgstr "الحدود (للأراضي والفيلات والمباني)"
+
+msgid "Brokers"
+msgstr "الوسطاء"
+
+msgid "Brokers & companies"
+msgstr "الوسطاء والشركات"
+
+msgid ""
+"Brokers, offices and developers who sell through the site. ✓ means we have "
+"checked who they are."
+msgstr ""
+"وسطاء ومكاتب ومطوّرون يبيعون عبر الموقع. علامة ✓ تعني أننا تحققنا من هويتهم."
+
+msgid "Buyers looking"
+msgstr "مشترون يبحثون"
+
+msgid "Buyers looking for a home"
+msgstr "مشترون يبحثون عن عقار"
+
+msgid ""
+"Can't find it in the listings? Post what you want and owners with a matching"
+" home message you — your phone and email stay hidden."
+msgstr ""
+"لم تجد ما تريد في الإعلانات؟ انشر طلبك وسيراسلك أصحاب العقارات المناسبة — "
+"يبقى هاتفك وبريدك مخفيين."
+
+msgid ""
+"Certificates & secrets → New client secret → copy the Value here (note when "
+"it expires)."
+msgstr ""
+"Certificates & secrets ← New client secret ← انسخ القيمة (Value) هنا (ولاحظ "
+"تاريخ انتهائها)."
+
+msgid "Chalet (coast)"
+msgstr "شاليه (ساحلي)"
+
+msgid "Check the papers"
+msgstr "مراجعة الأوراق"
+
+msgid "Check the papers with a solicitor"
+msgstr "مراجعة الأوراق مع محامٍ"
+
+msgid "City or area…"
+msgstr "المدينة أو المنطقة…"
+
+msgid "Clear the list"
+msgstr "مسح القائمة"
+
+msgid "Codes: review, authenticate, buyer, poa, seller"
+msgstr "الرموز: review, authenticate, buyer, poa, seller"
+
+msgid "Companies & developers"
+msgstr "الشركات والمطوّرون"
+
+msgid "Compare"
+msgstr "قارن"
+
+msgid "Compare (%(n)s)"
+msgstr "مقارنة (%(n)s)"
+
+msgid "Compare homes"
+msgstr "مقارنة العقارات"
+
+msgid "Compare side by side"
+msgstr "قارن جنبًا إلى جنب"
+
+msgid "Comparing"
+msgstr "في المقارنة"
+
+msgid "Connected services"
+msgstr "المرافق الموصّلة"
+
+msgid "Court case"
+msgstr "قضية"
+
+msgid "Court case or dispute"
+msgstr "قضية أو نزاع"
+
+msgid "Court-validated signature (Sehet Tawqee)"
+msgstr "صحة توقيع"
+
+msgid "Covers"
+msgstr "يغطي"
+
+msgid "Developer 0%"
+msgstr "المطوّر 0%"
+
+msgid "East"
+msgstr "شرق"
+
+msgid "Faces"
+msgstr "الواجهة"
+
+msgid "Feature for 14 days"
+msgstr "تمييز لمدة 14 يومًا"
+
+msgid "Featured until %(d)s — stop"
+msgstr "مميّز حتى %(d)s — إيقاف"
+
+msgid "Final contract with the developer"
+msgstr "عقد نهائي مع المطوّر"
+
+msgid "Found / done"
+msgstr "تم / وُجد"
+
+msgid "Found it"
+msgstr "وجدته"
+
+msgid "Furnished"
+msgstr "مفروش"
+
+msgid "Furniture"
+msgstr "الفرش"
+
+msgid "Garden / roof"
+msgstr "حديقة / سطح"
+
+msgid "Google API key (Places API — used by the server)"
+msgstr "مفتاح Google API (Places API — يستخدمه الخادم)"
+
+msgid ""
+"Google API key for the map (Maps JavaScript API — used in the browser; "
+"optional)"
+msgstr ""
+"مفتاح Google API للخريطة (Maps JavaScript API — يُستخدم في المتصفح؛ اختياري)"
+
+msgid "Google Places is not switched on yet."
+msgstr "خدمة Google Places غير مفعّلة بعد."
+
+msgid "Google Places is switched on."
+msgstr "خدمة Google Places مفعّلة."
+
+msgid "Google Places works: %(n)s hospitals found near central Cairo."
+msgstr "Google Places تعمل: تم العثور على %(n)s مستشفى قرب وسط القاهرة."
+
+msgid "Google refused the request: %(e)s"
+msgstr "رفضت Google الطلب: %(e)s"
+
+msgid "Help me sell (tanazul)"
+msgstr "ساعدني في البيع (تنازل)"
+
+msgid "Help me sell my home (resale / tanazul)"
+msgstr "ساعدني في بيع عقاري (إعادة بيع / تنازل)"
+
+msgid "Help me with a mortgage / finance"
+msgstr "ساعدني في التمويل العقاري"
+
+msgid "Homes for sale now"
+msgstr "عقارات معروضة الآن"
+
+msgid "Homes without an exact location are only in the list."
+msgstr "العقارات التي ليس لها موقع دقيق تظهر في القائمة فقط."
+
+msgid "I have a matching home"
+msgstr "لديّ عقار مناسب"
+
+msgid "I list as"
+msgstr "أعرض بصفتي"
+
+msgid "I want to buy"
+msgstr "أريد الشراء"
+
+msgid "Identity checked"
+msgstr "تم التحقق من الهوية"
+
+msgid "Interest paid in total"
+msgstr "إجمالي الفوائد المدفوعة"
+
+msgid "Interest per year"
+msgstr "الفائدة السنوية"
+
+msgid "Kind"
+msgstr "النوع"
+
+msgid "Land"
+msgstr "أرض"
+
+msgid "Licence / register no."
+msgstr "رقم الترخيص / السجل"
+
+msgid "List"
+msgstr "قائمة"
+
+msgid "List a home for sale to answer buyers' requests."
+msgstr "اعرض عقارًا للبيع لتتمكن من الرد على طلبات المشترين."
+
+msgid ""
+"Map key: the map is drawn in the visitor's browser, so an IP-restricted key "
+"cannot be used for it. Create a second key restricted to Maps JavaScript API"
+" and to your website address, or leave the map key empty to reuse the server"
+" key (only works if that key has no IP restriction)."
+msgstr ""
+"مفتاح الخريطة: تُرسم الخريطة في متصفح الزائر، لذا لا يصلح مفتاح مقيّد بعنوان"
+" IP. أنشئ مفتاحًا ثانيًا مقيّدًا بـ Maps JavaScript API وبعنوان موقعك، أو "
+"اترك مفتاح الخريطة فارغًا لاستخدام مفتاح الخادم (يعمل فقط إن لم يكن مقيّدًا "
+"بعنوان IP)."
+
+msgid "Map of homes"
+msgstr "خريطة العقارات"
+
+msgid "Map of homes for sale"
+msgstr "خريطة العقارات المعروضة للبيع"
+
+msgid ""
+"Microsoft 365 admin: create a mailbox (or shared mailbox) such as no-"
+"reply@wf1.com."
+msgstr ""
+"مسؤول Microsoft 365: أنشئ صندوق بريد (أو صندوقًا مشتركًا) مثل no-"
+"reply@wf1.com."
+
+msgid ""
+"Microsoft 365: smtp.office365.com, port 587, STARTTLS, the mailbox address "
+"and its password. SMTP AUTH must be allowed for that mailbox, and Microsoft "
+"switches it off by default from the end of December 2026 — prefer the "
+"Microsoft 365 option."
+msgstr ""
+"Microsoft 365: ‏smtp.office365.com، المنفذ 587، STARTTLS، عنوان الصندوق "
+"وكلمة مروره. يجب السماح بـ SMTP AUTH لهذا الصندوق، وستوقفه مايكروسوفت "
+"افتراضيًا من نهاية ديسمبر 2026 — يُفضّل خيار Microsoft 365."
+
+msgid "More filters"
+msgstr "فلاتر إضافية"
+
+msgid "Mortgage"
+msgstr "رهن"
+
+msgid "Mortgage / court case"
+msgstr "رهن / قضية"
+
+msgid "Mortgage / finance"
+msgstr "تمويل عقاري"
+
+msgid "Mortgage or loan"
+msgstr "رهن أو قرض"
+
+msgid "My requests"
+msgstr "طلباتي"
+
+msgid "New request %(ref)s — %(k)s"
+msgstr "طلب جديد %(ref)s — %(k)s"
+
+msgid "No mortgage and no court case"
+msgstr "بلا رهن وبلا قضايا"
+
+msgid "No open requests here yet."
+msgstr "لا توجد طلبات مفتوحة هنا بعد."
+
+msgid ""
+"Nobody here yet. Brokers and companies can join from Your account → Profile "
+"→ “show me in the brokers & companies directory”."
+msgstr ""
+"لا أحد هنا بعد. يمكن للوسطاء والشركات الانضمام من حسابك ← الملف الشخصي ← "
+"«أظهرني في دليل الوسطاء والشركات»."
+
+msgid "None declared"
+msgstr "لا يوجد (حسب الإقرار)"
+
+msgid "North"
+msgstr "شمال"
+
+msgid "Notes from the owner"
+msgstr "ملاحظات المالك"
+
+msgid ""
+"Nothing to compare yet. Press ⚖ Compare on up to 4 homes and they'll line up"
+" here side by side."
+msgstr ""
+"لا شيء للمقارنة بعد. اضغط ⚖ قارن على 4 عقارات كحد أقصى لتظهر هنا جنبًا إلى "
+"جنب."
+
+msgid "Now choose “Google Places” under “nearby places come from” and save."
+msgstr "الآن اختر «Google Places» في «مصدر الأماكن القريبة» واحفظ."
+
+msgid "Office / shop / clinic"
+msgstr "مكتب / محل / عيادة"
+
+msgid "Only the person who made the offer can withdraw it."
+msgstr "يمكن لصاحب العرض فقط سحبه."
+
+msgid ""
+"OpenStreetMap data for “Show nearby”. Alternative: "
+"https://overpass.kumi.systems/api/interpreter"
+msgstr ""
+"بيانات OpenStreetMap لـ «إظهار القريب». بديل: "
+"https://overpass.kumi.systems/api/interpreter"
+
+msgid "Or tell sellers what you want"
+msgstr "أو أخبر البائعين بما تريد"
+
+msgid "Owners"
+msgstr "الملاك"
+
+msgid "Ownership papers"
+msgstr "أوراق الملكية"
+
+msgid "Papers & legal status"
+msgstr "الأوراق والوضع القانوني"
+
+msgid ""
+"Paste the token here. Address: the device's https address as this server "
+"sees it, e.g. https://10.10.10.60."
+msgstr ""
+"الصق الرمز هنا. العنوان: عنوان https للجهاز كما يراه هذا الخادم، مثل "
+"https://10.10.10.60."
+
+msgid ""
+"Please confirm your email address first, so the owner knows who they are "
+"talking to."
+msgstr "يرجى تأكيد بريدك الإلكتروني أولًا، ليعرف المالك مع من يتحدث."
+
+msgid "Please give a phone number so we can call you back."
+msgstr "يرجى إدخال رقم هاتف لنتصل بك."
+
+msgid "Please tick the box to confirm you mean this offer."
+msgstr "يرجى تحديد المربع لتأكيد أنك تقصد هذا العرض."
+
+msgid "Power of attorney"
+msgstr "توكيل"
+
+msgid "Preliminary contract with the developer"
+msgstr "عقد ابتدائي مع المطوّر"
+
+msgid "Price from (E£)"
+msgstr "السعر من (ج.م)"
+
+msgid "Price to (E£)"
+msgstr "السعر إلى (ج.م)"
+
+msgid "Quick pick:"
+msgstr "اختيار سريع:"
+
+msgid "Re-open"
+msgstr "إعادة فتح"
+
+msgid ""
+"Recommended: limit the app to that one mailbox (Exchange Online PowerShell: "
+"New-ApplicationAccessPolicy, or RBAC for Applications)."
+msgstr ""
+"يُنصح بقصر التطبيق على هذا الصندوق فقط (Exchange Online PowerShell: ‏New-"
+"ApplicationAccessPolicy، أو RBAC for Applications)."
+
+msgid "Ref"
+msgstr "المرجع"
+
+msgid "Registered title (Shahr Aqari)"
+msgstr "عقد مسجّل (شهر عقاري)"
+
+msgid "Requests & service calls"
+msgstr "الطلبات وطلبات الخدمة"
+
+msgid "Resale of an off-plan unit"
+msgstr "إعادة بيع وحدة تحت الإنشاء"
+
+msgid "Save a Google API key first."
+msgstr "احفظ مفتاح Google API أولًا."
+
+msgid "See all %(n)s photos"
+msgstr "عرض كل الصور (%(n)s)"
+
+msgid "See their homes"
+msgstr "عرض عقاراتهم"
+
+msgid "Semi-furnished"
+msgstr "نصف مفروش"
+
+msgid "Send to the buyer"
+msgstr "إرسال إلى المشتري"
+
+msgid "Sent. The buyer can reply under Messages."
+msgstr "تم الإرسال. يمكن للمشتري الرد من الرسائل."
+
+msgid ""
+"Server key: restrict it to Places API (New). If you restrict it by IP "
+"address, use this server's public IP."
+msgstr ""
+"مفتاح الخادم: قيّده بـ Places API (New). إذا قيّدته بعنوان IP فاستخدم عنوان "
+"IP العام لهذا الخادم."
+
+msgid ""
+"Share link created — anyone with the link can see this brochure until you "
+"stop it."
+msgstr ""
+"تم إنشاء رابط المشاركة — يستطيع أي شخص لديه الرابط رؤية هذا الكتيّب حتى "
+"توقفه."
+
+msgid ""
+"Shown on your listing so buyers know where things stand. Being open about a "
+"mortgage or a pending case builds trust — and a solicitor will find it "
+"anyway."
+msgstr ""
+"يظهر في إعلانك ليعرف المشترون الوضع. الشفافية بشأن الرهن أو القضايا تبني "
+"الثقة — والمحامي سيكتشفها على أي حال."
+
+msgid "Sign in to the SMSEagle web interface as admin."
+msgstr "سجّل الدخول إلى واجهة SMSEagle كمسؤول."
+
+msgid "Size from (m²)"
+msgstr "المساحة من (م²)"
+
+msgid "South"
+msgstr "جنوب"
+
+msgid "Street width"
+msgstr "عرض الشارع"
+
+msgid "Subsidised 8%"
+msgstr "مدعوم 8%"
+
+msgid ""
+"Switch on a second sign-in step (authenticator app, passkey, text or email "
+"code) before using the admin pages."
+msgstr ""
+"فعّل خطوة دخول ثانية (تطبيق مصادقة أو مفتاح مرور أو رمز برسالة أو بريد) قبل "
+"استخدام صفحات الإدارة."
+
+msgid "Tell sellers what you want"
+msgstr "أخبر البائعين بما تريد"
+
+msgid ""
+"Thank you — we have your request (%(ref)s) and will call you within one "
+"working day."
+msgstr "شكرًا — استلمنا طلبك (%(ref)s) وسنتصل بك خلال يوم عمل."
+
+msgid ""
+"That's a lot of messages in a short time. Please wait a little and try "
+"again."
+msgstr "رسائل كثيرة في وقت قصير. انتظر قليلًا ثم حاول مرة أخرى."
+
+msgid "The building"
+msgstr "المبنى"
+
+msgid "The share link has been switched off. The old link no longer works."
+msgstr "تم إيقاف رابط المشاركة. الرابط القديم لم يعد يعمل."
+
+msgid "The valid-until date is in the past."
+msgstr "تاريخ الصلاحية في الماضي."
+
+msgid "This file cannot be used: %(why)s."
+msgstr "لا يمكن استخدام هذا الملف: %(why)s."
+
+msgid "This is your own listing — buyers' messages appear under Messages."
+msgstr "هذا إعلانك — رسائل المشترين تظهر في الرسائل."
+
+msgid ""
+"This request was sent without an account, so we pass matches on by phone — "
+"contact us."
+msgstr ""
+"أُرسل هذا الطلب دون حساب، لذا ننقل العروض المناسبة هاتفيًا — تواصل معنا."
+
+msgid ""
+"Tip: sign in first, so sellers can message you here and you can close the "
+"request when you've found a home."
+msgstr ""
+"نصيحة: سجّل الدخول أولًا ليتمكن البائعون من مراسلتك هنا ولتغلق الطلب عندما "
+"تجد عقارًا."
+
+msgid "Too many answers in a short time — please wait a little."
+msgstr "ردود كثيرة في وقت قصير — انتظر قليلًا."
+
+msgid "Too many changes in a short time. Please try again later."
+msgstr "تغييرات كثيرة في وقت قصير. حاول لاحقًا."
+
+msgid "Too many invitations in a short time. Please try again later."
+msgstr "دعوات كثيرة في وقت قصير. حاول لاحقًا."
+
+msgid "Too many messages from this connection. Please try again in an hour."
+msgstr "رسائل كثيرة من هذا الاتصال. حاول بعد ساعة."
+
+msgid "Too many messages in a short time. Please try again later."
+msgstr "رسائل كثيرة في وقت قصير. حاول لاحقًا."
+
+msgid "Too many requests from here — please try again in an hour."
+msgstr "طلبات كثيرة من هنا — حاول بعد ساعة."
+
+msgid "Too many requests in a short time. Please try again later."
+msgstr "طلبات كثيرة في وقت قصير. حاول لاحقًا."
+
+msgid "Too many text messages requested. Please try again later."
+msgstr "طلبت رسائل نصية كثيرة. حاول لاحقًا."
+
+msgid "Unfurnished"
+msgstr "غير مفروش"
+
+msgid ""
+"Users → add a user for this website (or edit one) → Access to API → enable "
+"it and generate an API access token. For API v2, tick the permission to send"
+" SMS."
+msgstr ""
+"Users ← أضف مستخدمًا لهذا الموقع (أو عدّل مستخدمًا) ← Access to API ← فعّله "
+"وأنشئ رمز وصول API. في API v2 فعّل صلاحية إرسال الرسائل."
+
+msgid "Value my home"
+msgstr "قيّم عقاري"
+
+msgid "Villa / twin / townhouse"
+msgstr "فيلا / توين / تاون هاوس"
+
+msgid "We'll call you back within one working day. Free, no obligation."
+msgstr "سنتصل بك خلال يوم عمل. مجانًا ودون أي التزام."
+
+msgid "West"
+msgstr "غرب"
+
+msgid "What"
+msgstr "ماذا"
+
+msgid "When"
+msgstr "متى"
+
+msgid ""
+"When “Google Places” is selected above, the Location tab uses Google Maps "
+"only (map, satellite, Street View) and lists nearby places from Google — "
+"OpenStreetMap is not used at all. In Google Cloud the project needs billing "
+"switched on and two services enabled: Places API (New) and Maps JavaScript "
+"API."
+msgstr ""
+"عند اختيار «Google Places» أعلاه، يستخدم تبويب الموقع خرائط Google فقط "
+"(خريطة، قمر صناعي، Street View) ويعرض الأماكن القريبة من Google — ولا "
+"يُستخدم OpenStreetMap إطلاقًا. في Google Cloud يحتاج المشروع إلى تفعيل "
+"الفوترة وخدمتين: Places API (New) وMaps JavaScript API."
+
+msgid "Who"
+msgstr "من"
+
+msgid "Year built"
+msgstr "سنة البناء"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "You can compare up to 4 homes. Remove one first."
+msgstr "يمكنك مقارنة 4 عقارات كحد أقصى. احذف واحدًا أولًا."
+
+msgid "You can't answer your own offer — the other person has to."
+msgstr "لا يمكنك الرد على عرضك — يجب أن يرد الطرف الآخر."
+
+msgid "You haven't posted a request yet."
+msgstr "لم تنشر أي طلب بعد."
+
+msgid "Your request"
+msgstr "طلبك"
+
+msgid ""
+"Your request %(ref)s is on the board. Sellers with a matching home will "
+"message you here."
+msgstr "طلبك %(ref)s منشور الآن. سيراسلك البائعون الذين لديهم عقار مناسب هنا."
+
+msgid ""
+"Your request goes on the board without your phone or email. Owners with a "
+"matching home send it to you under Messages."
+msgstr ""
+"يُنشر طلبك دون هاتفك أو بريدك. يرسل لك أصحاب العقارات المناسبة عروضهم في "
+"الرسائل."
+
+msgid "about"
+msgstr "حوالي"
+
+msgid "also email them the payment reminders"
+msgstr "أرسل لهم أيضًا تذكيرات الدفع بالبريد"
+
+msgid "also show documents and photos"
+msgstr "أظهر أيضًا المستندات والصور"
+
+msgid "any"
+msgstr "أي"
+
+msgid "anything else?"
+msgstr "أي شيء آخر؟"
+
+msgid "approved — shown on the website"
+msgstr "معتمد — يظهر في الموقع"
+
+msgid "area or compound"
+msgstr "المنطقة أو الكمبوند"
+
+msgid "areas I cover"
+msgstr "المناطق التي أغطيها"
+
+msgid "bedrooms (at least)"
+msgstr "غرف النوم (على الأقل)"
+
+msgid "budget (E£)"
+msgstr "الميزانية (ج.م)"
+
+msgid "company or office name"
+msgstr "اسم الشركة أو المكتب"
+
+msgid "connected services"
+msgstr "المرافق الموصّلة"
+
+msgid "contact note"
+msgstr "ملاحظة للتواصل"
+
+msgid "demo entry"
+msgstr "إدخال تجريبي"
+
+msgid "details last checked"
+msgstr "آخر مراجعة للبيانات"
+
+msgid "e.g. Apartments & villas, Resort, Mixed use"
+msgstr "مثل: شقق وفيلات، منتجع، متعدد الاستخدامات"
+
+msgid "e.g. Diyar.market <no-reply@diyar.market>"
+msgstr "مثل Diyar.market <no-reply@diyar.market>"
+
+msgid "east side"
+msgstr "الحد الشرقي"
+
+msgid "email (requests are sent here)"
+msgstr "البريد (تُرسل الطلبات إليه)"
+
+msgid ""
+"entra.microsoft.com → App registrations → New registration → name it “PMS "
+"mail”. Copy the Application (client) ID and Directory (tenant) ID here."
+msgstr ""
+"entra.microsoft.com ← App registrations ← New registration ← سمّه «PMS "
+"mail». انسخ Application (client) ID وDirectory (tenant) ID هنا."
+
+msgid "fee quoted"
+msgstr "الأتعاب المقدّرة"
+
+msgid "fees (guide)"
+msgstr "الأتعاب (استرشادية)"
+
+msgid "firm"
+msgstr "المكتب"
+
+msgid "furniture"
+msgstr "الفرش"
+
+msgid "home page sections that are switched off"
+msgstr "أقسام الصفحة الرئيسية المخفية"
+
+msgid "hotline / phone"
+msgstr "الخط الساخن / الهاتف"
+
+msgid "languages"
+msgstr "اللغات"
+
+msgid "licence or commercial register number"
+msgstr "رقم الترخيص أو السجل التجاري"
+
+msgid "main picture"
+msgstr "الصورة الرئيسية"
+
+msgid "mortgage details (e.g. bank and amount)"
+msgstr "تفاصيل الرهن (مثل البنك والمبلغ)"
+
+msgid "name (optional)"
+msgstr "الاسم (اختياري)"
+
+msgid "north side"
+msgstr "الحد الشمالي"
+
+msgid "notes for buyers (e.g. who pays which fees)"
+msgstr "ملاحظات للمشترين (مثل من يدفع أي رسوم)"
+
+msgid "office address"
+msgstr "عنوان المكتب"
+
+msgid "other rights and obligations buyers should know"
+msgstr "حقوق والتزامات أخرى يجب أن يعرفها المشتري"
+
+msgid "ownership papers"
+msgstr "أوراق الملكية"
+
+msgid "phone"
+msgstr "الهاتف"
+
+msgid "phone / WhatsApp"
+msgstr "الهاتف / واتساب"
+
+msgid "project page"
+msgstr "صفحة المشروع"
+
+msgid "ready to move in"
+msgstr "جاهز للسكن"
+
+msgid "ready to move in only"
+msgstr "جاهز للسكن فقط"
+
+msgid "report / authenticated document"
+msgstr "التقرير / المستند الموثّق"
+
+msgid "services"
+msgstr "الخدمات"
+
+msgid "show me in the brokers & companies directory"
+msgstr "أظهرني في دليل الوسطاء والشركات"
+
+msgid "show my name and phone in the brochure"
+msgstr "أظهر اسمي وهاتفي في الكتيّب"
+
+msgid "show the payment plan in the brochure"
+msgstr "أظهر خطة السداد في الكتيّب"
+
+msgid "solicitor's note"
+msgstr "ملاحظة المحامي"
+
+msgid "south side"
+msgstr "الحد الجنوبي"
+
+msgid "street width (m)"
+msgstr "عرض الشارع (م)"
+
+msgid "the home faces"
+msgstr "اتجاه الواجهة"
+
+msgid "their email address"
+msgstr "بريدهم الإلكتروني"
+
+msgid "there is a court case or dispute about it"
+msgstr "توجد قضية أو نزاع عليه"
+
+msgid "there is a mortgage or loan on it"
+msgstr "يوجد عليه رهن أو قرض"
+
+msgid "to answer with your home."
+msgstr "للرد بعقارك."
+
+msgid "type of home"
+msgstr "نوع العقار"
+
+msgid "up to"
+msgstr "حتى"
+
+msgid "website"
+msgstr "الموقع الإلكتروني"
+
+msgid "west side"
+msgstr "الحد الغربي"
+
+msgid "what do you need?"
+msgstr "ماذا تحتاج؟"
+
+msgid "year built (or expected)"
+msgstr "سنة البناء (أو المتوقعة)"
+
+msgid "your name"
+msgstr "اسمك"
+
+msgid "North-east"
+msgstr "شمال شرق"
+
+msgid "North-west"
+msgstr "شمال غرب"
+
+msgid "South-east"
+msgstr "جنوب شرق"
+
+msgid "South-west"
+msgstr "جنوب غرب"
+
+msgid "Water"
+msgstr "مياه"
+
+msgid "Electricity"
+msgstr "كهرباء"
+
+msgid "Natural gas"
+msgstr "غاز طبيعي"
+
+msgid "Sewage"
+msgstr "صرف صحي"
+
+msgid "Landline / internet"
+msgstr "هاتف أرضي / إنترنت"
+
+msgid "Fibre internet"
+msgstr "إنترنت فايبر"
+
+msgid "Shop"
+msgstr "محل"
+
+msgid "Clinic"
+msgstr "عيادة"
+
+msgid "Warehouse"
+msgstr "مخزن"
+
+msgid "Whole building"
+msgstr "مبنى كامل"
+
+msgid "Individual owner"
+msgstr "مالك فرد"
+
+msgid "%(n)s year old"
+msgid_plural "%(n)s years old"
+msgstr[0] "عمره أقل من سنة"
+msgstr[1] "عمره سنة"
+msgstr[2] "عمره سنتان"
+msgstr[3] "عمره %(n)s سنوات"
+msgstr[4] "عمره %(n)s سنة"
+msgstr[5] "عمره %(n)s سنة"
+
+msgid "%(n)s home on the map"
+msgid_plural "%(n)s homes on the map"
+msgstr[0] "لا عقارات على الخريطة"
+msgstr[1] "عقار واحد على الخريطة"
+msgstr[2] "عقاران على الخريطة"
+msgstr[3] "%(n)s عقارات على الخريطة"
+msgstr[4] "%(n)s عقارًا على الخريطة"
+msgstr[5] "%(n)s عقار على الخريطة"
+
+msgid "Cairo"
+msgstr "القاهرة"
+
+msgid "City zones"
+msgstr "أحياء المدن"
+
+msgid "Find homes on the map"
+msgstr "ابحث عن عقار على الخريطة"
+
+msgid "Find homes on the map of Egypt."
+msgstr "ابحث عن عقارك على خريطة مصر."
+
+msgid "Governorates"
+msgstr "المحافظات"
+
+msgid ""
+"Governorates show how many homes are for sale. Zoom into Cairo, Alexandria "
+"or the coasts to see each district."
+msgstr ""
+"تعرض المحافظات عدد العقارات المعروضة للبيع. قرّب الخريطة على القاهرة أو "
+"الإسكندرية أو السواحل لترى كل حي."
+
+msgid ""
+"Hover over a governorate or a city zone. Click to zoom in and see the homes "
+"there."
+msgstr "مرّر المؤشر على محافظة أو حي. اضغط للتقريب ورؤية العقارات هناك."
+
+msgid "In this view"
+msgstr "في هذا العرض"
+
+msgid "Interactive map"
+msgstr "خريطة تفاعلية"
+
+msgid "Interactive map of Egypt with city zones"
+msgstr "خريطة تفاعلية لمصر مع أحياء المدن"
+
+msgid "Jump to:"
+msgstr "انتقل إلى:"
+
+msgid "New Cairo"
+msgstr "القاهرة الجديدة"
+
+msgid "No homes listed here yet."
+msgstr "لا توجد عقارات معروضة هنا بعد."
+
+msgid "Sharm El Sheikh"
+msgstr "شرم الشيخ"
+
+msgid "Sheikh Zayed & October"
+msgstr "الشيخ زايد و6 أكتوبر"
+
+msgid "Tell sellers you want one here"
+msgstr "أخبر البائعين أنك تريد عقارًا هنا"
+
+msgid ""
+"Zones are the official districts (aqsam / marakiz); new cities may sit "
+"inside a larger district. Boundaries courtesy of geoBoundaries.org (OCHA, "
+"CAPMAS)."
+msgstr ""
+"الأحياء هي الأقسام والمراكز الرسمية؛ قد تقع المدن الجديدة داخل قسم أكبر. "
+"الحدود من geoBoundaries.org ‏(OCHA، الجهاز المركزي للتعبئة العامة والإحصاء)."
+
+msgid "Zoom in"
+msgstr "قرّب"
+
+msgid "Zoom into Cairo, Alexandria or the coasts to see the city zones."
+msgstr "قرّب على القاهرة أو الإسكندرية أو السواحل لترى أحياء المدن."
+
+msgid "home for sale"
+msgstr "عقار للبيع"
+
+msgid "homes for sale"
+msgstr "عقارات للبيع"
+
+msgid "%(n)s zones · %(n_changed)s edited or added · %(n_hidden)s hidden"
+msgstr "%(n)s منطقة · %(n_changed)s معدّلة أو مضافة · %(n_hidden)s مخفية"
+
+msgid "Admins always see it."
+msgstr "يراه المسؤولون دائمًا."
+
+msgid "All governorates"
+msgstr "كل المحافظات"
+
+msgid "Bad request."
+msgstr "طلب غير صالح."
+
+msgid "Change the shape"
+msgstr "تعديل الشكل"
+
+msgid "City zone"
+msgstr "حي"
+
+msgid ""
+"Click on the map to place the corners; click the first corner again to "
+"finish."
+msgstr ""
+"اضغط على الخريطة لوضع الزوايا، ثم اضغط على الزاوية الأولى مرة أخرى للإنهاء."
+
+msgid "Could not save:"
+msgstr "تعذّر الحفظ:"
+
+msgid "Delete this zone for good?"
+msgstr "حذف هذه المنطقة نهائيًا؟"
+
+msgid ""
+"Drag the white corner points. Drag a small middle point to add a corner; "
+"right-click a corner to remove it."
+msgstr ""
+"اسحب نقاط الزوايا البيضاء. اسحب نقطة منتصف صغيرة لإضافة زاوية، واضغط بالزر "
+"الأيمن على زاوية لحذفها."
+
+msgid "Draw a new zone"
+msgstr "ارسم منطقة جديدة"
+
+msgid "Edit map zones"
+msgstr "تعديل مناطق الخريطة"
+
+msgid ""
+"Every map on the site: the map of Egypt, the Location tab and the listing "
+"pages."
+msgstr "كل خرائط الموقع: خريطة مصر وتبويب الموقع وصفحات الإعلانات."
+
+msgid "Feature for %(n)s days"
+msgstr "تمييز لمدة %(n)s يومًا"
+
+msgid "Google Maps (needs a key below)"
+msgstr "خرائط Google (تحتاج مفتاحًا بالأسفل)"
+
+msgid ""
+"Google is chosen for maps but no key is saved, so OpenStreetMap is used."
+msgstr ""
+"تم اختيار Google للخرائط لكن لا يوجد مفتاح محفوظ، لذا يُستخدم OpenStreetMap."
+
+msgid "Governorate"
+msgstr "محافظة"
+
+msgid "Map zones"
+msgstr "مناطق الخريطة"
+
+msgid "Maps are drawn by Google."
+msgstr "الخرائط من Google."
+
+msgid "Maps are drawn by OpenStreetMap."
+msgstr "الخرائط من OpenStreetMap."
+
+msgid "New zone"
+msgstr "منطقة جديدة"
+
+msgid "Nothing matches."
+msgstr "لا توجد نتائج."
+
+msgid ""
+"Nothing to compare yet. Press ⚖ Compare on up to %(n)s homes and they'll "
+"line up here side by side."
+msgstr ""
+"لا شيء للمقارنة بعد. اضغط ⚖ قارن على %(n)s عقارات كحد أقصى لتظهر هنا جنبًا "
+"إلى جنب."
+
+msgid "Official shape"
+msgstr "الشكل الرسمي"
+
+msgid "Official zones can be hidden, not deleted."
+msgstr "المناطق الرسمية يمكن إخفاؤها فقط وليس حذفها."
+
+msgid "OpenStreetMap (free, no key)"
+msgstr "OpenStreetMap (مجاني، دون مفتاح)"
+
+msgid "Please give the zone an English name."
+msgstr "يرجى إدخال اسم المنطقة بالإنجليزية."
+
+msgid "Put back the official shape? Your changes to the shape will be lost."
+msgstr "استعادة الشكل الرسمي؟ ستُفقد تعديلاتك على الشكل."
+
+msgid "Saved — the public map shows it within a few seconds."
+msgstr "تم الحفظ — ستظهر التغييرات في الخريطة العامة خلال ثوانٍ."
+
+msgid "Search a zone…"
+msgstr "ابحث عن منطقة…"
+
+msgid "That zone no longer exists."
+msgstr "هذه المنطقة لم تعد موجودة."
+
+msgid "The shape can't be saved: %(e)s."
+msgstr "لا يمكن حفظ الشكل: %(e)s."
+
+msgid ""
+"These are the governorates and city zones on the map of Egypt. Pick one from"
+" the list (or click it on the map) to rename it, change its shape, or hide "
+"it. You can also draw a new zone — for example a new city that doesn't have "
+"its own district yet. Official zones keep their original shape, so you can "
+"always reset them."
+msgstr ""
+"هذه هي المحافظات وأحياء المدن على خريطة مصر. اختر واحدة من القائمة (أو اضغط "
+"عليها في الخريطة) لتغيير اسمها أو شكلها أو إخفائها. يمكنك أيضًا رسم منطقة "
+"جديدة — مثل مدينة جديدة ليس لها قسم خاص بعد. تحتفظ المناطق الرسمية بشكلها "
+"الأصلي، فيمكنك دائمًا استعادته."
+
+msgid "This zone was added here, so it has no official shape."
+msgstr "أُضيفت هذه المنطقة هنا، لذا ليس لها شكل رسمي."
+
+msgid ""
+"Two separate choices above: “maps are drawn by” decides whose map visitors "
+"see (Google Maps or OpenStreetMap) everywhere on the site; “nearby places "
+"come from” decides where the schools, hospitals and shops in the Location "
+"tab come from. In Google Cloud the project needs billing switched on and two"
+" services enabled: Places API (New) for nearby places and Maps JavaScript "
+"API for the map."
+msgstr ""
+"خياران منفصلان أعلاه: «مصدر الخرائط» يحدد الخريطة التي يراها الزوار (خرائط "
+"Google أو OpenStreetMap) في كل الموقع؛ و«مصدر الأماكن القريبة» يحدد مصدر "
+"المدارس والمستشفيات والمحلات في تبويب الموقع. في Google Cloud يحتاج المشروع "
+"إلى تفعيل الفوترة وخدمتين: Places API (New) للأماكن القريبة وMaps JavaScript"
+" API للخريطة."
+
+msgid "You can compare up to %(n)s homes. Remove one first."
+msgstr "يمكنك مقارنة %(n)s عقارات كحد أقصى. احذف واحدًا أولًا."
+
+msgid "You have unsaved changes to this zone. Leave them?"
+msgstr "لديك تغييرات غير محفوظة على هذه المنطقة. تجاهلها؟"
+
+msgid "governorate"
+msgstr "المحافظة"
+
+msgid "hide from the map"
+msgstr "إخفاء من الخريطة"
+
+msgid "how long “Feature” lasts (days)"
+msgstr "مدة «التمييز» (بالأيام)"
+
+msgid "how many homes buyers can compare at once"
+msgstr "عدد العقارات التي يمكن مقارنتها معًا"
+
+msgid "maps are drawn by"
+msgstr "مصدر الخرائط"
+
+msgid "name in Arabic"
+msgstr "الاسم بالعربية"
+
+msgid "name in English"
+msgstr "الاسم بالإنجليزية"
+
+msgid "only edited, added or hidden"
+msgstr "المعدّلة أو المضافة أو المخفية فقط"
+
+msgid "show the version number to visitors"
+msgstr "إظهار رقم الإصدار للزوار"
+
+msgid "Bedrooms not set"
+msgstr "عدد الغرف غير محدد"
+
+msgid "Guides"
+msgstr "الأدلة"
+
+msgid "Icons with numbers"
+msgstr "أيقونات مع أرقام"
+
+msgid "Inbox"
+msgstr "صندوق الرسائل"
+
+msgid "Large"
+msgstr "كبير"
+
+msgid "Larger"
+msgstr "أكبر"
+
+msgid "Largest"
+msgstr "الأكبر"
+
+msgid "Normal"
+msgstr "عادي"
+
+msgid "Size not set"
+msgstr "المساحة غير محددة"
+
+msgid ""
+"Tick the links members see in the top menu and number them in the order you "
+"want (1 = first, after the logo). Admins also see ⚙ Admin at the end."
+msgstr ""
+"حدد الروابط التي يراها الأعضاء في القائمة العلوية ورقّمها بالترتيب الذي "
+"تريده (1 = الأول بعد الشعار). يرى المسؤولون أيضًا ⚙ الإدارة في النهاية."
+
+msgid "Top menu"
+msgstr "القائمة العلوية"
+
+msgid "Words, e.g. “3 bedrooms”, “353 m²”"
+msgstr "كلمات، مثل «3 غرف نوم» و«353 م²»"
+
+msgid "details complete"
+msgstr "اكتمال البيانات"
+
+msgid "position"
+msgstr "الترتيب"
+
+msgid "property details on the cards"
+msgstr "تفاصيل العقار على البطاقات"
+
+msgid "text size"
+msgstr "حجم الخط"
+
+msgid "top menu (signed-in members)"
+msgstr "القائمة العلوية (للأعضاء)"
+
+msgid "%(n)s bedroom"
+msgid_plural "%(n)s bedrooms"
+msgstr[0] "لا غرف"
+msgstr[1] "غرفة نوم واحدة"
+msgstr[2] "غرفتا نوم"
+msgstr[3] "%(n)s غرف نوم"
+msgstr[4] "%(n)s غرفة نوم"
+msgstr[5] "%(n)s غرفة نوم"
+
+msgid "%(n)s unit"
+msgid_plural "%(n)s units"
+msgstr[0] "لا وحدات"
+msgstr[1] "وحدة واحدة"
+msgstr[2] "وحدتان"
+msgstr[3] "%(n)s وحدات"
+msgstr[4] "%(n)s وحدة"
+msgstr[5] "%(n)s وحدة"
+
+msgid "Please wait %(s)s seconds before asking for another text message."
+msgstr "يرجى الانتظار %(s)s ثانية قبل طلب رسالة نصية أخرى."
+
+msgid "SMS sent to %(n)s — it can take up to a minute to arrive."
+msgstr "تم إرسال رسالة SMS إلى %(n)s — قد تستغرق حتى دقيقة للوصول."
+
+msgid "SMS sent to %(sms_to)s — it can take up to a minute to arrive."
+msgstr "تم إرسال رسالة SMS إلى %(sms_to)s — قد تستغرق حتى دقيقة للوصول."
+
+msgid "SMS sent to %(masked)s — it can take up to a minute to arrive."
+msgstr "تم إرسال رسالة SMS إلى %(masked)s — قد تستغرق حتى دقيقة للوصول."
+
+msgid "Text me the code again"
+msgstr "أرسل لي الرمز مرة أخرى"
+
+msgid "Text me the code again in %s"
+msgstr "إعادة إرسال الرمز بعد %s"
+
+msgid "Use “Email me the code instead” below."
+msgstr "استخدم «أرسل الرمز بالبريد بدلًا من ذلك» بالأسفل."
+
+msgid ""
+"%(n)s photo(s) added from Pexels. They are marked as illustrative wherever "
+"buyers can see them."
+msgstr "تمت إضافة %(n)s صورة من Pexels. تظهر للمشترين بعلامة «صورة توضيحية»."
+
+msgid "%s selected (up to 12)"
+msgstr "تم اختيار %s (حتى 12)"
+
+msgid "A photo could not be added: %(e)s"
+msgstr "تعذّرت إضافة صورة: %(e)s"
+
+msgid "Add selected photos"
+msgstr "إضافة الصور المختارة"
+
+msgid "Could not get photos from Pexels:"
+msgstr "تعذّر جلب الصور من Pexels:"
+
+msgid "Find photos on Pexels"
+msgstr "ابحث عن صور في Pexels"
+
+msgid "Free photos from Pexels"
+msgstr "صور مجانية من Pexels"
+
+msgid "More photos"
+msgstr "صور أخرى"
+
+msgid "No photos found — try other words."
+msgstr "لم يتم العثور على صور — جرّب كلمات أخرى."
+
+msgid "Pexels could not be reached right now."
+msgstr "تعذّر الوصول إلى Pexels الآن."
+
+msgid "Pexels photos are switched off."
+msgstr "صور Pexels غير مفعّلة."
+
+msgid "Photos provided by Pexels"
+msgstr "الصور مقدمة من Pexels"
+
+msgid "Too many photos in a short time. Please try again later."
+msgstr "صور كثيرة في وقت قصير. حاول لاحقًا."
+
+msgid "Too many searches in a short time. Please try again later."
+msgstr "عمليات بحث كثيرة في وقت قصير. حاول لاحقًا."
+
+msgid ""
+"Use these when you don't have your own photos yet. On your listing and "
+"brochure they are always marked “Illustrative photo” with the photographer's"
+" name, so buyers know they are not of this exact home."
+msgstr ""
+"استخدمها إذا لم تكن لديك صورك الخاصة بعد. في إعلانك وكتيّبك تظهر دائمًا "
+"بعلامة «صورة توضيحية» مع اسم المصوّر، ليعرف المشترون أنها ليست لهذا العقار "
+"تحديدًا."
+
+msgid ""
+"Uses the Pexels key above. Stock photos are always labelled “illustrative” "
+"on listings."
+msgstr ""
+"يستخدم مفتاح Pexels أعلاه. تظهر الصور الجاهزة دائمًا بعلامة «توضيحية» في "
+"الإعلانات."
+
+msgid "e.g. modern kitchen, villa pool, sea view balcony"
+msgstr "مثل: مطبخ حديث، مسبح فيلا، شرفة مطلة على البحر"
+
+msgid "let members add Pexels photos to their own properties"
+msgstr "السماح للأعضاء بإضافة صور Pexels لعقاراتهم"
+
+msgid "Illustrative photo — %(who)s / Pexels"
+msgstr "صورة توضيحية — %(who)s / Pexels"
+
+msgid "Pexels search for the site photos"
+msgstr "بحث Pexels لصور الموقع"
+
+msgid ""
+"Words, or paste a pexels.com search link such as "
+"https://www.pexels.com/search/egyptian%20real%20estate/"
+msgstr ""
+"كلمات، أو الصق رابط بحث من pexels.com مثل "
+"https://www.pexels.com/search/egyptian%20real%20estate/"
+
+msgid "needs the key above"
+msgstr "يحتاج المفتاح أعلاه"
+
+msgid "Words, or paste a pexels.com search or photo link"
+msgstr "كلمات، أو الصق رابط بحث أو صورة من pexels.com"
+
+msgid ""
+"Use real photos on every page. Pick them from Pexels or Wikimedia Commons "
+"(free licences only — the photographer is credited automatically on the "
+"Photo credits page), or upload photos you own."
+msgstr ""
+"استخدم صورًا حقيقية في كل الصفحات. اخترها من Pexels أو Wikimedia Commons "
+"(تراخيص مجانية فقط — يُذكر اسم المصوّر تلقائيًا في صفحة حقوق الصور)، أو ارفع"
+" صورًا تملكها."
+
+msgid "Upload my own photo"
+msgstr "رفع صورة خاصة بي"
+
+msgid ""
+"Choose the place and a photo from your computer or phone. You'll then see it"
+" with a frame in the right shape for that place — drag and zoom to pick the "
+"part you want."
+msgstr ""
+"اختر المكان وصورة من جهازك أو هاتفك. ستظهر الصورة داخل إطار بالشكل المناسب "
+"لهذا المكان — اسحب وكبّر لاختيار الجزء الذي تريده."
+
+msgid "Choose the part of the photo to show"
+msgstr "اختر الجزء الظاهر من الصورة"
+
+msgid "Shape:"
+msgstr "الشكل:"
+
+msgid "Best for this place"
+msgstr "الأنسب لهذا المكان"
+
+msgid "Free"
+msgstr "حر"
+
+msgid "Zoom out"
+msgstr "تصغير"
+
+msgid "Reset"
+msgstr "إعادة ضبط"
+
+msgid ""
+"Drag the photo or the frame; use the corners to resize. Pages show exactly "
+"what is inside the frame."
+msgstr ""
+"اسحب الصورة أو الإطار، واستخدم الزوايا لتغيير الحجم. تعرض الصفحات ما بداخل "
+"الإطار فقط."
+
+msgid "Use the whole photo"
+msgstr "استخدام الصورة كاملة"
+
+msgid "Use this crop"
+msgstr "استخدام هذا القص"
+
+msgid "Adjust crop"
+msgstr "ضبط القص"
+
+msgid "Crop saved."
+msgstr "تم حفظ القص."
+
+msgid "Could not use that photo: %(err)s"
+msgstr "تعذّر استخدام هذه الصورة: %(err)s"
+
+msgid "Please choose a picture (JPG, PNG or WebP) up to 20 MB."
+msgstr "يرجى اختيار صورة (JPG أو PNG أو WebP) حتى 20 ميجابايت."
+
+msgid "Already paid by the owner"
+msgstr "دفعه المالك حتى الآن"
+
+msgid "At a glance"
+msgstr "نظرة سريعة"
+
+msgid "Coming payments"
+msgstr "الدفعات القادمة"
+
+msgid "Contact the owner on Diyar.market"
+msgstr "تواصل مع المالك على ديار.ماركت"
+
+msgid "Developer"
+msgstr "المطوّر"
+
+msgid ""
+"From the developer's payment plan as recorded by the owner. Check the "
+"figures with the developer before you sign."
+msgstr ""
+"من خطة سداد المطوّر كما سجّلها المالك. تحقّق من الأرقام مع المطوّر قبل "
+"التوقيع."
+
+msgid "How you pay"
+msgstr "طريقة السداد"
+
+msgid "Illustrative picture"
+msgstr "صورة توضيحية"
+
+msgid "Interested in this home?"
+msgstr "مهتم بهذا العقار؟"
+
+msgid "Last payment"
+msgstr "آخر دفعة"
+
+msgid "Let's talk."
+msgstr "تواصل معنا."
+
+msgid "Location & papers"
+msgstr "الموقع والأوراق"
+
+msgid "Payment statement"
+msgstr "كشف الدفعات"
+
+msgid "Payments per year"
+msgstr "الدفعات حسب السنة"
+
+msgid "Preview — use your browser's Print → Save as PDF to keep a copy."
+msgstr "معاينة — استخدم «طباعة ← حفظ بصيغة PDF» في المتصفح للاحتفاظ بنسخة."
+
+msgid ""
+"Prices, dates and details are provided by the owner and may change. This "
+"booklet is not a contract or legal advice."
+msgstr ""
+"الأسعار والتواريخ والتفاصيل مقدمة من المالك وقد تتغير. هذا الكتيّب ليس عقدًا"
+" ولا استشارة قانونية."
+
+msgid "Sales booklet (PDF)"
+msgstr "كتيّب البيع (PDF)"
+
+msgid "Sales booklet PDF"
+msgstr "كتيّب البيع PDF"
+
+msgid "Scan for all the photos, the map and to message the owner."
+msgstr "امسح الرمز لرؤية كل الصور والخريطة ومراسلة المالك."
+
+msgid "Scan to open the exact location in Google Maps."
+msgstr "امسح الرمز لفتح الموقع بالضبط في خرائط Google."
+
+msgid "Still to pay the developer (you take this over)"
+msgstr "المتبقي للمطوّر (تتحمله أنت)"
+
+msgid "Take a look inside"
+msgstr "جولة في الداخل"
+
+msgid "The home"
+msgstr "العقار"
+
+msgid "Where it is"
+msgstr "أين يقع"
+
+msgid "already paid"
+msgstr "تم سداده"
+
+#, python-format
+msgid "%(amt)s %(freq)s for about %(y)s years."
+msgstr "%(amt)s %(freq)s لمدة %(y)s سنوات تقريبًا."
+
+#, python-format
+msgid "%(amt)s less than the developer charges for the same unit today."
+msgstr "أقل بـ %(amt)s مما يطلبه المطوّر لنفس الوحدة اليوم."
+
+#, python-format
+msgid "%(n)s-bedroom"
+msgstr "من %(n)s غرف نوم"
+
+#, python-format
+msgid "%(pct)s%% already paid"
+msgstr "تم سداد %(pct)s%%"
+
+#, python-format
+msgid "%(t)s, no mortgage, no court case."
+msgstr "%(t)s، بلا رهن وبلا قضايا."
+
+#, python-format
+msgid "%(view)s view"
+msgstr "إطلالة %(view)s"
+
+msgid "A big part of the price is behind you."
+msgstr "جزء كبير من الثمن مدفوع بالفعل."
+
+msgid "About this home"
+msgstr "عن هذا العقار"
+
+msgid "Asking price (paid to the owner)"
+msgstr "السعر المطلوب (يُدفع للمالك)"
+
+msgid "Cheaper than new from the developer"
+msgstr "أرخص من الشراء الجديد من المطوّر"
+
+msgid "Clean papers"
+msgstr "أوراق سليمة"
+
+msgid "Compound facilities"
+msgstr "خدمات الكمبوند"
+
+msgid "Easy payment plan"
+msgstr "خطة سداد مريحة"
+
+#, python-format
+msgid "Handover is expected %(when)s."
+msgstr "الاستلام متوقع %(when)s."
+
+msgid "Handover soon"
+msgstr "استلام قريب"
+
+msgid "In the owner's words"
+msgstr "بكلمات المالك"
+
+#, python-format
+msgid "It comes %(fin)s"
+msgstr "يأتي %(fin)s"
+
+msgid "It is finished and ready to move in."
+msgstr "العقار جاهز للسكن فورًا."
+
+msgid "No waiting for handover."
+msgstr "لا انتظار للاستلام."
+
+msgid "Price & value"
+msgstr "السعر والقيمة"
+
+msgid "Price before the reduction"
+msgstr "السعر قبل التخفيض"
+
+msgid "Private outdoor space"
+msgstr "مساحة خارجية خاصة"
+
+#, python-format
+msgid "Reduced by %(pct)s%%"
+msgstr "تخفيض %(pct)s%%"
+
+msgid "Reduced price"
+msgstr "سعر مخفّض"
+
+#, python-format
+msgid "The asking price is %(price)s, paid to the owner."
+msgstr "السعر المطلوب %(price)s يُدفع للمالك."
+
+msgid ""
+"The asking price is paid to the owner. Installments still due under the "
+"developer's plan are paid to the developer as they fall due."
+msgstr ""
+"يُدفع السعر المطلوب للمالك، وتُدفع الأقساط المتبقية في خطة المطوّر للمطوّر "
+"في مواعيدها."
+
+#, python-format
+msgid "The buyer then continues the remaining %(rest)s with the developer"
+msgstr "ثم يستكمل المشتري المتبقي %(rest)s مع المطوّر"
+
+#, python-format
+msgid ""
+"The owner has already paid %(pct)s%% of the %(total)s contract to the "
+"developer."
+msgstr "سدّد المالك بالفعل %(pct)s%% من قيمة العقد %(total)s للمطوّر."
+
+#, python-format
+msgid "The owner has lowered the price by %(amt)s."
+msgstr "خفّض المالك السعر بمقدار %(amt)s."
+
+#, python-format
+msgid "The owner has reduced the price by %(pct)s%% for a quicker sale."
+msgstr "خفّض المالك السعر بنسبة %(pct)s%% لبيع أسرع."
+
+msgid "The owner is willing to discuss the price."
+msgstr "المالك مستعد للتفاوض على السعر."
+
+#, python-format
+msgid "This %(desc)s %(kind)s"
+msgstr "هذا %(kind)s %(desc)s"
+
+#, python-format
+msgid "This %(kind)s"
+msgstr "هذا %(kind)s"
+
+msgid "Total cost per m²"
+msgstr "إجمالي التكلفة للمتر²"
+
+msgid "Total cost to you"
+msgstr "إجمالي التكلفة عليك"
+
+msgid "What it costs you"
+msgstr "كم يكلّفك"
+
+msgid "Why this home"
+msgstr "لماذا هذا العقار"
+
+msgid "You save"
+msgstr "توفّر"
+
+#, python-format
+msgid "You save %(amt)s on the owner's price."
+msgstr "توفّر %(amt)s من سعر المالك."
+
+#, python-format
+msgid "a private garden of %(a)s"
+msgstr "حديقة خاصة %(a)s"
+
+#, python-format
+msgid "a roof terrace of %(a)s"
+msgstr "روف %(a)s"
+
+#, python-format
+msgid "built by %(dev)s"
+msgstr "من تطوير %(dev)s"
+
+#, python-format
+msgid "garden %(a)s"
+msgstr "حديقة %(a)s"
+
+msgid "home"
+msgstr "عقار"
+
+#, python-format
+msgid "in %(where)s"
+msgstr "في %(where)s"
+
+#, python-format
+msgid "offers %(size)s of living space"
+msgstr "بمساحة %(size)s"
+
+#, python-format
+msgid "over about %(y)s years"
+msgstr "على مدى %(y)s سنوات تقريبًا"
+
+#, python-format
+msgid "roof %(a)s"
+msgstr "روف %(a)s"
+
+#, python-format
+msgid "with a %(view)s view"
+msgstr "بإطلالة %(view)s"
+
+msgid "A code by email, SMS or an authenticator app."
+msgstr "رمز بالبريد أو برسالة SMS أو تطبيق مصادقة."
+
+msgid "About this unit"
+msgstr "عن هذه الوحدة"
+
+msgid "Add a certificate"
+msgstr "إضافة شهادة"
+
+msgid ""
+"Add only certificates, licences or memberships your business really holds "
+"(for example ISO/IEC 27001 after an accredited audit, a chamber of commerce "
+"membership or a brokerage licence). Each one shows with its badge in the "
+"home page's “Trust & security” section until its expiry date. Showing a "
+"badge you don't hold misleads customers and may break the certifier's rules."
+msgstr ""
+"أضف فقط الشهادات أو التراخيص أو العضويات التي تملكها فعلًا (مثل ISO/IEC "
+"27001 بعد تدقيق معتمد، أو عضوية الغرفة التجارية، أو ترخيص الوساطة). تظهر كل "
+"شهادة بشعارها في قسم «الثقة والأمان» في الصفحة الرئيسية حتى تاريخ انتهائها. "
+"عرض شعار لا تملكه يضلل العملاء وقد يخالف قواعد جهة الاعتماد."
+
+msgid "Certificate added — it shows on the home page while it is valid."
+msgstr "تمت إضافة الشهادة — تظهر في الصفحة الرئيسية ما دامت سارية."
+
+msgid "Certificates & memberships"
+msgstr "الشهادات والعضويات"
+
+msgid "Checked sellers"
+msgstr "بائعون موثّقون"
+
+msgid "Encrypted connection"
+msgstr "اتصال مشفّر"
+
+msgid "Every page is sent over HTTPS."
+msgstr "كل الصفحات تُرسل عبر HTTPS."
+
+msgid "Full size"
+msgstr "الحجم الكامل"
+
+msgid "Kind of villa"
+msgstr "نوع الفيلا"
+
+msgid "Messages and offers are time-stamped and can't be changed."
+msgstr "الرسائل والعروض مؤرخة ولا يمكن تعديلها."
+
+msgid ""
+"More than one unit in this purchase? Add the others on the Units tab "
+"afterwards."
+msgstr "أكثر من وحدة في هذه الصفقة؟ أضف الباقي من تبويب الوحدات لاحقًا."
+
+msgid "Open the photos"
+msgstr "فتح الصور"
+
+msgid "Owners prove who they are before a home is listed."
+msgstr "يثبت الملاك هويتهم قبل عرض أي عقار."
+
+msgid ""
+"Pick the kind of property first — we'll only ask the questions that fit it. "
+"You can add the payment plan, contacts and documents next, in your own time."
+msgstr ""
+"اختر نوع العقار أولًا — وسنسألك فقط ما يناسبه. يمكنك إضافة خطة السداد وجهات "
+"الاتصال والمستندات لاحقًا براحتك."
+
+msgid "Please choose a badge picture (PNG, JPG or WebP) up to 3 MB."
+msgstr "يرجى اختيار صورة شعار (PNG أو JPG أو WebP) حتى 3 ميجابايت."
+
+msgid "Plot / land area"
+msgstr "مساحة الأرض"
+
+msgid "Private pool"
+msgstr "مسبح خاص"
+
+msgid "Private swimming pool"
+msgstr "مسبح خاص"
+
+msgid "Quarter villa"
+msgstr "كوارتر فيلا"
+
+msgid "Remove this certificate?"
+msgstr "حذف هذه الشهادة؟"
+
+msgid "Removed."
+msgstr "تم الحذف."
+
+msgid "Safe to use"
+msgstr "استخدام آمن"
+
+msgid "Safe to use."
+msgstr "استخدام آمن."
+
+msgid "Standalone villa"
+msgstr "فيلا مستقلة"
+
+msgid "Tamper-proof records"
+msgstr "سجلات لا تُعدّل"
+
+msgid "The basics"
+msgstr "الأساسيات"
+
+msgid "Townhouse — corner"
+msgstr "تاون هاوس — طرفي"
+
+msgid "Townhouse — middle"
+msgstr "تاون هاوس — وسطي"
+
+msgid "Trust & security"
+msgstr "الثقة والأمان"
+
+msgid "Trust & security (and your certificates)"
+msgstr "الثقة والأمان (وشهاداتك)"
+
+msgid "Twin house (semi-detached)"
+msgstr "توين هاوس (شبه مستقلة)"
+
+msgid "Two-step sign-in"
+msgstr "دخول بخطوتين"
+
+msgid ""
+"We ask before using your details, as Egypt's data protection law (151/2020) "
+"requires."
+msgstr ""
+"نطلب موافقتك قبل استخدام بياناتك، كما يشترط قانون حماية البيانات المصري "
+"(151/2020)."
+
+msgid "We never hold your money"
+msgstr "لا نحتفظ بأموالك أبدًا"
+
+msgid "What kind of property is it?"
+msgstr "ما نوع العقار؟"
+
+msgid "You pay the owner or the developer directly."
+msgstr "تدفع للمالك أو المطوّر مباشرة."
+
+msgid "Your data, your consent"
+msgstr "بياناتك بموافقتك"
+
+msgid "badge image"
+msgstr "صورة الشعار"
+
+msgid "certificate / licence number"
+msgstr "رقم الشهادة / الترخيص"
+
+msgid "certificate or membership"
+msgstr "الشهادة أو العضوية"
+
+msgid "expired — hidden"
+msgstr "منتهية — مخفية"
+
+msgid "floor number"
+msgstr "رقم الدور"
+
+msgid "floors / levels"
+msgstr "الأدوار"
+
+msgid "floors in the building"
+msgstr "عدد أدوار المبنى"
+
+msgid "issued by"
+msgstr "جهة الإصدار"
+
+msgid "kind of villa"
+msgstr "نوع الفيلا"
+
+msgid "lifts in the building"
+msgstr "عدد المصاعد في المبنى"
+
+msgid "link where people can check it"
+msgstr "رابط التحقق منها"
+
+msgid "plot / land area (m²)"
+msgstr "مساحة الأرض (م²)"
+
+msgid "private swimming pool"
+msgstr "مسبح خاص"
+
+msgid "valid until"
+msgstr "سارية حتى"
+
+msgid "%(n)s photo"
+msgid_plural "See all %(n)s photos"
+msgstr[0] "لا صور"
+msgstr[1] "صورة واحدة"
+msgstr[2] "عرض الصورتين"
+msgstr[3] "عرض كل الصور (%(n)s)"
+msgstr[4] "عرض كل الصور (%(n)s)"
+msgstr[5] "عرض كل الصور (%(n)s)"
+
+msgid "Privacy policy"
+msgstr "سياسة الخصوصية"
+
+msgid "Privacy"
+msgstr "الخصوصية"
+
+msgid "Android app"
+msgstr "تطبيق أندرويد"
+
+msgid "Delete your account"
+msgstr "حذف حسابك"
+
+msgid "You can delete your %(s)s account and its data at any time, on the website or in the Android app."
+msgstr "يمكنك حذف حسابك في %(s)s وكل بياناته في أي وقت، من الموقع أو من تطبيق أندرويد."
+
+msgid "Sign in."
+msgstr "سجّل الدخول."
+
+msgid "Open your profile → “My data”."
+msgstr "افتح ملفك الشخصي ← «بياناتي»."
+
+msgid "Optionally download a copy of your data, then type DELETE and press “Delete my account”."
+msgstr "يمكنك تنزيل نسخة من بياناتك أولاً، ثم اكتب DELETE واضغط «حذف حسابي»."
+
+msgid "This removes your account, properties, units, photos, documents, payments and settings straight away."
+msgstr "يؤدي ذلك إلى حذف حسابك وعقاراتك ووحداتك وصورك ومستنداتك ودفعاتك وإعداداتك فوراً."
+
+msgid "If your account has conversations between buyers and owners, those records may have to be kept; contact us and we will delete everything else and explain what is kept and for how long."
+msgstr "إذا كان في حسابك محادثات بين مشترين وملاك فقد يلزم الاحتفاظ بها؛ تواصل معنا وسنحذف كل ما عداها ونوضح لك ما نحتفظ به ولأي مدة."
+
+msgid "Go to My data"
+msgstr "اذهب إلى بياناتي"
+
+msgid "Sign in to delete"
+msgstr "سجّل الدخول للحذف"
+
+msgid "Ask us by email"
+msgstr "راسلنا بالبريد"
+
+msgid "The app shows this website, keeps members signed in on the phone and reads sign-in codes from SMS without the SMS permission."
+msgstr "التطبيق يعرض هذا الموقع، ويُبقي الأعضاء مسجّلين على الهاتف، ويقرأ رموز الدخول من الرسائل القصيرة دون إذن قراءة الرسائل."
+
+msgid "Pages Google Play asks for"
+msgstr "الصفحات التي يطلبها Google Play"
+
+msgid "Account deletion"
+msgstr "حذف الحساب"
+
+msgid "App link check"
+msgstr "التحقق من روابط التطبيق"
+
+msgid "add the fingerprint above"
+msgstr "أضف البصمة أعلاه"
+
+msgid "Code SMS ends with"
+msgstr "رسالة الرمز تنتهي بـ"
+
+msgid "Android app settings saved."
+msgstr "تم حفظ إعدادات تطبيق أندرويد."
+
+msgid "The app hash is exactly 11 characters."
+msgstr "رمز التطبيق 11 حرفاً بالضبط."
+
+msgid "Each line must look like AB:CD:… (32 pairs)."
+msgstr "يجب أن يكون كل سطر بالشكل AB:CD:… (32 زوجاً)."
+
+msgid "Android app package name"
+msgstr "اسم حزمة تطبيق أندرويد"
+
+msgid "app signing certificate SHA-256 fingerprints"
+msgstr "بصمات SHA-256 لشهادة توقيع التطبيق"
+
+msgid "One per line, from Play Console → Test and release → App integrity → App signing. Lets links to this site open in the app."
+msgstr "بصمة في كل سطر، من Play Console ← الاختبار والإصدار ← سلامة التطبيق ← توقيع التطبيق. تجعل روابط الموقع تفتح في التطبيق."
+
+msgid "app SMS hash (11 characters)"
+msgstr "رمز التطبيق للرسائل (11 حرفاً)"
+
+msgid "Shown in the app under Menu → About this app. When set, sign-in codes are read by the app with no tap at all; without it the app still offers the code with one tap."
+msgstr "يظهر في التطبيق من القائمة ← عن التطبيق. عند ضبطه يقرأ التطبيق رمز الدخول دون أي لمسة؛ وبدونه يعرض الرمز بلمسة واحدة."
+
+msgid "keep members signed in to the app for (days)"
+msgstr "إبقاء الأعضاء مسجّلين في التطبيق لمدة (أيام)"
+
+msgid "Members sign in once on the phone; signing out ends it."
+msgstr "يسجّل العضو دخوله مرة واحدة على الهاتف؛ وتسجيل الخروج ينهي ذلك."
+
+msgid "Google Play link"
+msgstr "رابط Google Play"
+
+msgid "privacy policy (leave empty to use the standard one)"
+msgstr "سياسة الخصوصية (اتركها فارغة لاستخدام النص القياسي)"
+
+msgid "Show this app's SMS hash"
+msgstr "اعرض رمز التطبيق للرسائل"
+
+msgid "To find the SMS hash: open this page in the app and press “Show this app's SMS hash”."
+msgstr "لمعرفة رمز التطبيق: افتح هذه الصفحة داخل التطبيق واضغط «اعرض رمز التطبيق للرسائل»."
+
+msgid "sign-in codes are 6 digits"
+msgstr "رموز الدخول من 6 أرقام"
+
+msgid "Phones (Android, iPhone and the app) offer digit codes from SMS automatically. Off: 8 letters, e.g. BCDF-GHJK."
+msgstr "الهواتف (أندرويد وآيفون والتطبيق) تقترح الرموز الرقمية من الرسائل تلقائياً. عند الإيقاف: 8 حروف مثل BCDF-GHJK."
+
+msgid "Choose at least one file."
+msgstr "اختر ملفًا واحدًا على الأقل."
+
+msgid "Delivery"
+msgstr "الاستلام"
+
+msgid "Estimates only — the Real Estate Tax Authority sets the official market value."
+msgstr "تقديرات فقط — مصلحة الضرائب العقارية هي التي تحدد القيمة السوقية الرسمية."
+
+msgid "Facilities"
+msgstr "المرافق"
+
+msgid "Floors in the building"
+msgstr "عدد أدوار المبنى"
+
+msgid "Invalid phone number."
+msgstr "رقم هاتف غير صحيح."
+
+msgid "Just a moment — please wait a few seconds before asking for another code."
+msgstr "لحظة من فضلك — انتظر بضع ثوانٍ قبل طلب رمز آخر."
+
+msgid "Left to pay the developer"
+msgstr "المتبقي للمطور"
+
+msgid "Please check the form."
+msgstr "يرجى مراجعة البيانات."
+
+msgid "Please confirm your email address first, so the owner knows who they are talking to."
+msgstr "يرجى تأكيد بريدك الإلكتروني أولًا، حتى يعرف المالك من يحدثه."
+
+msgid "Please enter a valid date."
+msgstr "يرجى إدخال تاريخ صحيح."
+
+msgid "Please enter an amount."
+msgstr "يرجى إدخال المبلغ."
+
+msgid "Price (E£)"
+msgstr "السعر (ج.م)"
+
+msgid "Price per m²"
+msgstr "سعر المتر"
+
+msgid "Thank you — we have your request (%(ref)s) and will call you within one working day."
+msgstr "شكرًا — استلمنا طلبك (%(ref)s) وسنتصل بك خلال يوم عمل."
+
+msgid "That's a few too many codes. Please wait a few minutes and try again."
+msgstr "طلبت رموزًا كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى."
+
+msgid "That's a lot of messages in a short time. Please wait a little and try again."
+msgstr "رسائل كثيرة في وقت قصير. انتظر قليلًا ثم حاول مرة أخرى."
+
+msgid "The authenticator code is not right. Please try again."
+msgstr "رمز تطبيق المصادقة غير صحيح. حاول مرة أخرى."
+
+msgid "The date paid can't be in the future."
+msgstr "لا يمكن أن يكون تاريخ الدفع في المستقبل."
+
+msgid "The file could not be added — only pictures and common documents are accepted."
+msgstr "تعذرت إضافة الملف — نقبل الصور والمستندات الشائعة فقط."
+
+msgid "The home faces"
+msgstr "اتجاه الواجهة"
+
+msgid "There is no account with this email address."
+msgstr "لا يوجد حساب بهذا البريد الإلكتروني."
+
+msgid "This account is suspended. Please contact us."
+msgstr "هذا الحساب موقوف. يرجى التواصل معنا."
+
+msgid "Total cost"
+msgstr "التكلفة الإجمالية"
+
+msgid "Write a message first."
+msgstr "اكتب رسالة أولًا."
+
+msgid "Years of installments left"
+msgstr "سنوات الأقساط المتبقية"
+
+msgid "Your request %(ref)s is on the board. Sellers with a matching home will message you here."
+msgstr "طلبك %(ref)s منشور الآن. سيراسلك البائعون الذين لديهم عقار مناسب هنا."
+
+msgid "Google Play reviewer account (email)"
+msgstr "حساب مراجع Google Play (البريد)"
+
+msgid "Google's reviewers can't receive sign-in codes. Give them this account and the fixed code below. Use a demo account only, and clear both after the review."
+msgstr "مراجعو Google لا يستلمون رموز الدخول. أعطهم هذا الحساب والرمز الثابت أدناه. استخدم حسابًا تجريبيًا فقط، وامسح الحقلين بعد المراجعة."
+
+msgid "fixed sign-in code for that account (6 digits)"
+msgstr "رمز دخول ثابت لهذا الحساب (6 أرقام)"
+
+msgid "6 digits, please."
+msgstr "6 أرقام من فضلك."

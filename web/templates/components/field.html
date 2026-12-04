@@ -1,0 +1,6 @@
+{% if f.field.widget.input_type == 'checkbox' %}
+<label class="chk {{ cls }}" {% if show_if %}data-show-if="{{ show_if }}"{% endif %}>{{ f }} {{ f.label|capfirst }}</label>{% if f.errors %}<div class="err">{{ f.errors|join:" " }}</div>{% endif %}
+{% elif f.field.widget.input_type == 'hidden' %}{{ f }}
+{% else %}
+<div class="field {{ cls }}" {% if show_if %}data-show-if="{{ show_if }}"{% endif %}><label for="{{ f.id_for_label }}">{{ f.label|capfirst }}</label>{{ f }}{% if f.help_text %}<span class="help">{{ f.help_text }}</span>{% endif %}{% if f.errors %}<div class="err">{{ f.errors|join:" " }}</div>{% endif %}</div>
+{% endif %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "More" %}{% endblock %}{% block mtitle %}{% trans "More" %}{% endblock %}
+{% block main %}
+<div class="card row" style="flex-wrap:nowrap"><div class="avatar">{{ user.display_name|slice:":1"|upper }}</div><div style="min-width:0"><b class="clip" style="display:block">{{ user.display_name }}</b><span class="small muted clip" style="display:block">{{ user.email }}</span></div></div>
+{% if user.is_staff %}<div class="mlist card"><a href="{% url 'siteadmin:overview' %}">⚙ <b>{% trans "Admin settings" %}</b> <span class="muted small">{% trans "email, SMS, users, feedback" %}</span></a></div>{% endif %}
+<div class="mlist card">
+  <a href="{% url 'guide:index' %}">🏗 {% trans "Developers guide" %}</a>
+  <a href="{% url 'legal:index' %}">⚖ {% trans "Solicitors" %}</a>
+  <a href="{% url 'legal:mine' %}">📨 {% trans "My solicitor requests" %}</a>
+  <a href="{% url 'properties:tax' %}">🏛 {% trans "Property tax" %}</a>
+  <a href="{% url 'feedback:index' %}">💬 {% trans "Feedback & ideas" %}</a>
+</div>
+<div class="mlist card">
+  <a href="{% url 'accounts:profile' %}">👤 {% trans "Profile" %}</a>
+  <a href="{% url 'accounts:preferences' %}">⚙ {% trans "Preferences" %} <span class="muted small">{% trans "language, currency, theme" %}</span></a>
+  <a href="{% url 'accounts:notifications' %}">🔔 {% trans "Reminders" %}</a>
+  <a href="{% url 'accounts:security' %}">🔐 {% trans "Security" %}</a>
+  <a href="{% url 'accounts:accounts' %}">🏦 {% trans "Bank accounts" %}</a>
+  <a href="{% url 'accounts:data' %}">📦 {% trans "Your data" %}</a>
+</div>
+<div class="mlist card">
+  <button type="button" id="themeBtn" data-url="{% url 'accounts:theme' %}" class="mrow">🌓 {% trans "Light / dark theme" %}</button>
+  <a href="{% url 'core:set_view' 'd' %}?next=/app/">🖥 {% trans "Use the full site" %}</a>
+  <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="mrow signout-m">{% icon "logout" %} {% trans "Sign out" %}</button></form>
+</div>
+<p class="small muted" style="text-align:center">{{ APP_NAME }}{% if SITE_CONF.show_version or user.is_staff %} · v{{ APP_VERSION }}{% endif %}</p>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Privacy policy" %}{% endblock %}
+{% block main %}{% get_current_language as LANG %}
+<article class="card stack prose" style="max-width:860px;margin:0 auto">
+<h1>{% trans "Privacy policy" %}</h1>
+{% if policy %}{{ policy|linebreaks }}{% elif LANG == "ar" %}
+<p class="small t2">ينطبق على موقع {{ conf.site_name }} وتطبيق أندرويد الخاص به. آخر تحديث: نوفمبر 2026.</p>
+<h2>من نحن</h2><p>{{ conf.site_name }} منصة لعرض العقارات في مصر وإدارتها. للتواصل بخصوص بياناتك: {% if conf.support_email %}<a href="mailto:{{ conf.support_email }}">{{ conf.support_email }}</a>{% else %}من صفحة الملاحظات داخل الموقع{% endif %}.</p>
+<h2>البيانات التي نجمعها</h2><ul>
+<li><b>الحساب:</b> البريد الإلكتروني، الاسم، رقم الهاتف (اختياري)، اللغة والإعدادات.</li>
+<li><b>ما تضيفه أنت:</b> العقارات والوحدات والصور والمستندات والدفعات والرسائل مع المشترين أو البائعين والطلبات والملاحظات.</li>
+<li><b>الأمان:</b> سجلات الدخول، عنوان IP وقت الدخول، وإعدادات التحقق بخطوتين.</li></ul>
+<h2>كيف نستخدمها</h2><ul><li>لتشغيل حسابك وعرض إعلاناتك وتوصيل الرسائل.</li><li>لإرسال رموز الدخول والتذكيرات بالبريد أو الرسائل القصيرة.</li><li>لحماية الحسابات ومنع إساءة الاستخدام.</li></ul>
+<p>لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدم أدوات تتبع إعلانية.</p>
+<h2>من يراها</h2><ul><li>الإعلانات التي تنشرها يراها الزوار. بيانات التواصل لا تظهر إلا لمن تراسله.</li>
+<li>مزودو الخدمة الذين نعتمد عليهم: خدمة البريد، جهاز الرسائل القصيرة الخاص بنا، خرائط Google أو OpenStreetMap لعرض الخرائط، وPexels للصور التوضيحية.</li></ul>
+<h2>تطبيق أندرويد</h2><ul>
+<li>التطبيق يستخدم نفس حسابك وبياناتك على الموقع، ويحفظ تسجيل دخولك مشفّرًا على الهاتف حتى تسجّل الخروج.</li>
+<li>إذا سمحت بالإشعارات، يتحقق التطبيق من وقت لآخر من وجود رسائل جديدة أو دفعات مستحقة ويعرضها على هاتفك فقط.</li>
+<li>الخرائط من OpenStreetMap؛ تُحمَّل صور الخريطة من خوادمها.</li>
+<li>لا يطلب التطبيق إذن قراءة الرسائل القصيرة. عند طلب رمز الدخول يستخدم خدمة Google (SMS User Consent / SMS Retriever) لقراءة رسالة الرمز الواحدة فقط بعد موافقتك، ولا يصل إلى أي رسالة أخرى.</li>
+<li>الصور التي تختارها للرفع تُرسل إلى الموقع فقط عند اختيارك لها. لا يصل التطبيق إلى جهات الاتصال أو الموقع الجغرافي.</li>
+<li>كل الاتصالات مشفرة (HTTPS).</li></ul>
+<h2>مدة الاحتفاظ والحذف</h2><p>نحتفظ ببياناتك ما دام حسابك قائماً. يمكنك تنزيل بياناتك أو حذف حسابك من <a href="{% url 'core:delete_info' %}">صفحة حذف الحساب</a>. بعض سجلات المحادثات بين المشترين والملاك قد يلزم الاحتفاظ بها، وسنشرح لك ذلك عند الطلب.</p>
+<h2>ملفات تعريف الارتباط</h2><p>نستخدم فقط ملفات ضرورية لتسجيل الدخول والأمان واللغة والمظهر.</p>
+{% else %}
+<p class="small t2">Applies to the {{ conf.site_name }} website and its Android app. Last updated: November 2026.</p>
+<h2>Who we are</h2><p>{{ conf.site_name }} is a platform for listing and managing property in Egypt. Contact about your data: {% if conf.support_email %}<a href="mailto:{{ conf.support_email }}">{{ conf.support_email }}</a>{% else %}the feedback page on the site{% endif %}.</p>
+<h2>What we collect</h2><ul>
+<li><b>Account:</b> email address, name, phone number (optional), language and settings.</li>
+<li><b>What you add:</b> properties, units, photos, documents, payments, messages with buyers or sellers, requests and feedback.</li>
+<li><b>Security:</b> sign-in records, the IP address used to sign in, and two-step sign-in settings.</li></ul>
+<h2>How we use it</h2><ul><li>To run your account, show your listings and deliver messages.</li><li>To send sign-in codes and reminders by email or SMS.</li><li>To keep accounts safe and stop abuse.</li></ul>
+<p>We do not sell your data, show ads, or use advertising trackers.</p>
+<h2>Who sees it</h2><ul><li>Listings you publish are public. Your contact details are shown only to people you message.</li>
+<li>Service providers we rely on: our email service, our own SMS gateway, Google Maps or OpenStreetMap to draw maps, and Pexels for illustrative photos.</li></ul>
+<h2>The Android app</h2><ul>
+<li>The app uses the same account and data as the website and keeps you signed in with a key stored encrypted on the phone until you sign out.</li>
+<li>If you allow notifications, the app checks now and then for new messages and payments falling due and shows them on your phone only.</li>
+<li>Maps come from OpenStreetMap; map pictures are loaded from its servers.</li>
+<li>The app does not ask for permission to read your SMS. When you ask for a sign-in code it uses Google's SMS User Consent / SMS Retriever service to read only that one code message, after you allow it, and never any other message.</li>
+<li>Photos you pick for upload are sent to the site only when you choose them. The app does not access your contacts or your location.</li>
+<li>All traffic is encrypted (HTTPS).</li></ul>
+<h2>Keeping and deleting data</h2><p>We keep your data while your account exists. You can download your data or delete your account from the <a href="{% url 'core:delete_info' %}">account deletion page</a>. Some records of conversations between buyers and owners may have to be kept; we will explain this if it applies.</p>
+<h2>Cookies</h2><p>We use only the cookies needed for sign-in, security, language and appearance.</p>
+{% endif %}
+</article>{% endblock %}

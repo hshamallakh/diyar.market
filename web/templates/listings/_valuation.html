@@ -1,0 +1,18 @@
+{% load i18n pms %}
+<div class="val-grid">
+  <div><span>{% trans "You paid" %}</span><b class="num">{{ v.paid|egp }}</b><small class="muted">{% trans "in Egyptian pounds, over the years" %}</small></div>
+  <div><span>{% blocktrans with c=v.sym %}Worth in {{ c }} when paid{% endblocktrans %}</span><b class="num">{{ v.sym }}{{ v.foreign|floatformat:"0g" }}</b><small class="muted">{% blocktrans with r=v.now_rate|floatformat:2 c=v.sym %}today {{ c }}1 = E£{{ r }}{% endblocktrans %}</small></div>
+  <div class="hl"><span>📈 {% trans "Value today" %}</span><b class="num">{{ v.adjusted|egp }}</b><small class="good">+{{ v.gain|egp }} ({{ v.gain_pct }}%)</small></div>
+</div>
+<table class="tbl small val-calc num">
+  <tr><td>{% trans "Inflation-protected cost" %}</td><td class="r">{{ v.adjusted|egp }}</td></tr>
+  {% if v.over %}<tr><td>+ {% trans "Over" %}</td><td class="r">{{ v.over|egp }}</td></tr>{% endif %}
+  {% if v.discount %}<tr><td>− {% trans "Discount" %}</td><td class="r">−{{ v.discount|egp }}</td></tr>{% endif %}
+  <tr class="tot"><td>{% trans "Price to you (paid by the buyer)" %}</td><td class="r">{{ v.price|egp }} <small class="muted">≈ {{ v.sym }}{{ v.price_foreign|floatformat:"0g" }}</small></td></tr>
+  <tr><td class="muted">{% trans "Remaining installments the buyer takes over" %}</td><td class="r muted">{{ v.remaining|egp }}</td></tr>
+</table>
+<details class="small"><summary>{% blocktrans count n=v.rows|length %}How it's calculated ({{ n }} payment){% plural %}How it's calculated ({{ n }} payments){% endblocktrans %}</summary>
+<div class="tblwrap"><table class="tbl num" style="margin-top:8px"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Item" %}</th><th class="r">{% trans "E£ paid" %}</th><th class="r">{% blocktrans with c=v.sym %}Rate E£/{{ c }}{% endblocktrans %}</th><th class="r">{{ v.sym }}</th><th class="r">{% trans "E£ today" %}</th></tr></thead><tbody>
+{% for r in v.rows %}<tr><td>{{ r.date|date:"M Y" }}</td><td class="clip" style="max-width:160px">{{ r.p.label }}</td><td class="r">{{ r.egp|num }}</td><td class="r">{% if r.approx %}≈{% endif %}{{ r.rate|floatformat:2 }}{% if r.actual %} <span title="{% trans 'Your recorded amount' %}">✓</span>{% endif %}</td><td class="r">{{ r.foreign|floatformat:"0g" }}</td><td class="r">{{ r.today|floatformat:"0g" }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="muted">{% trans "✓ = the amount you recorded as actually paid in that currency. ≈ = monthly average rate (exact daily rates start in March 2024). Property tax payments are not included." %}</p></details>

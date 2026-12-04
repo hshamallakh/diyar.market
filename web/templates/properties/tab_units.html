@@ -1,0 +1,11 @@
+{% extends "properties/_tabform.html" %}{% load i18n %}
+{% block form %}{{ fs.management_form }}{% if fs.non_form_errors %}<div class="msg error">{{ fs.non_form_errors|join:" " }}</div>{% endif %}
+<p class="small t2">{% trans "One card per flat or villa. Villas, twin houses and townhouses use plot number and levels instead of floor and flat number." %}</p>
+<div id="units">{% for f in fs %}<div class="formset-item">{% for h in f.hidden_fields %}{{ h }}{% endfor %}
+<div class="row"><b>🏠 {% trans "Unit" %} {{ forloop.counter }}</b><span class="sp"></span>{% if f.instance.pk %}<label class="chk small">{{ f.DELETE }} {% trans "Remove" %}</label>{% endif %}</div>
+<div class="grid g4" style="margin-top:8px">
+{% for fld in f.visible_fields %}{% if fld.name != "DELETE" %}{% if fld.name in "building floor flat" %}{% include "components/field.html" with f=fld show_if=f.prefix|add:"-unit_type=|Apartment|Studio|1 bedroom|2 bedrooms|3 bedrooms|4 bedrooms|5+ bedrooms|Duplex|Penthouse|Chalet|Office|Shop|Clinic|Warehouse|Other" %}{% elif fld.name in "plot land_area levels villa_kind private_pool" %}{% include "components/field.html" with f=fld show_if=f.prefix|add:"-unit_type=Villa|Twin house|Townhouse" %}{% else %}{% include "components/field.html" with f=fld %}{% endif %}{% endif %}{% endfor %}
+</div></div>{% endfor %}</div>
+<template id="unitTpl">{% with f=fs.empty_form %}<div class="formset-item">{% for h in f.hidden_fields %}{{ h }}{% endfor %}<b>🏠 {% trans "New unit" %}</b><div class="grid g4" style="margin-top:8px">{% for fld in f.visible_fields %}{% if fld.name != "DELETE" %}{% include "components/field.html" with f=fld %}{% endif %}{% endfor %}</div></div>{% endwith %}</template>
+<button type="button" class="btn" data-addrow="id_u-TOTAL_FORMS|units|unitTpl">+ {% trans "Add unit" %}</button>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Properties for sale" %}{% endblock %}{% block mtitle %}{% trans "For sale" %}{% endblock %}
+{% block main %}
+<section class="page-hero" style="--art:url('{% region_art region|default:'coast' %}')"><div><h1>{% trans "Properties for sale" %}</h1>
+<p>{% trans "Homes listed directly by verified owners, at prices that protect what they really paid." %}</p></div></section>
+<form class="filters card" method="get">
+  <select name="region" data-autosubmit><option value="">{% trans "All of Egypt" %}</option>{% for k,l in regions %}<option value="{{ k }}" {% if region == k %}selected{% endif %}>{{ k|region_short }}</option>{% endfor %}</select>
+  <select name="city" data-autosubmit><option value="">{% trans "Any city / area" %}</option>{% for c in cities %}<option {% if city == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <select name="type" data-autosubmit><option value="">{% trans "Any type" %}</option>{% for t in kinds %}<option value="{{ t }}" {% if kind == t %}selected{% endif %}>{% trans t %}</option>{% endfor %}</select>
+  <input type="search" name="q" value="{{ area }}" placeholder="{% trans 'Compound or keyword…' %}">
+  <label class="chk small"><input type="checkbox" name="deals" value="1" {% if deals %}checked{% endif %} data-autosubmit> 🏷 {% trans "Discounted only" %}</label>
+  <select name="sort" data-autosubmit aria-label="{% trans 'Sort' %}">{% for k,l in sorts %}<option value="{{ k }}" {% if sort == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  {% if user.is_authenticated %}<label class="chk small"><input type="checkbox" name="saved" value="1" {% if saved %}checked{% endif %} data-autosubmit> ♥ {% trans "Saved homes" %}</label>{% endif %}
+  <button class="btn primary">{% trans "Search" %}</button>
+  <details class="more-filters" {% if f.pmin or f.pmax or f.beds or f.smin or f.handover or f.furnishing or f.finishing or f.clean %}open{% endif %}><summary>⚙ {% trans "More filters" %}</summary>
+    <div class="mf-grid">
+      <label>{% trans "Price from (E£)" %}<input name="pmin" inputmode="numeric" value="{{ f.pmin }}" placeholder="0"></label>
+      <label>{% trans "Price to (E£)" %}<input name="pmax" inputmode="numeric" value="{{ f.pmax }}" placeholder="{% trans 'any' %}"></label>
+      <label>{% trans "Bedrooms" %}<select name="beds"><option value="">{% trans "Any" %}</option>{% for n in "12345" %}<option value="{{ n }}" {% if f.beds == n %}selected{% endif %}>{{ n }}+</option>{% endfor %}</select></label>
+      <label>{% trans "Size from (m²)" %}<input name="smin" inputmode="numeric" value="{{ f.smin }}"></label>
+      <label>{% trans "Handover" %}<select name="handover"><option value="">{% trans "Any" %}</option><option value="ready" {% if f.handover == 'ready' %}selected{% endif %}>{% trans "Ready to move in" %}</option><option value="building" {% if f.handover == 'building' %}selected{% endif %}>{% trans "Under construction" %}</option></select></label>
+      <label>{% trans "Furniture" %}<select name="furnishing"><option value="">{% trans "Any" %}</option><option value="furnished" {% if f.furnishing == 'furnished' %}selected{% endif %}>{% trans "Furnished" %}</option><option value="semi" {% if f.furnishing == 'semi' %}selected{% endif %}>{% trans "Semi-furnished" %}</option><option value="unfurnished" {% if f.furnishing == 'unfurnished' %}selected{% endif %}>{% trans "Unfurnished" %}</option></select></label>
+      <label>{% trans "Finishing" %}<select name="finishing"><option value="">{% trans "Any" %}</option>{% for k,l in finishings %}<option value="{{ k }}" {% if f.finishing == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+      <label class="chk small"><input type="checkbox" name="clean" value="1" {% if f.clean %}checked{% endif %}> ✓ {% trans "No mortgage and no court case" %}</label>
+    </div></details>
+</form>
+<div class="row" style="margin-top:10px;gap:8px">{% if seller_user %}<span class="chip">👤 {{ seller_user.company_name|default:seller_user.display_name }} <a href="{% url 'listings:browse' %}">✕</a></span>{% endif %}<span class="sp"></span>
+  <a class="btn sm" href="{% url 'listings:map' %}{% if region %}?region={{ region }}{% endif %}">🗺 {% trans "Map" %}</a>
+  <a class="btn sm" href="{% url 'listings:directory' %}">🤝 {% trans "Brokers & companies" %}</a>
+  <a class="btn sm" href="{% url 'wanted:board' %}">📣 {% trans "Buyers looking" %}</a>
+  {% if compare %}<a class="btn sm primary" href="{% url 'listings:compare' %}">⚖ {% blocktrans with n=compare|length %}Compare ({{ n }}){% endblocktrans %}</a>{% endif %}</div>
+<p class="small t2" style="margin:10px 2px 0">📈 {% trans "Prices protect what owners really paid: each payment is valued in US$ or £ at the rate on the day it was made." %} 🏷 {% trans "= discounted by the owner." %} <a href="{% url 'legal:index' %}">⚖ {% trans "Choose a solicitor before you buy" %}</a></p>
+<div class="props" style="margin-top:14px">{% for p in items %}{% include "listings/_card.html" %}{% empty %}<div class="card muted">{% trans "We couldn't find a match — try another area or fewer filters." %} <a href="{% url 'wanted:new' %}{% if region %}?region={{ region }}{% endif %}">📣 {% trans "Or tell sellers what you want" %} →</a></div>{% endfor %}</div>
+{% endblock %}

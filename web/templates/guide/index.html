@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n pms static pms %}
+{% block title %}{% trans "Buyer's guide" %}{% endblock %}{% block mtitle %}{% trans "Guide" %}{% endblock %}
+{% block main %}
+<section class="page-hero" style="--art:url('{% region_art region|default:'cairo' %}')">
+  <div><h1>{% trans "Buying property in Egypt" %}</h1>
+  <p>{% trans "Developers and their projects across Egypt — Cairo, the North Coast, the Red Sea, Ain Sokhna and more — with official websites and hotlines." %}</p></div>
+</section>
+<form method="get" class="row" style="margin:14px 0 6px"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Developer, project or area…' %}" style="flex:1;min-width:200px">{% if region %}<input type="hidden" name="region" value="{{ region }}">{% endif %}<button class="btn">{% trans "Search" %}</button></form>
+<div class="m-pills" style="flex-wrap:wrap"><a href="?q={{ q|urlencode }}" class="{% if not region %}on{% endif %}">{% trans "All Egypt" %}</a>{% for k,l,n in regions %}<a href="?region={{ k }}&q={{ q|urlencode }}" class="{% if region == k %}on{% endif %}">{{ k|region_short }} <small>{{ n }}</small></a>{% endfor %}</div>
+<div class="dev-grid">{% for d in devs %}
+<div class="card dev">
+  <div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h2 style="margin:0"><a href="{% url 'guide:developer' d.slug %}" style="color:inherit">{{ d.name }}</a></h2><p class="small t2" style="margin:4px 0 0">{{ d.about }}</p></div><div class="dev-logo">{{ d.name|slice:":1" }}</div></div>
+  <div class="dev-contact">{% if d.hotline %}<a class="btn sm" href="tel:{{ d.hotline|cut:' ' }}">📞 {{ d.hotline }}</a>{% endif %}{% if d.website %}<a class="btn sm" href="{{ d.website }}" target="_blank" rel="noopener">🌐 {% trans "Website" %}</a>{% endif %}{% if d.email %}<a class="btn sm" href="mailto:{{ d.email }}">✉</a>{% endif %}</div>
+  <div class="proj-list">{% for p in d.projects.all|slice:":6" %}<a class="proj" {% if p.url %}href="{{ p.url }}" target="_blank" rel="noopener"{% else %}href="{% url 'guide:developer' d.slug %}"{% endif %}><b>{{ p.name }}</b><span class="muted">{{ p.area|default:p.region|region_short }}{% if p.kind %} · {{ p.kind }}{% endif %}</span>{% if p.url %}<span class="muted">↗</span>{% endif %}</a>{% endfor %}
+  {% if d.projects.all|length > 6 %}<a class="small" href="{% url 'guide:developer' d.slug %}">{% blocktrans with n=d.projects.all|length %}All {{ n }} projects{% endblocktrans %} →</a>{% endif %}</div>
+</div>{% empty %}<div class="card muted">{% trans "Nothing found." %}</div>{% endfor %}</div>
+<div class="card tips"><h2>✅ {% trans "Before you buy" %}</h2><ol class="small t2">
+<li>{% trans "Check the developer's licence and the project's building permits, and visit the site." %}</li>
+<li>{% trans "Ask for the full payment plan, maintenance deposit and delivery date in writing." %}</li>
+<li>{% trans "For resale, get the developer's clearance (mukhalasa) showing what was paid and what is left." %}</li>
+<li>{% trans "Have an independent property solicitor review the contract before you sign or transfer money." %} <a href="{% url 'legal:index' %}">{% trans "Approved solicitors" %} →</a></li>
+<li>{% trans "Register the contract (Shahr Aqari) or authenticate it at the notary when possible." %}</li></ol>
+<p class="small muted" style="margin:0">{% blocktrans %}Details come from each developer's official website and change over time — always confirm with the developer. Spotted something out of date?{% endblocktrans %} <a href="{% url 'feedback:index' %}?kind=feedback&page=/guide/">{% trans "Tell us" %}</a></p></div>
+{% endblock %}

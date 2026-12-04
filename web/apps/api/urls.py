@@ -1,0 +1,42 @@
+from django.urls import path
+
+from . import v_auth, v_extras, v_listings, v_me, v_messages, v_mine
+
+app_name = "api"
+urlpatterns = [
+    path("auth/start/", v_auth.start, name="auth_start"),
+    path("auth/verify/", v_auth.verify, name="auth_verify"),
+    path("auth/logout/", v_auth.logout, name="auth_logout"),
+    path("auth/web-link/", v_auth.web_link, name="web_link"),
+    path("web/<str:key>/", v_auth.web_enter, name="web_enter"),
+    path("me/", v_me.me, name="me"),
+    path("me/devices/", v_me.devices, name="devices"),
+    path("meta/", v_listings.meta, name="meta"),
+    path("listings/", v_listings.listings, name="listings"),
+    path("listings/compare/", v_listings.compare, name="compare"),
+    path("listings/<uuid:public_id>/", v_listings.detail, name="listing"),
+    path("listings/<uuid:public_id>/save/", v_listings.save, name="listing_save"),
+    path("listings/<uuid:public_id>/enquiry/", v_listings.enquiry, name="listing_enquiry"),
+    path("listings/<uuid:public_id>/message/", v_listings.message_owner, name="listing_message"),
+    path("map/", v_listings.map_points, name="map"),
+    path("agents/", v_listings.agents, name="agents"),
+    path("dashboard/", v_mine.dashboard, name="dashboard"),
+    path("schedule/", v_mine.schedule, name="schedule"),
+    path("properties/<int:pk>/", v_mine.property_detail, name="property"),
+    path("properties/<int:pk>/photos/", v_mine.photos, name="photos"),
+    path("properties/<int:pk>/documents/", v_mine.documents, name="documents"),
+    path("payments/<int:pk>/paid/", v_mine.payment_paid, name="payment_paid"),
+    path("files/<int:pk>/", v_mine.file, name="file"),
+    path("files/<int:pk>/action/", v_mine.file_action, name="file_action"),
+    path("shared/<int:pk>/", v_mine.shared, name="shared"),
+    path("threads/", v_messages.threads, name="threads"),
+    path("threads/<int:pk>/", v_messages.thread, name="thread"),
+    path("poll/", v_messages.poll, name="poll"),
+    path("tax/", v_extras.tax_calc, name="tax"),
+    path("guides/", v_extras.guides, name="guides"),
+    path("guides/<slug:slug>/", v_extras.guide, name="guide"),
+    path("solicitors/", v_extras.solicitors, name="solicitors"),
+    path("solicitors/<int:pk>/", v_extras.solicitor, name="solicitor"),
+    path("wanted/", v_extras.wanted, name="wanted"),
+    path("wanted/mine/", v_extras.wanted_mine, name="wanted_mine"),
+]

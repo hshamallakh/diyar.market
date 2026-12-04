@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Buyers looking" %}{% endblock %}{% block mtitle %}{% trans "Requests" %}{% endblock %}
+{% block main %}
+<div class="row"><h1 style="margin:0">📣 {% trans "Buyers looking for a home" %}</h1><span class="sp"></span>
+  <a class="btn primary" href="{% url 'wanted:new' %}">+ {% trans "Tell sellers what you want" %}</a></div>
+<p class="t2 small">{% trans "Can't find it in the listings? Post what you want and owners with a matching home message you — your phone and email stay hidden." %}</p>
+<div class="svc-row">
+  <a class="card svc" href="{% url 'wanted:new' %}?kind=valuation">📏 <b>{% trans "Value my home" %}</b><span class="small t2">{% trans "A fair price before you sell" %}</span></a>
+  <a class="card svc" href="{% url 'wanted:new' %}?kind=finance">🏦 <b>{% trans "Mortgage / finance" %}</b><span class="small t2">{% trans "Bank or developer finance" %}</span></a>
+  <a class="card svc" href="{% url 'wanted:new' %}?kind=sell_help">🔁 <b>{% trans "Help me sell (tanazul)" %}</b><span class="small t2">{% trans "Resale of an off-plan unit" %}</span></a>
+  <a class="card svc" href="{% url 'wanted:new' %}?kind=legal">⚖ <b>{% trans "Check the papers" %}</b><span class="small t2">{% trans "A solicitor reviews the contract" %}</span></a>
+</div>
+<form method="get" class="row" style="margin:12px 0"><select name="region" data-autosubmit><option value="">{% trans "All regions" %}</option>{% for k,l in regions %}<option value="{{ k }}" {% if region == k %}selected{% endif %}>{{ k|region_short }}</option>{% endfor %}</select>
+  {% if user.is_authenticated %}<a class="btn sm" href="{% url 'wanted:mine' %}">{% trans "My requests" %}</a>{% endif %}</form>
+{% for w in items %}<div class="card wanted">
+  <div class="row"><b>{{ w.get_type_display|default:_("Any home") }}{% if w.bedrooms %} · {% blocktrans with n=w.bedrooms %}{{ n }}+ bedrooms{% endblocktrans %}{% endif %}</b><span class="sp"></span><span class="small muted">{{ w.ref }} · {{ w.created|timesince }}</span></div>
+  <div class="small t2">📍 {% if w.area %}{{ w.area }} · {% endif %}{{ w.region|region_short|default:_("Anywhere") }}{% if w.budget %} · 💰 {% trans "up to" %} {{ w.budget|egp }}{% endif %}{% if w.ready_only %} · {% trans "ready to move in" %}{% endif %}</div>
+  {% if w.notes %}<p class="small" style="margin:6px 0 0;white-space:pre-wrap">{{ w.notes|truncatechars:400 }}</p>{% endif %}
+  {% if user.is_authenticated and w.user_id != user.pk %}{% if my_listings and w.user_id %}
+  <details style="margin-top:8px"><summary class="btn sm">🏠 {% trans "I have a matching home" %}</summary>
+    <form method="post" action="{% url 'wanted:offer' w.pk %}" class="stack" style="margin-top:8px">{% csrf_token %}
+      <select name="listing" required>{% for p in my_listings %}<option value="{{ p.public_id }}">{{ p.listing_title|default:p.display_name }}</option>{% endfor %}</select>
+      <textarea name="note" rows="2" maxlength="1500" placeholder="{% trans 'A short note (optional)' %}"></textarea>
+      <button class="btn primary sm">{% trans "Send to the buyer" %}</button></form></details>
+  {% elif not my_listings %}<p class="small muted" style="margin:6px 0 0">{% trans "List a home for sale to answer buyers' requests." %}</p>{% endif %}
+  {% elif not user.is_authenticated %}<p class="small muted" style="margin:6px 0 0"><a href="{% url 'account_login' %}?next={{ request.path }}">{% trans "Sign in" %}</a> {% trans "to answer with your home." %}</p>{% endif %}
+</div>{% empty %}<div class="card muted">{% trans "No open requests here yet." %}</div>{% endfor %}
+{% endblock %}

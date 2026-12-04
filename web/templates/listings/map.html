@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n static pms %}
+{% block title %}{% trans "Map of homes for sale" %}{% endblock %}{% block mtitle %}{% trans "Map" %}{% endblock %}
+{% block head %}{% include "listings/_egypt_map_assets.html" with part="head" %}{% endblock %}
+{% block main %}
+<div class="row"><h1 style="margin:0">🗺 {% trans "Map of homes for sale" %}</h1><span class="sp"></span>
+  <form method="get" class="row" style="gap:6px"><select name="region" data-autosubmit><option value="">{% trans "All of Egypt" %}</option>{% for k,l in regions %}<option value="{{ k }}" {% if region == k %}selected{% endif %}>{{ k|region_short }}</option>{% endfor %}</select></form>
+  <a class="btn sm" href="{% url 'listings:browse' %}{% if region %}?region={{ region }}{% endif %}">☰ {% trans "List" %}</a></div>
+<p class="small t2">{% blocktrans count n=n %}{{ n }} home on the map{% plural %}{{ n }} homes on the map{% endblocktrans %}. {% trans "Homes without an exact location are only in the list." %} {% trans "Zoom into Cairo, Alexandria or the coasts to see the city zones." %}</p>
+{% include "listings/_egypt_map.html" %}
+{% endblock %}
+{% block scripts %}{% include "listings/_egypt_map_assets.html" with part="scripts" %}{% endblock %}

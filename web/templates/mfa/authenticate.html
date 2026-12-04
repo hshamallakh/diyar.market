@@ -1,0 +1,31 @@
+{% extends "allauth/layouts/entrance.html" %}{% load i18n allauth static signin %}
+{% block head_title %}{% trans "Sign In" %}{% endblock head_title %}
+{% block content %}{% mfa_kinds form.user as kinds %}
+<div class="stack signin" id="mfaBox" data-mode="{% if 'totp' in kinds %}app{% else %}recovery{% endif %}">
+<div class="si-ic">🔐</div>
+<h1>{% trans "Confirm it's you" %}</h1>
+<p class="t2 mode-app">{% trans "Open Google Authenticator or Microsoft Authenticator on your phone and type the 6-digit code for this site." %}</p>
+<p class="t2 mode-recovery">{% trans "Type one of the recovery codes you saved when you set up two-factor sign-in. Each code works once." %}</p>
+<form method="post" action="{% url 'mfa_authenticate' %}" class="stack">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <input class="codebox" type="text" name="{{ form.code.html_name }}" id="mfaCode" autocomplete="one-time-code" autofocus required
+         data-app-ph="123 456" data-rec-ph="{% trans 'recovery code' %}" placeholder="123 456" inputmode="numeric">
+  {% if form.code.errors %}<div class="err">{{ form.code.errors|join:" " }}</div>{% endif %}
+  <button class="btn primary" style="width:100%">{% trans "Sign In" %}</button>
+</form>
+<div class="si-options">
+  <div class="small muted">{% trans "Other ways to sign in" %}</div>
+  {% if 'totp' in kinds %}<button type="button" class="si-opt mode-recovery" data-mode-set="app">📱 <span><b>{% trans "Authenticator app" %}</b><small>{% trans "6-digit code from your phone" %}</small></span></button>{% endif %}
+  {% if 'recovery_codes' in kinds %}<button type="button" class="si-opt mode-app" data-mode-set="recovery">🗝 <span><b>{% trans "Recovery code" %}</b><small>{% trans "Lost or changed your phone? Use a saved code" %}</small></span></button>{% endif %}
+  {% if webauthn_form and 'webauthn' in kinds %}<button type="button" class="si-opt" id="mfa_webauthn_authenticate" form="webauthn_form">👆 <span><b>{% trans "Passkey or security key" %}</b><small>{% trans "Face ID, fingerprint, Windows Hello" %}</small></span></button>{% endif %}
+  {% if not 'recovery_codes' in kinds %}<p class="small muted" style="margin:4px 0 0">{% trans "No access to your authenticator? Ask the site administrator to reset your two-factor sign-in." %}{% if SITE_CONF.support_email %} <a href="mailto:{{ SITE_CONF.support_email }}">{{ SITE_CONF.support_email }}</a>{% endif %}</p>{% endif %}
+</div>
+<form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'account_login' %}"><button class="btn link">← {% trans "Cancel" %}</button></form>
+</div>
+{% if webauthn_form and 'webauthn' in kinds %}
+<form id="webauthn_form" method="post" action="{% url 'mfa_authenticate' %}" hidden>{% csrf_token %}{% for f in webauthn_form %}{{ f }}{% endfor %}</form>
+{{ js_data|json_script:"js_data" }}
+{% include "mfa/webauthn/snippets/scripts.html" %}
+<script data-allauth-onload="allauth.webauthn.forms.authenticateForm" type="application/json">{"ids": {"authenticate": "mfa_webauthn_authenticate", "credential": "{{ webauthn_form.credential.auto_id }}", "data": "js_data"}}</script>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ t.ref }}{% endblock %}{% block mtitle %}{{ other.display_name }}{% endblock %}
+{% block main %}
+<a class="small" href="{% url 'deals:inbox' %}">← {% trans "All messages" %}</a>
+<div class="row" style="margin:6px 0 10px"><div style="min-width:0"><h1 class="clip" style="margin:0">{{ t.property.listing_title|default:t.property.display_name }}</h1>
+  <div class="small t2">{{ t.ref }} · {% if me == 'seller' %}{% trans "Buyer" %}{% else %}{% trans "Owner" %}{% endif %}: <b>{{ other.display_name }}</b> · <a href="{% url 'listings:detail' t.property.public_id %}">{% trans "View the listing" %}</a></div></div><span class="sp"></span>
+  <a class="btn sm" href="{% url 'deals:record' t.pk %}" target="_blank">🖨 {% trans "Print the record" %}</a></div>
+<div class="msg small">🔒 {% trans "This conversation is a permanent record: each entry is time-stamped, cannot be edited or deleted, and a copy is emailed to you both. Please write as carefully as you would in a letter." %}</div>
+{% if agreed %}<div class="card dl-agreed"><b>✓ {% trans "An offer was accepted" %}</b> — <span class="num" dir="ltr">{{ agreed.currency }} {{ agreed.price|floatformat:"0g" }}</span> · {{ agreed.created|date:"j M Y H:i" }}
+  <div class="small">{% trans "This records what you both agreed. The sale itself still needs a signed contract, and the transfer must be registered — please use a solicitor." %} <a href="{% url 'legal:index' %}?listing={{ t.property.public_id }}">{% trans "Choose a solicitor" %} →</a></div></div>{% endif %}
+
+<div class="dl-thread">{% for m in msgs %}
+  <div class="dl-msg {% if m.sender_id == user.pk %}mine{% endif %} k-{{ m.kind }}" id="m{{ m.pk }}">
+    <div class="dl-meta"><b>{{ m.sender_name|default:m.sender.display_name }}</b> · {{ m.created|date:"j M Y H:i" }}{% if m.kind != 'text' %} · <b>{{ m.get_kind_display }}</b>{% endif %}</div>
+    {% if m.kind == 'offer' %}<div class="dl-offer"><div class="big num" dir="ltr">{{ m.currency }} {{ m.price|floatformat:"0g" }}</div>
+      {% if m.deposit %}<div>{% trans "Deposit" %}: <b class="num" dir="ltr">{{ m.currency }} {{ m.deposit|floatformat:"0g" }}</b></div>{% endif %}
+      {% if m.valid_until %}<div>{% trans "Valid until" %}: <b>{{ m.valid_until|date:"j M Y" }}</b></div>{% endif %}
+      <span class="chip {% if m.status == 'accepted' %}done{% elif m.status == 'open' %}uc{% endif %}">{% if m.status == 'open' %}{% trans "Waiting for an answer" %}{% elif m.status == 'accepted' %}✓ {% trans "Accepted" %}{% elif m.status == 'declined' %}{% trans "Declined" %}{% elif m.status == 'withdrawn' %}{% trans "Withdrawn" %}{% else %}{% trans "Expired" %}{% endif %}</span></div>
+    {% elif m.ref_offer %}<div class="small t2">{% trans "About the offer of" %} <span class="num" dir="ltr">{{ m.currency }} {{ m.price|floatformat:"0g" }}</span> ({{ m.ref_offer.created|date:"j M Y H:i" }})</div>{% endif %}
+    {% if m.body %}<div class="dl-body">{{ m.body|linebreaksbr }}</div>{% endif %}
+    {% if m.kind == 'offer' and m.status == 'open' %}
+      {% if m.sender_id == user.pk %}<form method="post" style="margin-top:8px">{% csrf_token %}<input type="hidden" name="offer" value="{{ m.pk }}"><button class="btn sm" name="action" value="withdraw" data-confirm="{% trans 'Withdraw this offer?' %}">{% trans "Withdraw my offer" %}</button></form>
+      {% else %}<details class="dl-answer"><summary class="btn sm primary">✓ {% trans "Accept this offer" %}</summary>
+        <form method="post" class="stack" style="margin-top:10px">{% csrf_token %}<input type="hidden" name="offer" value="{{ m.pk }}">
+          <label class="chk"><input type="checkbox" name="agree" required> {% blocktrans with c=m.currency p=m.price|floatformat:"0g" %}I accept this offer of {{ c }} {{ p }} on the terms written above.{% endblocktrans %}</label>
+          <div class="field"><label for="pw{{ m.pk }}">{% trans "Your password, to confirm it is you" %}</label><input class="inp" id="pw{{ m.pk }}" type="password" name="password" autocomplete="current-password" required></div>
+          <button class="btn primary" name="action" value="accept">{% trans "Accept and record" %}</button></form></details>
+        <form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="offer" value="{{ m.pk }}"><button class="btn sm" name="action" value="decline" data-confirm="{% trans 'Decline this offer?' %}">{% trans "Decline" %}</button></form>{% endif %}
+    {% endif %}
+  </div>{% empty %}<p class="muted">{% trans "Say hello — introduce yourself and ask anything you'd like to know about the home." %}</p>{% endfor %}</div>
+
+<form method="post" class="card stack" style="margin-top:12px">{% csrf_token %}<input type="hidden" name="action" value="text">
+  <textarea class="inp" name="body" rows="3" maxlength="4000" required placeholder="{% trans 'Write your message…' %}"></textarea>
+  <div><button class="btn primary">{% trans "Send" %}</button></div></form>
+
+<details class="card" style="margin-top:12px"{% if open_offer %} hidden{% endif %}><summary><b>🤝 {% if me == 'seller' %}{% trans "Propose terms to the buyer" %}{% else %}{% trans "Make an offer" %}{% endif %}</b> <span class="small muted">— {% trans "a clear price and terms the other person can accept or decline" %}</span></summary>
+  <form method="post" class="form-grid" style="margin-top:12px">{% csrf_token %}<input type="hidden" name="action" value="offer">
+    <div class="field"><label for="ofP">{% trans "Price" %}</label><input class="inp" id="ofP" name="price" inputmode="decimal" required></div>
+    <div class="field"><label for="ofC">{% trans "Currency" %}</label><select class="inp" id="ofC" name="currency"><option>EGP</option><option>USD</option><option>GBP</option><option>EUR</option></select></div>
+    <div class="field"><label for="ofD">{% trans "Deposit to hold the home (optional)" %}</label><input class="inp" id="ofD" name="deposit" inputmode="decimal"></div>
+    <div class="field"><label for="ofV">{% trans "Offer valid until (optional)" %}</label><input class="inp" id="ofV" name="valid_until" type="date"></div>
+    <div class="field full"><label for="ofB">{% trans "Terms — what is included, when you will pay, who pays the transfer fees, anything else you both rely on" %}</label><textarea class="inp" id="ofB" name="body" rows="4" maxlength="4000"></textarea></div>
+    <label class="chk full"><input type="checkbox" name="confirm" required> {% trans "I mean this offer and understand it will be recorded and cannot be edited afterwards." %}</label>
+    <div class="full"><button class="btn primary">{% trans "Send the offer" %}</button></div></form></details>
+{% if open_offer %}<p class="small muted" style="margin-top:8px">{% trans "There is an open offer above. It needs an answer (or to be withdrawn) before a new one can be made." %}</p>{% endif %}
+{% endblock %}

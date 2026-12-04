@@ -1,0 +1,4 @@
+{% extends "admin/index.html" %}{% load i18n %}
+{% block content %}<div class="pms-tip"><b>⚙ {% translate "Looking for settings?" %}</b> {% translate "Email (SMTP / Microsoft 365), SMS, pausing the site and users are in Site admin:" %}
+<a href="{% url 'siteadmin:email' %}">✉ {% translate "Email" %}</a><a href="{% url 'siteadmin:sms' %}">📱 SMS</a><a href="{% url 'siteadmin:general' %}">⚙ {% translate "Site" %}</a><a href="{% url 'siteadmin:users' %}">👥 {% translate "Users" %}</a></div>
+{{ block.super }}{% endblock %}

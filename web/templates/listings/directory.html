@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Brokers & companies" %}{% endblock %}{% block mtitle %}{% trans "Brokers" %}{% endblock %}
+{% block main %}
+<h1>🤝 {% trans "Brokers & companies" %}</h1>
+<p class="t2 small">{% trans "Brokers, offices and developers who sell through the site. ✓ means we have checked who they are." %}</p>
+<form method="get" class="filters card"><select name="kind" data-autosubmit><option value="">{% trans "Everyone" %}</option><option value="company" {% if kind == 'company' %}selected{% endif %}>{% trans "Companies & developers" %}</option><option value="broker" {% if kind == 'broker' %}selected{% endif %}>{% trans "Brokers" %}</option><option value="individual" {% if kind == 'individual' %}selected{% endif %}>{% trans "Owners" %}</option></select>
+  <input type="search" name="city" value="{{ city }}" placeholder="{% trans 'City or area…' %}"><button class="btn primary">{% trans "Search" %}</button></form>
+<div class="dir-grid">{% for u in people %}<div class="card dir-card">
+  <div class="row" style="flex-wrap:nowrap"><span class="dir-av">{{ u.company_name|default:u.display_name|first|upper }}</span><div style="min-width:0"><b class="clip" style="display:block">{{ u.company_name|default:u.display_name }}{% if u.seller and u.seller.is_verified %} <span title="{% trans 'Identity checked' %}" class="chip done">✓</span>{% endif %}</b>
+    <span class="small muted">{{ u.get_account_type_display }}{% if u.company_name and u.full_name %} · {{ u.full_name }}{% endif %}</span></div></div>
+  <div class="kv small"><span>{% trans "City" %}</span><span>{{ u.city|default:"—" }}</span></div>
+  <div class="kv small"><span>{% trans "Homes for sale now" %}</span><b>{{ u.n }}</b></div>
+  {% if u.licence_number %}<div class="kv small"><span>{% trans "Licence / register no." %}</span><span class="num">{{ u.licence_number }}</span></div>{% endif %}
+  {% if u.coverage_areas %}<div class="kv small"><span>{% trans "Covers" %}</span><span>{{ u.coverage_areas }}</span></div>{% endif %}
+  <a class="btn sm primary" href="{% url 'listings:browse' %}?seller={{ u.pk }}">{% trans "See their homes" %} →</a></div>
+{% empty %}<div class="card muted">{% trans "Nobody here yet. Brokers and companies can join from Your account → Profile → “show me in the brokers & companies directory”." %}</div>{% endfor %}</div>
+{% endblock %}

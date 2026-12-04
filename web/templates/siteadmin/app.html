@@ -1,0 +1,14 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="stack">
+<form method="post" class="card stack">{% csrf_token %}<h2>📲 {% trans "Android app" %}</h2>
+<p class="small t2">{% trans "The app shows this website, keeps members signed in on the phone and reads sign-in codes from SMS without the SMS permission." %}</p>
+{% include "components/fields.html" %}
+<div><button class="btn primary">{% trans "Save" %}</button></div></form>
+<div class="card stack small"><b>{% trans "Pages Google Play asks for" %}</b>
+<div>{% trans "Privacy policy" %}: <a href="{{ site_url }}{% url 'core:privacy' %}" dir="ltr">{{ site_url }}{% url 'core:privacy' %}</a></div>
+<div>{% trans "Account deletion" %}: <a href="{{ site_url }}{% url 'core:delete_info' %}" dir="ltr">{{ site_url }}{% url 'core:delete_info' %}</a></div>
+<div>{% trans "App link check" %}: <a href="{{ site_url }}{% url 'core:assetlinks' %}" dir="ltr">{{ site_url }}/.well-known/assetlinks.json</a>
+{% if conf.app_cert_sha256 %}<b style="color:var(--good-ink)">✓</b>{% else %}<span class="t2">— {% trans "add the fingerprint above" %}</span>{% endif %}</div>
+{% if request.in_app %}<div><a class="btn sm" href="diyarapp://about">{% trans "Show this app's SMS hash" %}</a></div>{% else %}<div class="t2">{% trans "To find the SMS hash: open this page in the app and press “Show this app's SMS hash”." %}</div>{% endif %}
+<div>{% trans "Code SMS ends with" %}: <code dir="ltr">{% if conf.app_sms_hash %}{{ conf.app_sms_hash }}<br>{% endif %}@{{ site_url|cut:"https://"|cut:"http://" }} #123456</code></div></div>
+</div>{% endblock %}

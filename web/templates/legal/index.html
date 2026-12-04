@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Approved solicitors" %}{% endblock %}{% block mtitle %}{% trans "Solicitors" %}{% endblock %}
+{% block main %}
+<section class="page-hero" style="--art:url('{% region_art 'capital' %}')"><div><h1>⚖ {% trans "Approved property solicitors" %}</h1>
+<p>{% trans "Independent lawyers we have approved to review and authenticate property contracts, check a property before you buy, and handle powers of attorney." %}</p></div></section>
+{% if for_listing %}<div class="msg">{% trans "Choose a solicitor to check the property you are thinking of buying." %}</div>{% elif for_property %}<div class="msg">{% trans "Choose a solicitor to review or authenticate your contract." %}</div>{% endif %}
+<form class="filters card" method="get">{% if for_listing %}<input type="hidden" name="listing" value="{{ for_listing }}">{% endif %}{% if for_property %}<input type="hidden" name="property" value="{{ for_property }}">{% endif %}
+  <select name="service" data-autosubmit><option value="">{% trans "Any service" %}</option>{% for k,l in services %}<option value="{{ k }}" {% if service == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="region" data-autosubmit><option value="">{% trans "All of Egypt" %}</option>{% for k,l in regions %}<option value="{{ k }}" {% if region == k %}selected{% endif %}>{{ k|region_short }}</option>{% endfor %}</select>
+  {% if user.is_authenticated %}<a class="btn" href="{% url 'legal:mine' %}">{% trans "My solicitor requests" %}</a>{% endif %}
+</form>
+{% with q=request.GET.urlencode %}<div class="dev-grid" style="margin-top:12px">{% for s in rows %}{% include "legal/_card.html" %}{% empty %}<div class="card muted">{% trans "No approved solicitors yet in this area." %}</div>{% endfor %}</div>{% endwith %}
+<p class="small muted">{% trans "Solicitors are independent: they agree their fees and work directly with you. Reviews come only from members who completed a request through this site." %}</p>
+{% endblock %}

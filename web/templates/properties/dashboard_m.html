@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}{% block mtitle %}{% trans "My properties" %}{% endblock %}
+{% block main %}
+{% if not has_props %}
+<div class="card" style="text-align:center;padding:30px 16px"><div style="font-size:2.5rem">🏠</div><h2>{% trans "Let's add your first property" %}</h2>
+<a class="btn primary" href="{% url 'properties:property_new' %}">+ {% trans "Add a property" %}</a></div>
+{% else %}
+<div class="card m-total">
+  <span>{% trans "Still to pay" %}</span><b class="num">{% money kpi.out %}</b>
+  {% if kpi.next %}<small class="muted">{% trans "Next payment" %} {{ kpi.next.due_date|date:"j M" }} · {% money kpi.next.remaining True %}</small>{% endif %}
+</div>
+{% if alerts.overdue %}<a class="m-warn big" href="{% url 'properties:schedule' %}?status=overdue">⚠ {% blocktrans count n=alerts.overdue|length %}{{ n }} overdue payment{% plural %}{{ n }} overdue payments{% endblocktrans %}<span class="num">{% money alerts.overdue_total True %} ›</span></a>{% endif %}
+
+<div class="row" style="margin:16px 2px 8px"><h2 style="margin:0;font-size:1rem">{% trans "Properties" %}</h2><span class="sp"></span>
+{% if entities|length > 1 %}<button type="button" class="btn sm" id="reorderBtn" data-on="{% trans 'Done' %}" data-off="↕">↕</button>{% endif %}</div>
+<div class="msg small" id="reorderHint" hidden>{% trans "Use the arrows to move a property up or down. The order is saved automatically." %}</div>
+<section id="props" class="m-list card" data-url="{% url 'properties:reorder' %}">
+{% for e in entities %}{% with p=e.first s=e.stats %}
+<div class="prop m-item" data-id="{{ e.id }}">
+  <span class="mv" style="gap:4px;flex-direction:column"><button type="button" class="btn sm" data-move="-1">▲</button><button type="button" class="btn sm" data-move="1">▼</button></span>
+  <a class="m-link" href="{% if e.group %}{% url 'properties:group' e.name %}{% else %}{% url 'properties:tab' p.pk 'overview' %}{% endif %}">
+    <span class="m-sw c{{ e.color }}"></span>
+    <span class="m-main"><b class="clip">{% if e.group %}{{ e.name }}{% else %}{{ p.name }}{% endif %}</b>
+      <small class="muted m-sub">{% if e.overdue %}<span class="red">⚠ {{ e.overdue|length }} {% trans "overdue" %}</span>{% elif e.next %}{% trans "Next" %} {{ e.next.due_date|date:"j M" }}{% elif s.total %}✓ {% trans "Fully paid" %}{% else %}{% trans "No payments here yet" %}{% endif %}</small>
+      <span class="cmpl sm {% if e.completion >= 80 %}hi{% elif e.completion >= 50 %}mid{% endif %}"><span class="cbar"><i style="width:{{ e.completion }}%"></i></span><span>{{ e.completion }}%</span></span></span>
+    <span class="m-amt num">{% if s.out %}{% money s.out True %}{% else %}✓{% endif %}</span><span class="muted">›</span>
+  </a>
+</div>
+{% endwith %}{% endfor %}
+</section>
+{% endif %}
+{% if shared %}<h2 style="margin:16px 0 8px">👥 {% trans "Shared with me" %}</h2>{% for x in shared %}<a class="card" href="{% url 'properties:shared' x.prop.pk %}" style="display:block;color:inherit;text-decoration:none;margin-bottom:8px"><b class="clip" style="display:block">{{ x.prop.display_name }}</b><span class="small muted">{% blocktrans with n=x.prop.owner.display_name %}Shared by {{ n }}{% endblocktrans %}</span><div class="bar" style="margin:8px 0 4px"><span style="width:{{ x.s.pct }}%;background:var(--good)"></span></div><div class="row"><span class="small">{{ x.s.pct }}% {% trans "paid" %}</span><span class="sp"></span><b class="num">{% money x.s.out %}</b></div></a>{% endfor %}{% endif %}
+{% endblock %}

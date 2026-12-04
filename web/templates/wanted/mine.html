@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "My requests" %}{% endblock %}{% block mtitle %}{% trans "My requests" %}{% endblock %}
+{% block main %}
+<div class="row"><h1 style="margin:0">{% trans "My requests" %}</h1><span class="sp"></span><a class="btn sm" href="{% url 'wanted:board' %}">← {% trans "All requests" %}</a> <a class="btn sm primary" href="{% url 'wanted:new' %}">+ {% trans "New" %}</a></div>
+{% for w in items %}<div class="card wanted"><div class="row"><b>{{ w.ref }} · {{ w.get_kind_display }}</b><span class="chip {% if w.status == 'open' %}opt{% else %}done{% endif %}">{{ w.get_status_display }}</span><span class="sp"></span>
+  <form method="post" action="{% url 'wanted:status' w.pk %}" class="row" style="gap:4px">{% csrf_token %}{% if w.status == 'open' %}<button class="btn sm" name="status" value="done">✓ {% trans "Found it" %}</button><button class="btn sm" name="status" value="closed">{% trans "Close" %}</button>{% else %}<button class="btn sm" name="status" value="open">{% trans "Re-open" %}</button>{% endif %}</form></div>
+  <div class="small t2">{{ w.get_type_display }} · {{ w.region|region_short|default:"—" }}{% if w.area %} · {{ w.area }}{% endif %}{% if w.budget %} · {{ w.budget|egp }}{% endif %} · {{ w.created|date:"j M Y" }}</div></div>
+{% empty %}<div class="card muted">{% trans "You haven't posted a request yet." %}</div>{% endfor %}
+{% endblock %}

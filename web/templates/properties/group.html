@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ dev }}{% endblock %}
+{% block main %}<a class="small" href="{% url 'properties:dashboard' %}">← {% trans "Dashboard" %}</a>
+<div class="row"><h1>{{ dev }}</h1><span class="sp"></span><a class="btn sm" target="_blank" href="{% url 'properties:report' %}?ids={% for m in members %}{{ m.pk }}{% if not forloop.last %},{% endif %}{% endfor %}">🖨 {% trans "Print report" %}</a>
+<form method="post" action="{% url 'properties:toggle_combine' %}">{% csrf_token %}<button class="btn sm" name="development" value="{{ dev }}">{% if dev in user.combined_developments %}{% trans "Show separately on dashboard" %}{% else %}{% trans "Combine on dashboard" %}{% endif %}</button></form></div>
+<div class="props" style="margin-top:12px">{% for m in members %}{% with t=m.totals %}<a class="card" href="{% url 'properties:tab' m.pk 'overview' %}" style="color:inherit;text-decoration:none">
+<div class="row"><span class="dot c{{ m.color }}"></span><b class="clip" style="flex:1">{{ m.name }}</b><span class="num">{% money t.outstanding %}</span></div>
+<div class="small muted">{% for u in m.units.all %}{{ u.location_line }}{% endfor %}</div>
+<div class="bar" style="margin-top:8px"><span class="c{{ m.color }}" style="width:{% widthratio t.paid t.due 100 %}%"></span></div>
+<div class="small t2" style="margin-top:4px">{% widthratio t.paid t.due 100 %}% {% trans "paid" %} · {% money t.due True %}</div></a>{% endwith %}{% endfor %}</div>
+<p class="small t2" style="margin-top:12px">{% trans "Tip: open one unit and use “Copy details to…” to copy shared details (developer, delivery, location, contacts, documents) to the others." %}</p>
+{% endblock %}

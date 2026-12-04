@@ -1,0 +1,9 @@
+{% load i18n %}{# Photo viewer: big picture, captions, arrows, thumbnails. Opened by any [data-gallery-open="gid"] #}
+<dialog class="gview" id="{{ gid }}" aria-label="{{ title }}">
+  <div class="gv-top"><b class="clip">{{ title }}</b><span class="gv-n" data-gv-n></span><span class="sp"></span>
+    <a class="btn sm" data-gv-full target="_blank" href="#">↗ {% trans "Full size" %}</a><button type="button" class="btn sm" data-close aria-label="{% trans 'Close' %}">✕</button></div>
+  <div class="gv-stage"><button type="button" class="gv-nav prev" data-gv-step="-1" aria-label="{% trans 'Previous' %}">‹</button>
+    <img data-gv-img alt=""><button type="button" class="gv-nav next" data-gv-step="1" aria-label="{% trans 'Next' %}">›</button></div>
+  <div class="gv-cap" data-gv-cap></div>
+  <div class="gv-thumbs">{% for d in photos %}<button type="button" data-gv-i="{{ forloop.counter0 }}" data-src="{% url 'properties:file' d.pk %}" data-cap="{{ d.caption }}{% if d.stock %} · {{ d.credit_line }}{% endif %}"><img src="{% url 'properties:file' d.pk %}" alt="" loading="lazy"></button>{% endfor %}</div>
+</dialog>

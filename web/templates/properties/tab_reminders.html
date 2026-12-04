@@ -1,0 +1,21 @@
+{% extends "properties/_tabform.html" %}{% load i18n pms %}
+{% block form %}
+<h2>🔔 {% trans "Remind me about" %}</h2>
+<div class="grid g3">{% include "components/field.html" with f=form.remind_payments %}{% include "components/field.html" with f=form.remind_maintenance %}{% include "components/field.html" with f=form.remind_tax %}</div>
+<div style="max-width:280px;margin-top:10px">{% include "components/field.html" with f=form.remind_days %}<span class="small muted">{% blocktrans with d=default_days %}Your default is {{ d }} days.{% endblocktrans %} <a href="{% url 'accounts:notifications' %}">{% trans "Email / SMS settings" %}</a></span></div>
+{% if not user.reminders_enabled %}<div class="msg warning" style="margin-top:10px">{% trans "Reminders are switched off for your account." %} <a href="{% url 'accounts:notifications' %}">{% trans "Turn on" %} →</a></div>{% endif %}
+
+<div class="sect" style="margin-top:18px">{% trans "My own reminders" %}</div>
+<p class="small t2">{% trans "Anything else: insurance, club membership renewal, gas safety check, rent collection…" %}</p>
+{{ fs.management_form }}
+<div id="rems">{% for f in fs %}<div class="formset-item">{% for h in f.hidden_fields %}{{ h }}{% endfor %}
+<div class="row"><b>🔔 {{ f.instance.title|default:_("Reminder") }}</b><span class="sp"></span>{% if f.instance.pk %}<label class="chk small">{{ f.DELETE }} {% trans "Remove" %}</label>{% endif %}</div>
+<div class="grid g4" style="margin-top:8px">{% for fld in f.visible_fields %}{% if fld.name != "DELETE" %}{% include "components/field.html" with f=fld %}{% endif %}{% endfor %}</div></div>{% endfor %}</div>
+<template id="rTpl">{% with f=fs.empty_form %}<div class="formset-item">{% for h in f.hidden_fields %}{{ h }}{% endfor %}<b>🔔 {% trans "New reminder" %}</b><div class="grid g4" style="margin-top:8px">{% for fld in f.visible_fields %}{% if fld.name != "DELETE" %}{% include "components/field.html" with f=fld %}{% endif %}{% endfor %}</div></div>{% endwith %}</template>
+<button type="button" class="btn" data-addrow="id_r-TOTAL_FORMS|rems|rTpl">+ {% trans "Add reminder" %}</button>
+{% endblock %}
+{% block after %}<div class="card" style="margin-top:12px"><h2>{% trans "Next 4 months" %}</h2>
+{% for i in nxt.over %}<div class="row rem-it over"><span class="pill overdue">! {% trans "Overdue" %}</span><span class="num">{{ i.date|date:"j M Y" }}</span><span class="clip" style="flex:1">{% trans i.title %}</span><b class="num">{% money i.amount %}</b></div>{% endfor %}
+{% for i in nxt.soon %}<div class="row rem-it"><span class="pill {% if i.kind == 'tax' %}tbc{% elif i.kind == 'custom' %}upcoming{% else %}soon{% endif %}">{% if i.kind == 'tax' %}🏛 {% trans "Tax" %}{% elif i.kind == 'maintenance' %}🛠 {% trans "Maintenance" %}{% elif i.kind == 'custom' %}🔔{% else %}◷ {% trans "Payment" %}{% endif %}</span><span class="num">{{ i.date|date:"j M Y" }}</span><span class="clip" style="flex:1">{% trans i.title %}</span><b class="num">{% if i.amount %}{% money i.amount %}{% endif %}</b></div>
+{% empty %}{% if not nxt.over %}<p class="muted">{% trans "Nothing to remind you about in the next 4 months." %}</p>{% endif %}{% endfor %}
+</div>{% endblock %}

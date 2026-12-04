@@ -1,0 +1,10 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n %}
+{% block panel %}<form method="post" class="card">{% csrf_token %}<h2>{% trans "Site" %}</h2>
+<p class="small t2">{% trans "Changes apply within about 30 seconds — no restart needed." %}</p>
+{% include "components/fields.html" %}<div class="row" style="margin-top:14px"><button class="btn primary">{% trans "Save" %}</button></div></form>
+<div class="card stack"><h2>🗺 {% trans "Google maps & places" %}</h2>
+<p class="small t2">{% trans "Two separate choices above: “maps are drawn by” decides whose map visitors see (Google Maps or OpenStreetMap) everywhere on the site; “nearby places come from” decides where the schools, hospitals and shops in the Location tab come from. In Google Cloud the project needs billing switched on and two services enabled: Places API (New) for nearby places and Maps JavaScript API for the map." %}</p>
+<p class="small">{% if SITE_CONF.google_map_key %}✓ {% trans "Maps are drawn by Google." %}{% elif SITE_CONF.map_provider == 'google' %}⚠ {% trans "Google is chosen for maps but no key is saved, so OpenStreetMap is used." %}{% else %}{% trans "Maps are drawn by OpenStreetMap." %}{% endif %} · <a href="{% url 'siteadmin:zones' %}">🗺 {% trans "Edit map zones" %}</a></p>
+<ul class="small t2" style="margin:0;padding-inline-start:18px"><li>{% trans "Server key: restrict it to Places API (New). If you restrict it by IP address, use this server's public IP." %}</li>
+<li>{% trans "Map key: the map is drawn in the visitor's browser, so an IP-restricted key cannot be used for it. Create a second key restricted to Maps JavaScript API and to your website address, or leave the map key empty to reuse the server key (only works if that key has no IP restriction)." %}</li></ul>
+<form method="post" action="{% url 'siteadmin:google_test' %}" class="row">{% csrf_token %}<button class="btn">▶ {% trans "Test the Google key now" %}</button><span class="small muted">{% if SITE_CONF.use_google %}✓ {% trans "Google Places is switched on." %}{% else %}{% trans "Google Places is not switched on yet." %}{% endif %}</span></form></div>{% endblock %}

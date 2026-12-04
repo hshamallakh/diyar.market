@@ -1,0 +1,112 @@
+{% extends "base.html" %}{% load static i18n pms %}
+{% block title %}{% trans "Manage, maintain and sell your property in Egypt" %}{% endblock %}
+{% block head %}{% if 'map' not in SITE_CONF.home_hidden %}{% include "listings/_egypt_map_assets.html" with part="head" %}{% endif %}{% endblock %}
+{% block scripts %}{% if 'map' not in SITE_CONF.home_hidden %}{% include "listings/_egypt_map_assets.html" with part="scripts" %}{% endif %}{% endblock %}
+{% block main %}
+<section class="aq-hero">
+  <div class="aq-hero-bg" style="--art:url('{% region_art 'hero' %}')"></div>
+  <div class="aq-wrap">
+    <span class="aq-kicker gold">{% trans "For owners and buyers of property in Egypt" %}</span>
+    <h1>{% if SITE_CONF.hero_title %}{{ SITE_CONF.hero_title }}{% else %}{% trans "Your home in Egypt," %}<br><em>{% trans "managed from anywhere." %}</em>{% endif %}</h1>
+    <p class="aq-lead">{% trans "Track every installment, receipt and contract — and find homes for sale from verified owners across Egypt." %}</p>
+    <form class="aq-search" method="get" action="{% url 'listings:browse' %}" role="search">
+      <div class="seg"><label for="aqR">{% trans "Region" %}</label><select id="aqR" name="region"><option value="">{% trans "All of Egypt" %}</option>{% for k,l in regions %}<option value="{{ k }}">{{ k|region_short }}</option>{% endfor %}</select></div>
+      <div class="seg"><label for="aqT">{% trans "Property type" %}</label><select id="aqT" name="type"><option value="">{% trans "All" %}</option>{% for t in kinds %}<option value="{{ t }}">{% trans t %}</option>{% endfor %}</select></div>
+      <div class="seg"><label for="aqD">{% trans "Offers" %}</label><select id="aqD" name="deals"><option value="">{% trans "All listings" %}</option><option value="1">{% trans "Discounted only" %}</option></select></div>
+      <button class="go" type="submit" aria-label="{% trans 'Search' %}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg> {% trans "Search" %}</button>
+    </form>
+  </div>
+</section>
+{% if stats and 'stats' not in SITE_CONF.home_hidden %}<div class="aq-stats"><div><b>{{ stats.listings }}</b><span>{% trans "homes for sale from verified owners" %}</span></div><div><b>{{ stats.devs }}</b><span>{% trans "developers in the guide" %}</span></div><div><b>{{ stats.projects }}</b><span>{% trans "projects across Egypt" %}</span></div><div><b>{{ region_keys|length }}</b><span>{% trans "regions, coast to Upper Egypt" %}</span></div></div>{% endif %}
+
+{% if listed and 'listings' not in SITE_CONF.home_hidden %}
+<section class="aq-s">
+  <div class="aq-head"><div><span class="aq-kicker">{% trans "Hand-picked" %}</span><h2>{% trans "The latest homes from verified owners." %}</h2></div>
+    <div class="aq-chips"><a class="on" href="{% url 'listings:browse' %}">{% trans "All" %}</a><a href="{% url 'listings:browse' %}?type=Apartment">{% trans "Apartments" %}</a><a href="{% url 'listings:browse' %}?type=Villa">{% trans "Villas" %}</a><a href="{% url 'listings:browse' %}?deals=1">{% trans "Deals" %}</a></div></div>
+  <div class="props">{% for p in listed %}{% include "listings/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if 'steps' not in SITE_CONF.home_hidden %}<section class="aq-s">
+  <div class="aq-head"><div><span class="aq-kicker">{% trans "How it works" %}</span><h2>{% trans "Three steps to peace of mind." %}</h2></div>
+    <p>{% trans "Free for owners. Your documents stay private, protected by two-factor sign-in." %}</p></div>
+  <div class="aq-how">
+    <article><span class="n">01</span><h3>{% trans "Add your property" %}</h3><p>{% trans "Unit, payment plan, contract and contacts — or import them from the offline app." %}</p></article>
+    <article><span class="n">02</span><h3>{% trans "Track every payment" %}</h3><p>{% trans "Reminders before each installment, and what it really cost you in £, € or $." %}</p></article>
+    <article><span class="n">03</span><h3>{% trans "Sell with confidence" %}</h3><p>{% trans "A verified listing priced to protect your money's value, with approved solicitors." %}</p></article>
+  </div>
+</section>{% endif %}
+
+{% if 'map' not in SITE_CONF.home_hidden %}<section class="aq-s">
+  <div class="aq-head"><div><span class="aq-kicker">{% trans "Interactive map" %}</span><h2>{% trans "Find homes on the map of Egypt." %}</h2></div>
+    <p>{% trans "Governorates show how many homes are for sale. Zoom into Cairo, Alexandria or the coasts to see each district." %}</p></div>
+  {% include "listings/_egypt_map.html" with points=map_points %}
+</section>{% endif %}
+{% if 'destinations' not in SITE_CONF.home_hidden %}<section class="aq-s">
+  <div class="aq-head"><div><span class="aq-kicker">{% trans "Destinations" %}</span><h2>{% trans "Explore Egypt, region by region." %}</h2></div></div>
+  <div class="aq-mosaic">{% for k in region_keys %}<a href="{% url 'listings:browse' %}?region={{ k }}" style="background-image:url('{% region_art k %}')"><span><b>{{ k|region_short }}</b><small>{% trans "Homes for sale & developers" %}</small></span></a>{% endfor %}</div>
+</section>{% endif %}
+
+{% if deal and 'offer' not in SITE_CONF.home_hidden %}
+<section class="aq-s">
+  <div class="aq-head"><div><span class="aq-kicker">{% trans "Exclusive offer" %}</span><h2>{% trans "Below the protected value." %}</h2></div></div>
+  <div class="aq-offer">
+    <a class="pic" href="{% url 'listings:detail' deal.public_id %}" style="background-image:url('{% if deal.cover_photo %}{% url 'listings:photo' deal.cover_photo.pk %}{% else %}{% region_art deal.art_slot %}{% endif %}')" aria-label="{{ deal.listing_title|default:deal.display_name }}"></a>
+    <div class="txt">
+      <div class="big num" dir="ltr">−{{ deal.v.discount_pct|floatformat:"-1" }}%</div>
+      <h3>{{ deal.listing_title|default:deal.display_name }}</h3>
+      <dl><div><dt>{% trans "Asking" %}</dt><dd class="num" dir="ltr">{{ deal.v.sym }}{{ deal.v.price_foreign|floatformat:"0g" }}</dd></div>
+        <div><dt>{% trans "Before discount" %}</dt><dd class="num" dir="ltr"><s>{{ deal.v.sym }}{{ deal.v.before_foreign|floatformat:"0g" }}</s></dd></div>
+        <div><dt>{% trans "Where" %}</dt><dd>{{ deal.city|default:deal.region|region_short }}</dd></div>
+        <div><dt>{% trans "Seller" %}</dt><dd>✓ {% trans "Verified" %}</dd></div></dl>
+      <a class="btn primary" href="{% url 'listings:detail' deal.public_id %}">{% trans "View this home" %} →</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if 'calculator' not in SITE_CONF.home_hidden %}<section class="aq-s">
+  <div class="aq-head"><div><span class="aq-kicker">{% trans "Installment calculator" %}</span><h2>{% trans "What would the installments be?" %}</h2></div>
+    <p>{% trans "A quick estimate. Leave interest at 0% for a developer plan, or set a bank's rate to see a mortgage. Your contract decides the real figures." %}</p></div>
+  <div class="aq-calc" id="aqCalc">
+    <div class="form">
+      <div class="rng"><label for="cP"><span>{% trans "Property price (E£)" %}</span><output id="oP"></output></label><input type="range" id="cP" min="1000000" max="40000000" step="250000" value="6000000"></div>
+      <div class="rng"><label for="cD"><span>{% trans "Down payment" %}</span><output id="oD"></output></label><input type="range" id="cD" min="0" max="60" step="5" value="10"></div>
+      <div class="rng"><label for="cY"><span>{% trans "Years" %}</span><output id="oY"></output></label><input type="range" id="cY" min="1" max="25" step="1" value="8"></div>
+      <div class="rng"><label for="cR"><span>{% trans "Interest per year" %}</span><output id="oR"></output></label><input type="range" id="cR" min="0" max="30" step="0.5" value="0"></div>
+      <div class="row small" style="gap:6px"><span class="t2">{% trans "Quick pick:" %}</span><button type="button" class="btn sm" data-rate="0">{% trans "Developer 0%" %}</button><button type="button" class="btn sm" data-rate="8">{% trans "Subsidised 8%" %}</button><button type="button" class="btn sm" data-rate="12">12%</button><button type="button" class="btn sm" data-rate="18">{% trans "Bank" %} 18%</button></div>
+    </div>
+    <div class="out"><div><small>{% trans "Every 3 months, about" %}</small><div class="v num" dir="ltr" id="oQ"></div></div>
+      <div><div class="row"><span>{% trans "Down payment" %}</span><b class="num" dir="ltr" id="oDP"></b></div><div class="row"><span>{% trans "Per month, about" %}</span><b class="num" dir="ltr" id="oM"></b></div><div class="row"><span>{% trans "Number of installments" %}</span><b class="num" id="oN"></b></div><div class="row"><span>{% trans "Interest paid in total" %}</span><b class="num" dir="ltr" id="oI"></b></div></div></div>
+  </div>
+</section>{% endif %}
+
+{% if 'guides' not in SITE_CONF.home_hidden %}<section class="aq-s">
+  <div class="aq-head"><div><span class="aq-kicker">{% trans "Before you buy" %}</span><h2>{% trans "Guides & trusted help." %}</h2></div></div>
+  <div class="aq-guides">
+    <a href="{% url 'guide:index' %}"><i style="background-image:url('{% region_art 'apartments' %}')"></i><span><small>{% trans "Developers guide" %}</small><b>{% trans "Who builds where — projects and contacts across Egypt" %}</b></span></a>
+    <a href="{% url 'legal:index' %}"><i style="background-image:url('{% region_art 'interior' %}')"></i><span><small>{% trans "Approved solicitors" %}</small><b>{% trans "Reviews, contract checks and authentication" %}</b></span></a>
+    <a href="{% url 'listings:browse' %}?deals=1"><i style="background-image:url('{% region_art 'villa' %}')"></i><span><small>{% trans "Deals" %}</small><b>{% trans "Owners selling below their protected value" %}</b></span></a>
+  </div>
+</section>{% endif %}
+
+{% if 'trust' not in SITE_CONF.home_hidden %}<section class="aq-s"><div class="aq-head"><div><span class="aq-kicker">{% trans "Trust & security" %}</span><h2>{% trans "Safe to use." %}</h2></div></div>{% include "core/_trust.html" %}</section>{% endif %}
+{% if 'cta' not in SITE_CONF.home_hidden %}<section class="aq-cta aq-dark" style="background-image:url('{% region_art 'footer' %}')">
+  <div class="aq-wrap">
+    <span class="aq-kicker gold">{% trans "Free for owners" %}</span>
+    <h2>{% trans "Everything about your unit, in one private place." %}</h2>
+    <p>{% trans "Contracts, receipts, plans and photos. Property-tax estimates. Two-factor sign-in." %}</p>
+    <div class="row" style="justify-content:center;gap:12px">{% if user.is_authenticated %}<a class="btn primary" href="{% url 'properties:dashboard' %}">{% trans "Go to my dashboard" %} →</a>{% else %}<a class="btn primary" href="{% url 'account_signup' %}">{% trans "Create a free account" %} →</a>{% endif %}<a class="btn aq-line" href="{% url 'listings:browse' %}">{% trans "Homes for sale" %}</a></div>
+  </div>
+</section>{% endif %}
+<script nonce="{{ csp_nonce }}">
+(function(){var f=function(n){return "E£"+Math.round(n).toLocaleString("en")},$=function(i){return document.getElementById(i)};
+function calc(){var p=+$("cP").value,d=+$("cD").value,y=+$("cY").value,r=+$("cR").value/1200,rest=p*(1-d/100),n=y*4,
+  m=r>0?rest*r/(1-Math.pow(1+r,-y*12)):rest/(y*12);
+ $("oP").textContent=f(p);$("oD").textContent=d+"%";$("oY").textContent=y;$("oR").textContent=$("cR").value+"%";$("oQ").textContent=f(m*3);$("oDP").textContent=f(p*d/100);$("oM").textContent=f(m);$("oN").textContent=r>0?y*12:n;$("oI").textContent=f(m*y*12-rest);
+ ["cP","cD","cY","cR"].forEach(function(i){var e=$(i);e.style.setProperty("--p",((e.value-e.min)/(e.max-e.min)*100)+"%")})}
+if($("cP")){["cP","cD","cY","cR"].forEach(function(i){$(i).addEventListener("input",calc)});
+ document.querySelectorAll("[data-rate]").forEach(function(b){b.addEventListener("click",function(){$("cR").value=b.dataset.rate;calc()})});calc();}
+})();
+</script>
+{% endblock %}

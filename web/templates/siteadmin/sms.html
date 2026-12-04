@@ -1,0 +1,12 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="stack">
+<form method="post" class="card stack">{% csrf_token %}<h2>📱 SMSEagle</h2>
+<p class="small t2">{% trans "Used for SMS sign-in codes, phone verification and SMS reminders." %}</p>
+{% include "components/fields.html" %}
+<details class="small t2"><summary><b>{% trans "Where to find the token" %}</b></summary><ol>
+<li>{% trans "Sign in to the SMSEagle web interface as admin." %}</li>
+<li>{% trans "Users → add a user for this website (or edit one) → Access to API → enable it and generate an API access token. For API v2, tick the permission to send SMS." %}</li>
+<li>{% trans "Paste the token here. Address: the device's https address as this server sees it, e.g. https://10.10.10.60." %}</li></ol></details>
+<div><button class="btn primary">{% trans "Save" %}</button></div></form>
+<form method="post" class="card row">{% csrf_token %}<b>{% trans "Send a test SMS" %}</b><input type="tel" name="test_to" value="{{ user.phone }}" placeholder="+447…" style="flex:1;min-width:180px"><button class="btn" name="test" value="1" {% if not conf.sms_ready %}disabled{% endif %}>{% trans "Send test" %}</button></form>
+</div>{% endblock %}

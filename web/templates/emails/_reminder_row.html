@@ -1,0 +1,2 @@
+{% load i18n %}<tr><td style="padding:13px 16px;border-top:1px solid #EEE8DC;font-size:14.5px;line-height:1.45"><b style="color:#173436">{{ i.prop.display_name }}</b><br><span style="color:#6B665F;font-size:13px">{% trans i.title %} · <span style="{% if late %}color:#B3261E;font-weight:600{% endif %}">{{ i.date|date:"j M Y" }}</span></span></td>
+<td align="right" style="padding:13px 16px;border-top:1px solid #EEE8DC;font-size:16px;font-weight:700;white-space:nowrap;color:#173436" dir="ltr">{{ i.amount_text }}</td></tr>

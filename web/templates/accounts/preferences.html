@@ -1,0 +1,11 @@
+{% extends "accounts/_layout.html" %}{% load i18n %}
+{% block panel %}<form method="post" class="card stack">{% csrf_token %}<h2>{% trans "Preferences" %}</h2>
+{% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+<div class="form-grid">{% include "components/field.html" with f=form.language %}{% include "components/field.html" with f=form.theme %}</div>
+<div class="sect">{% trans "Currency" %}</div>
+<p class="small t2">{% trans "Prices and payment plans are in Egyptian pounds. Choose the currency you pay with and how you want to see the amounts." %}</p>
+<div class="form-grid">{% include "components/field.html" with f=form.home_currency %}{% include "components/field.html" with f=form.currency %}
+{% include "components/field.html" with f=form.show_fx cls="full" %}
+{% include "components/field.html" with f=form.gbp_rate show_if="show_fx=on" %}</div>
+<p class="small muted">{% trans "With “other currencies” off you only see one currency everywhere: no second amounts and no exchange rates." %}</p>
+<div class="row"><button class="btn primary">{% trans "Save" %}</button></div></form>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Choose this solicitor" %}{% endblock %}{% block mtitle %}{% trans "Request" %}{% endblock %}
+{% block main %}<div style="max-width:720px;margin:0 auto">
+<a class="small" href="{% url 'legal:detail' s.pk %}">← {{ s.name }}</a>
+<h1>{% blocktrans with n=s.name %}Request {{ n }}{% endblocktrans %}</h1>
+{% if listing %}<div class="msg">🏷 {% trans "About the property for sale:" %} <a href="{% url 'listings:detail' listing.public_id %}" target="_blank">{{ listing.listing_title|default:listing.display_name }}</a></div>{% endif %}
+<form method="post" class="card stack">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="form-grid">{% include "components/field.html" with f=form.service %}{% if form.property %}{% include "components/field.html" with f=form.property %}{% endif %}{% include "components/field.html" with f=form.phone %}</div>
+  {% if form.share_documents %}{% include "components/field.html" with f=form.share_documents %}<p class="small muted" style="margin:0">{% trans "The solicitor gets a private link to the contract, plans, receipts and title documents of the chosen property — nothing else." %}</p>{% endif %}
+  {% include "components/field.html" with f=form.message %}
+  <div><button class="btn primary">📨 {% trans "Send request" %}</button></div>
+  <p class="small muted" style="margin:0">{% trans "Your name, email and phone are shared with this solicitor so they can contact you. They will confirm their fee before starting." %}</p>
+</form></div>{% endblock %}

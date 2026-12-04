@@ -1,0 +1,12 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n pms %}
+{% block panel %}<div class="card">
+<h2 style="margin-top:0">📣 {% trans "Requests & service calls" %}</h2>
+<form method="get" class="row" style="margin-bottom:10px"><select name="kind" data-autosubmit><option value="">{% trans "All kinds" %}</option>{% for k,l in kinds %}<option value="{{ k }}" {% if kind == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="status" data-autosubmit><option value="">{% trans "Any status" %}</option><option value="open" {% if status == 'open' %}selected{% endif %}>{% trans "Open" %}</option><option value="done" {% if status == 'done' %}selected{% endif %}>{% trans "Found / done" %}</option><option value="closed" {% if status == 'closed' %}selected{% endif %}>{% trans "Closed" %}</option></select></form>
+<div class="tablewrap"><table class="tbl"><thead><tr><th>{% trans "Ref" %}</th><th>{% trans "Kind" %}</th><th>{% trans "Who" %}</th><th>{% trans "What" %}</th><th>{% trans "When" %}</th><th></th></tr></thead><tbody>
+{% for w in items %}<tr><td class="num">{{ w.ref }}</td><td>{{ w.get_kind_display }}</td><td>{{ w.name }}<div class="small"><a href="tel:{{ w.phone }}">{{ w.phone }}</a> · <a href="mailto:{{ w.email }}">{{ w.email }}</a></div></td>
+<td class="small">{{ w.get_type_display }} · {{ w.region|region_short|default:"—" }}{% if w.area %} · {{ w.area }}{% endif %}{% if w.budget %} · {{ w.budget|egp }}{% endif %}{% if w.notes %}<div class="t2">{{ w.notes|truncatechars:160 }}</div>{% endif %}</td>
+<td class="small">{{ w.created|date:"j M Y H:i" }}</td>
+<td><form method="post" action="{% url 'wanted:status' w.pk %}">{% csrf_token %}{% if w.status == 'open' %}<button class="btn sm" name="status" value="done">✓ {% trans "Done" %}</button>{% else %}<button class="btn sm" name="status" value="open">{% trans "Re-open" %}</button>{% endif %}</form></td></tr>
+{% empty %}<tr><td colspan="6" class="muted">{% trans "Nothing here." %}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

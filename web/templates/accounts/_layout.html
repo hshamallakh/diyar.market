@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Your account" %}{% endblock %}
+{% block main %}<h1>{% trans "Your account" %}</h1><div class="side" style="margin-top:12px">
+<nav>{% for k,l in sections %}<a href="{% url 'accounts:'|add:k %}" class="{% if k == section %}on{% endif %}">{{ l }}</a>{% endfor %}
+<a href="{% url 'mfa_index' %}">🔐 {% trans "Two-factor sign-in" %}</a><a href="{% url 'account_change_password' %}">{% trans "Change password" %}</a><a href="{% url 'account_email' %}">{% trans "Email addresses" %}</a></nav>
+<div>{% block panel %}{% endblock %}</div></div>{% endblock %}

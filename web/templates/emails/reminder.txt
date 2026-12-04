@@ -1,0 +1,10 @@
+{% load i18n %}{% blocktrans with n=user.display_name %}Hello {{ n }},{% endblocktrans %}
+{% if over %}
+{% trans "Overdue:" %}
+{% for i in over %}- {{ i.prop.display_name }} · {% trans i.title %} · {{ i.date|date:"j M Y" }} · {{ i.amount_text }}
+{% endfor %}{% endif %}{% if soon %}
+{% trans "Coming up:" %}
+{% for i in soon %}- {{ i.prop.display_name }} · {% trans i.title %} · {{ i.date|date:"j M Y" }} · {{ i.amount_text }}
+{% endfor %}{% endif %}
+{% trans "Open your dashboard:" %} {{ site }}/app/
+{% trans "Change your reminders:" %} {{ site }}/me/notifications/

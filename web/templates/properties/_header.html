@@ -1,0 +1,19 @@
+{% load i18n pms %}{% if MOBILE %}
+<a class="m-back" href="{% url 'properties:tab' prop.pk 'overview' %}">‹ {{ prop.name }}</a>
+<h1 class="m-tabtitle">{% for k,l in tabs %}{% if k == tab %}{% if k == 'overview' %}{% trans "Edit details" %}{% else %}{{ l }}{% endif %}{% endif %}{% endfor %}</h1>
+{% else %}{% with ph=prop.any_photo gal=prop.photos_sorted %}<div class="ph-hero{% if gal %} has-gal{% endif %}" style="--art:url('{% if ph %}{% url 'properties:file' ph.pk %}{% else %}{% region_art prop.art_slot %}{% endif %}')">
+  {% if gal %}<button type="button" class="ph-open" data-gallery-open="propGal" aria-label="{% trans 'Open the photos' %}"></button>{% endif %}
+  <div class="ph-top"><a href="{% url 'properties:dashboard' %}">← {% trans "Dashboard" %}</a>{% if prop.development %}<span>·</span><a href="{% url 'properties:group' prop.development %}">{{ prop.development }}</a>{% endif %}<span class="sp"></span>
+    <a class="btn sm" href="{% url 'properties:tab' prop.pk 'sharing' %}">👥 {% trans "Share" %}{% with n=prop.shares.count %}{% if n %} ({{ n }}){% endif %}{% endwith %}</a>
+    <a class="btn sm" href="{% url 'properties:brochure' prop.pk %}" target="_blank">📄 {% trans "Brochure" %}</a>
+    <a class="btn sm primary" href="{% url 'properties:booklet' prop.pk %}" target="_blank">📘 {% trans "Sales booklet (PDF)" %}</a>
+    <a class="btn sm" href="{% url 'properties:report' %}?ids={{ prop.pk }}" target="_blank">🖨 {% trans "Payment statement" %}</a>
+    <a class="btn sm" href="{% url 'properties:copy' prop.pk %}">⧉ {% trans "Copy details to…" %}</a>
+    <a class="btn sm" href="{% url 'properties:delete' prop.pk %}">🗑 {% trans "Delete" %}</a></div>
+  <div class="ph-main"><h1>{{ prop.display_name }}</h1>
+    <div class="ph-chips">{% if prop.developer %}<span>🏢 {{ prop.developer }}</span>{% endif %}{% if prop.city or prop.region %}<span>📍 {% if prop.city %}{{ prop.city }}{% else %}{{ prop.region|region_short }}{% endif %}</span>{% endif %}{% if prop.construction %}<span>{% if prop.construction == 'Completed' %}✓{% else %}🏗{% endif %} {{ prop.construction|tr }}</span>{% endif %}{% if prop.is_listed %}<span>🏷 {% trans "Listed for sale" %}</span>{% endif %}
+      {% if gal %}<button type="button" class="ph-gal" data-gallery-open="propGal">{% icon "camera" %} {% blocktrans count n=gal|length %}{{ n }} photo{% plural %}See all {{ n }} photos{% endblocktrans %}</button>
+      {% else %}<a class="ph-gal" href="{% url 'properties:tab' prop.pk 'photos' %}">{% icon "camera" %} {% trans "Add photos" %}</a>{% endif %}</div></div>
+</div>
+{% if gal %}{% include "components/gallery.html" with gid="propGal" title=prop.display_name photos=gal %}{% endif %}{% endwith %}
+<nav class="tabs">{% for k,l in tabs %}<a href="{% url 'properties:tab' prop.pk k %}" class="{% if k == tab %}on{% endif %}">{{ l }}</a>{% endfor %}</nav>{% endif %}

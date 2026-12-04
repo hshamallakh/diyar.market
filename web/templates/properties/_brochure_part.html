@@ -1,0 +1,39 @@
+{% load i18n pms %}<article class="br" lang="{{ lang }}" dir="{% if rtl %}rtl{% else %}ltr{% endif %}">
+<header><div><b class="mark">{% include "components/wordmark.html" %}</b><small>{% if LANGUAGE_CODE == 'ar' %}ديار — بيتك في مصر{% else %}Your home in Egypt{% endif %}</small></div><div class="end"><b>{% trans "Property brochure" %}</b><small>{{ prop.ref }} · {% now "j M Y" %}</small></div></header>
+<h1>{{ prop.listing_title|default:prop.display_name }}</h1>
+<div class="where">📍 {% if prop.city %}{{ prop.city }} · {% endif %}{{ prop.region|region_short }}{% if prop.address %} — {{ prop.address }}{% endif %}{% if prop.developer %} · {{ prop.developer }}{% endif %}</div>
+{% if cover %}<img class="cover" src="{{ photo_url|call:cover }}" alt="{{ cover.caption }}">{% if cover.stock %}<div class="credit">{{ cover.credit_line }}</div>{% endif %}{% endif %}
+<div class="price">{% if v %}<div><small>{% trans "Asking price" %}{% if prop.negotiable %} · {% trans "Open to offers" %}{% endif %}</small><b dir="ltr">{{ v.sym }}{{ v.price_foreign|floatformat:"0g" }}</b></div><div><small>≈</small><span dir="ltr">{{ v.price|egp }}</span></div>
+  {% elif prop.contract_value %}<div><small>{% trans "Contract value" %}</small><b dir="ltr">{{ prop.contract_value|egp }}</b></div>{% else %}<div><b>{{ prop.display_name }}</b></div>{% endif %}
+  <div><small>{% trans "Handover" %}</small>{% if prop.construction == 'Completed' %}{% trans "Ready to move in" %}{% elif prop.delivery_note %}{{ prop.delivery_note }}{% elif prop.delivery_date %}{{ prop.delivery_date|date:"M Y" }}{% else %}{% trans "Under construction" %}{% endif %}</div></div>
+<div class="grid">
+  {% for u in units|slice:":1" %}<div><small>{% trans "Type" %}</small><b>{{ u.unit_type|tr|default:"—" }}</b></div>{% endfor %}
+  <div><small>{% trans "Size" %}</small><b>{% if facts.size %}{{ facts.size|floatformat:0 }} m²{% else %}—{% endif %}</b></div>
+  <div><small>{% trans "Bedrooms" %}</small><b>{% with us=prop.unit_summary %}{{ us.beds|default:"—" }}{% endwith %}</b></div>
+  <div><small>{% trans "Bathrooms" %}</small><b>{{ facts.baths|default:"—" }}</b></div>
+  {% if facts.floor %}<div><small>{% trans "Floor" %}</small><b>{{ facts.floor }}{% if prop.building_floors %} / {{ prop.building_floors }}{% endif %}</b></div>{% endif %}
+  {% if prop.lifts is not None %}<div><small>{% trans "Lifts" %}</small><b>{{ prop.lifts }}</b></div>{% endif %}
+  {% if facts.garden_area %}<div><small>{% trans "Garden" %}</small><b>{{ facts.garden_area|floatformat:0 }} m²</b></div>{% endif %}
+  {% if facts.roof_area %}<div><small>{% trans "Roof / terrace" %}</small><b>{{ facts.roof_area|floatformat:0 }} m²</b></div>{% endif %}
+  {% if prop.finishing %}<div><small>{% trans "Finishing" %}</small><b>{{ prop.finishing|tr }}</b></div>{% endif %}
+  {% if prop.view %}<div><small>{% trans "View" %}</small><b>{{ prop.get_view_display }}</b></div>{% endif %}
+  {% if prop.facing %}<div><small>{% trans "Faces" %}</small><b>{{ prop.get_facing_display }}</b></div>{% endif %}
+  {% if prop.furnishing %}<div><small>{% trans "Furniture" %}</small><b>{{ prop.get_furnishing_display }}</b></div>{% endif %}
+  {% if prop.year_built %}<div><small>{% trans "Year built" %}</small><b>{{ prop.year_built }}</b></div>{% endif %}
+  {% if prop.street_width %}<div><small>{% trans "Street width" %}</small><b>{{ prop.street_width|floatformat:"-1" }} m</b></div>{% endif %}
+  {% if prop.title_type %}<div><small>{% trans "Ownership papers" %}</small><b>{{ prop.get_title_type_display }}</b></div>{% endif %}
+  {% if prop.parking %}<div><small>{% trans "Parking spaces" %}</small><b>{{ prop.parking }}</b></div>{% endif %}
+  {% if prop.contract_date %}<div><small>{% trans "Contract year" %}</small><b>{{ prop.contract_date|date:"Y" }}</b></div>{% endif %}
+  {% if prop.development %}<div><small>{% trans "Development" %}</small><b>{{ prop.development }}</b></div>{% endif %}
+</div>
+{% if prop.listing_description %}<h2>{% trans "About this property" %}</h2><p style="white-space:pre-wrap;margin:0">{{ prop.listing_description }}</p>{% endif %}
+{% if prop.facilities or prop.amenities %}<h2>{% trans "What you get" %}</h2><ul class="ticks">{% for f in prop.facilities %}<li>{{ f|tr }}</li>{% endfor %}{% for f in prop.amenity_list %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+{% if photos %}<h2>{% trans "Photos" %}</h2><div class="photos">{% for d in photos %}<figure><img src="{{ photo_url|call:d }}" alt="{{ d.caption }}">{% if d.caption or d.stock %}<figcaption>{{ d.caption }}{% if d.stock %}{% if d.caption %} · {% endif %}<i>{{ d.credit_line }}</i>{% endif %}</figcaption>{% endif %}</figure>{% endfor %}</div>{% endif %}
+{% if prop.brochure_plan and pays %}<h2>{% trans "Payment plan" %}</h2>
+<table class="plan"><thead><tr><th>{% trans "Due" %}</th><th>{% trans "Description" %}</th><th class="r">{% trans "Amount" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+{% for r in pays %}<tr><td>{{ r.due_date|date:"j M Y"|default:"—" }}</td><td>{{ r.label|default:r.payment_type }}</td><td class="r" dir="ltr">{{ r.amount_due|egp }}</td><td>{% if r.status == 'paid' %}✓ {% trans "Paid" %}{% elif r.status == 'part' %}{% trans "Part-paid" %}{% else %}{% trans "Still to pay" %}{% endif %}</td></tr>{% endfor %}</tbody>
+<tfoot><tr><td colspan="2">{% trans "Total" %}</td><td class="r" dir="ltr">{{ s.total|egp }}</td><td></td></tr><tr><td colspan="2">{% trans "Paid so far" %} ({{ s.pct }}%)</td><td class="r" dir="ltr">{{ s.paid|egp }}</td><td></td></tr><tr><td colspan="2">{% trans "Still to pay" %}</td><td class="r" dir="ltr">{{ s.out|egp }}</td><td></td></tr></tfoot></table>{% endif %}
+{% if prop.map_query %}<h2>{% trans "Location" %}</h2><p style="margin:0">{{ prop.address }} — <a href="https://www.google.com/maps/search/?api=1&query={{ prop.map_query|urlencode }}">{% trans "Open in Google Maps" %}</a></p>{% endif %}
+{% if prop.brochure_contact %}<div class="contact"><b>{% trans "Contact" %}</b><br>{{ owner.display_name }}{% if owner.phone %} · <span dir="ltr">{{ owner.phone }}</span>{% endif %} · {{ owner.contact_email|default:owner.email }}</div>{% endif %}
+<footer>{% trans "Details are provided by the owner and should be checked before any agreement. This brochure is not an offer or a contract." %} {{ site }}</footer>
+</article>

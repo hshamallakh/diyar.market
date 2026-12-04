@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Feedback & ideas" %}{% endblock %}
+{% block main %}
+<h1>💬 {% trans "Feedback & ideas" %}</h1>
+<p class="t2 small">{% trans "Tell us what would make this better, report a problem, or vote for the features you'd like next. We read everything." %}</p>
+<div class="grid fb-grid" style="margin-top:12px">
+<form method="post" class="card stack">{% csrf_token %}<input type="hidden" name="page" value="{{ page }}">
+  <h2>{% trans "Send us a message" %}</h2>
+  <div class="field">{{ form.kind }}</div>
+  <div class="field"><label for="id_title">{% trans "Title" %}</label>{{ form.title }}{% if form.title.errors %}<div class="err">{{ form.title.errors|join:" " }}</div>{% endif %}</div>
+  <div class="field"><label for="id_message">{% trans "Details" %}</label>{{ form.message }}{% if form.message.errors %}<div class="err">{{ form.message.errors|join:" " }}</div>{% endif %}</div>
+  <div><button class="btn primary">{% trans "Send" %}</button></div>
+</form>
+<div class="card">
+  <nav class="tabs" style="margin-top:0"><a href="?tab=ideas" class="{% if tab != 'mine' %}on{% endif %}">💡 {% trans "Feature requests" %}</a><a href="?tab=mine" class="{% if tab == 'mine' %}on{% endif %}">{% trans "My messages" %} ({{ mine|length }})</a></nav>
+  {% if tab == 'mine' %}
+    {% for f in mine %}<div class="fb-it"><div class="row"><b style="flex:1">{{ f.title }}</b><span class="pill fb-{{ f.status }}">{{ f.get_status_display }}</span></div>
+      <div class="small muted">{{ f.get_kind_display }} · {{ f.created|date:"j M Y" }}</div><div class="small t2" style="margin-top:4px">{{ f.message|linebreaksbr }}</div>
+      {% if f.reply %}<div class="fb-reply"><b>{% trans "Reply from us" %}</b> · <span class="muted small">{{ f.replied_at|date:"j M Y" }}</span><br>{{ f.reply|linebreaksbr }}</div>{% endif %}</div>
+    {% empty %}<p class="muted">{% trans "You haven't sent us anything yet — we'd love to hear from you." %}</p>{% endfor %}
+  {% else %}
+    {% for f in ideas %}<div class="fb-it row" style="flex-wrap:nowrap;align-items:flex-start">
+      <form method="post" action="{% url 'feedback:vote' f.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="vote {% if f.pk in voted %}on{% endif %}" title="{% trans 'Vote' %}">▲<b>{{ f.n }}</b></button></form>
+      <div style="flex:1;min-width:0"><div class="row"><b style="flex:1">{{ f.title }}</b><span class="pill fb-{{ f.status }}">{{ f.get_status_display }}</span></div>
+      <div class="small t2">{{ f.message|truncatechars:220 }}</div>{% if f.reply %}<div class="fb-reply small">{{ f.reply|linebreaksbr }}</div>{% endif %}</div></div>
+    {% empty %}<p class="muted">{% trans "No ideas yet — yours could be the first!" %}</p>{% endfor %}
+  {% endif %}
+</div></div>
+{% endblock %}

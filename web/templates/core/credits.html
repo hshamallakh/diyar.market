@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Photo credits" %}{% endblock %}
+{% block main %}
+<h1>{% trans "Photo credits" %}</h1>
+<p class="t2">{% trans "Photos on this site are used under free licences or belong to the site owner. Thank you to the photographers." %}</p>
+<div class="credits">{% for i in images %}<div class="card"><img src="{% url 'core:site_image' i.pk %}" alt="" loading="lazy">
+  <div><b>{{ i.caption|default:i.get_slot_display }}</b><div class="small muted">{% if i.credit %}© {{ i.credit }}{% endif %}{% if i.license %} · {{ i.license }}{% endif %}</div>
+  {% if i.source_url %}<a class="small" href="{{ i.source_url }}" target="_blank" rel="noopener nofollow">{% if "pexels.com" in i.source_url %}{% trans "Photo on Pexels" %}{% else %}{% trans "Source: Wikimedia Commons" %}{% endif %} ↗</a>{% endif %}</div></div>
+{% empty %}<p class="muted">{% trans "No photos yet." %}</p>{% endfor %}</div>
+{% endblock %}

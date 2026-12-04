@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ prop.display_name }}{% endblock %}
+{% block main %}{% include "properties/_header.html" %}
+<form method="post" class="card" enctype="multipart/form-data">{% csrf_token %}
+{% block form %}{% include "components/fields.html" %}{% endblock %}
+<div class="row" style="margin-top:16px"><button class="btn primary">{% trans "Save" %}</button></div></form>
+{% block after %}{% endblock %}
+{% endblock %}

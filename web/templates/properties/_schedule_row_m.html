@@ -1,0 +1,7 @@
+{% load i18n pms %}<div class="m-pay st-{{ r.status }}" id="pay-{{ r.pk }}">
+  <a class="m-date" href="{% url 'properties:payment_edit' r.pk %}?next={{ request.get_full_path|urlencode }}"><b>{{ r.due_date|date:"j"|default:"?" }}</b><small>{{ r.due_date|date:"M y" }}</small></a>
+  <a href="{% url 'properties:payment_edit' r.pk %}?next={{ request.get_full_path|urlencode }}" style="flex:1;min-width:0;color:inherit">
+    <b class="clip" style="display:block">{{ r.property.name }}</b><span class="small muted clip" style="display:block">{{ r.label }}</span>
+    <span class="num small">{% if r.status == 'paid' %}✓ {% money r.amount_paid %}{% if r.paid_date %} · {{ r.paid_date|date:"j M Y" }}{% endif %}{% else %}<b>{% money r.remaining %}</b>{% endif %}</span></a>
+  {% if r.status != 'paid' %}<button type="button" class="btn sm m-paid" hx-post="{% url 'properties:payment_inline' r.pk %}" hx-vals='{"field":"mark_paid"}' hx-target="#pay-{{ r.pk }}" hx-swap="outerHTML" data-confirm="{% trans 'Mark this payment as paid in full?' %}">✓</button>{% else %}{% pill r.status %}{% endif %}
+</div>

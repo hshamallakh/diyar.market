@@ -1,0 +1,34 @@
+{% extends "allauth/layouts/entrance.html" %}{% load i18n allauth account pms %}
+{% block content %}
+{% setvar title_ %}{% block title %}{% endblock %}{% endsetvar %}
+{% setvar action_url %}{% block action_url %}{% endblock %}{% endsetvar %}
+{% setvar recipient %}{% block recipient %}{% endblock %}{% endsetvar %}
+<div class="stack signin">
+<div class="si-ic">✉</div>
+<h1>{{ title_ }}</h1>
+<p class="t2">{% blocktranslate %}We've sent a code to {{ recipient }}. It expires shortly, so enter it soon.{% endblocktranslate %}</p>
+<form method="post" action="{{ action_url }}" class="stack">{% csrf_token %}{{ redirect_field }}
+  {% if verify_form.non_field_errors %}<div class="msg error">{{ verify_form.non_field_errors|join:" " }}</div>{% endif %}
+  {% for f in verify_form %}<input class="codebox" type="text" name="{{ f.html_name }}" id="{{ f.id_for_label }}" autocomplete="one-time-code" autocapitalize="characters" autofocus required placeholder="······">
+  {% if f.errors %}<div class="err">{{ f.errors|join:" " }}</div>{% endif %}{% endfor %}
+  <button class="btn primary" style="width:100%">{% translate "Continue" %}</button>
+</form>
+<div class="si-alt">
+  {% if can_resend %}<form method="post" action="{{ action_url }}">{% csrf_token %}{{ redirect_field }}<input type="hidden" name="action" value="resend">
+    <button class="btn link" data-countdown="60" data-label="{% translate 'Send a new code' %}" data-wait="{% translate 'Send a new code in %s' %}">{% translate "Send a new code" %}</button></form>{% endif %}
+  <span class="small muted">{% translate "Check your spam or junk folder too." %}</span>
+</div>
+{% sms_code_target as sms_to %}{% sms_code_state as sms_state %}{% sms_code_wait as sms_wait %}{% sms_code_sent as sms_sent %}{% if sms_to %}<form method="post" action="{% url 'accounts:code_by_sms' %}" class="si-sms">{% csrf_token %}
+  {% if sms_sent %}<div class="msg success sms-sent" role="status">✓ {% blocktranslate %}SMS sent to {{ sms_to }} — it can take up to a minute to arrive.{% endblocktranslate %}</div>{% else %}<span class="small">{% translate "Email not arrived?" %}</span>{% endif %}
+  <button class="btn primary" data-countdown="{{ sms_wait }}" data-label="📱 {% if sms_sent %}{% translate 'Text me the code again' %}{% else %}{% blocktranslate %}Text the code to {{ sms_to }}{% endblocktranslate %}{% endif %}" data-wait="📱 {% translate 'Text me the code again in %s' %}">📱 {% if sms_sent %}{% translate "Text me the code again" %}{% else %}{% blocktranslate %}Text the code to {{ sms_to }}{% endblocktranslate %}{% endif %}</button></form>
+{% elif sms_state == "add" %}<p class="si-sms small t2">📱 {% translate "Tip: add your mobile number under Your account → Profile, and next time you can get this code by text message too." %}</p>{% endif %}
+{% block alternatives %}{% endblock %}
+<div class="row" style="justify-content:space-between;border-top:1px solid var(--grid);padding-top:12px">
+  {% if cancel_url %}<a class="small" href="{{ cancel_url }}">← {% translate "Back" %}</a>{% else %}
+  <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'account_login' %}"><button class="btn link">← {% translate "Use a different account" %}</button></form>{% endif %}
+  {% if SITE_CONF.support_email %}<a class="small" href="mailto:{{ SITE_CONF.support_email }}">{% translate "Need help?" %}</a>{% endif %}
+</div>
+{% if can_change %}<details class="small"><summary>{% block change_title %}{% endblock %}</summary>
+<form method="post" action="{{ action_url }}" class="row" style="margin-top:8px">{% csrf_token %}{{ redirect_field }}{% for f in change_form %}{{ f }}{% endfor %}<button class="btn sm" name="action" value="change">{% translate "Change" %}</button></form></details>{% endif %}
+</div>
+{% endblock %}

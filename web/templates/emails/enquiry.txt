@@ -1,0 +1,11 @@
+{% load i18n %}{% blocktrans with t=p.listing_title|default:p.display_name %}New enquiry about your listing “{{ t }}”{% endblocktrans %}
+
+{% trans "Name" %}: {{ e.name }}
+{% trans "Email" %}: {{ e.email }}
+{% trans "Phone" %}: {{ e.phone }}
+{% trans "Lives in" %}: {{ e.country }}{% if e.readiness %}
+{% trans "Timing" %}: {{ e.get_readiness_display }}{% endif %}
+
+{{ e.message }}
+
+{{ site }}/listings/{{ p.public_id }}/

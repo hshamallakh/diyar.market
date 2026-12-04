@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ prop.display_name }}{% endblock %}
+{% block main %}{% include "properties/_header.html" %}
+<div class="card stack"><h2>👥 {% trans "Share this property" %}</h2>
+<p class="t2 small" style="margin:0">{% trans "The people you add can see this property's details, every charge and what has been paid — they cannot change anything. They sign in (or create a free account) with the email address you enter here, and the property appears on their dashboard." %}</p>
+<form method="post" class="form-grid">{% csrf_token %}
+  <div class="field"><label for="shEmail">{% trans "Their email address" %}</label><input class="inp" type="email" id="shEmail" name="email" required placeholder="name@example.com"></div>
+  <div class="field"><label for="shName">{% trans "Name (optional)" %}</label><input class="inp" type="text" id="shName" name="name" maxlength="80" placeholder="{% trans 'e.g. my brother' %}"></div>
+  <label class="chk"><input type="checkbox" name="show_documents"> 📁 {% trans "Also show documents and photos" %}</label>
+  <label class="chk"><input type="checkbox" name="notify"> 🔔 {% trans "Also email them the payment reminders" %}</label>
+  <div class="full"><button class="btn primary">＋ {% trans "Share" %}</button></div></form></div>
+<div class="card" style="margin-top:12px"><h2>{% trans "Shared with" %}</h2>
+{% for sh in shares %}<form method="post" class="doc">{% csrf_token %}<div class="nm"><b>{{ sh.name|default:sh.email }}</b><div class="small muted">{{ sh.email }} · {% trans "since" %} {{ sh.created|date:"j M Y" }}</div></div>
+  <label class="chk small"><input type="checkbox" name="show_documents" {% if sh.show_documents %}checked{% endif %}> 📁 {% trans "Documents" %}</label>
+  <label class="chk small"><input type="checkbox" name="notify" {% if sh.notify %}checked{% endif %}> 🔔 {% trans "Reminders" %}</label>
+  <button class="btn sm" name="update" value="{{ sh.pk }}">{% trans "Save" %}</button>
+  <button class="btn sm danger" name="remove" value="{{ sh.pk }}" data-confirm="{% trans 'Stop sharing with this person?' %}">✕ {% trans "Stop sharing" %}</button></form>
+{% empty %}<p class="muted" style="margin:0">{% trans "You haven't shared this property with anyone yet." %}</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% load i18n %}{# Facts about how the site protects people, then any certificates the admin entered (only real, valid ones) #}
+<div class="trust">
+  <div class="trust-items">
+    {% if https %}<div><b>🔒</b><span><strong>{% trans "Encrypted connection" %}</strong>{% trans "Every page is sent over HTTPS." %}</span></div>{% endif %}
+    <div><b>🔑</b><span><strong>{% trans "Two-step sign-in" %}</strong>{% trans "A code by email, SMS or an authenticator app." %}</span></div>
+    <div><b>🪪</b><span><strong>{% trans "Checked sellers" %}</strong>{% trans "Owners prove who they are before a home is listed." %}</span></div>
+    <div><b>🧾</b><span><strong>{% trans "Tamper-proof records" %}</strong>{% trans "Messages and offers are time-stamped and can't be changed." %}</span></div>
+    <div><b>🛡</b><span><strong>{% trans "Your data, your consent" %}</strong>{% trans "We ask before using your details, as Egypt's data protection law (151/2020) requires." %}</span></div>
+    <div><b>💳</b><span><strong>{% trans "We never hold your money" %}</strong>{% trans "You pay the owner or the developer directly." %}</span></div>
+  </div>
+  {% if certificates %}<div class="certs">{% for c in certificates %}<a class="cert" {% if c.link %}href="{{ c.link }}" target="_blank" rel="noopener"{% endif %} title="{{ c.name }}{% if c.issuer %} — {{ c.issuer }}{% endif %}{% if c.number %} · {{ c.number }}{% endif %}">
+    {% if c.badge %}<img src="{% url 'core:badge' c.pk %}" alt="{{ c.name }}">{% else %}<span class="cert-txt">✓ {{ c.name }}</span>{% endif %}
+    <small>{{ c.name }}{% if c.valid_until %} · {% trans "valid until" %} {{ c.valid_until|date:"M Y" }}{% endif %}</small></a>{% endfor %}</div>{% endif %}
+</div>

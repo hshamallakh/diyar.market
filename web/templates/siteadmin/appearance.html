@@ -1,0 +1,71 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n pms static %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/cropper/cropper.min.css' %}">{% endblock %}
+{% block panel %}<div class="stack">
+<form method="post" class="card stack">{% csrf_token %}<h2>🎨 {% trans "Appearance" %}</h2>
+<p class="small t2">{% trans "Applies to every page for every visitor. Each colour theme has a light and a dark version (visitors still choose light or dark)." %}</p>
+<div class="sect">{% trans "Colour theme" %}</div>
+<div class="skins">{% for v,l in form.fields.skin.choices %}<label class="skin-opt" data-skin="{{ v }}"><input type="radio" name="skin" value="{{ v }}" {% if form.skin.value == v %}checked{% endif %}><span class="sw"><i></i><i></i><i></i></span><b>{{ l }}</b></label>{% endfor %}</div>
+<div class="sect">{% trans "Layout" %}</div>
+<div class="skins">{% for v,l in form.fields.layout.choices %}<label class="skin-opt lay-{{ v }}"><input type="radio" name="layout" value="{{ v }}" {% if form.layout.value == v %}checked{% endif %}><span class="lay"><i></i><i></i></span><b>{{ l }}</b></label>{% endfor %}</div>
+<div class="form-grid">{% include "components/field.html" with f=form.font %}{% include "components/field.html" with f=form.font_size %}{% include "components/field.html" with f=form.corners %}{% include "components/field.html" with f=form.facts_style %}{% include "components/field.html" with f=form.hero_title cls="full" %}{% include "components/field.html" with f=form.pexels_key_new cls="full" %}{% include "components/field.html" with f=form.pexels_query cls="full" %}{% include "components/field.html" with f=form.pexels_members cls="full" %}{% include "components/field.html" with f=form.show_version cls="full" %}</div>
+<p class="small t2" style="margin:0">{% trans "Pexels offers free stock photos. Create a free account at pexels.com/api, copy the API key here and save — then you can pick Pexels photos below." %}</p>
+<div class="sect">{% trans "Top menu" %}</div>
+<p class="small t2" style="margin:0">{% trans "Tick the links members see in the top menu and number them in the order you want (1 = first, after the logo). Admins also see ⚙ Admin at the end." %}</p>
+<input type="hidden" name="nav_form" value="1"><div class="navrows">{% for r in form.nav_rows %}<label class="navrow"><input type="checkbox" name="nav_on_{{ r.key }}" value="1" {% if r.on %}checked{% endif %}><span>{{ r.label }}</span><input type="number" name="nav_pos_{{ r.key }}" value="{{ r.pos }}" min="1" max="20" aria-label="{% trans 'position' %}"></label>{% endfor %}</div>
+<div class="sect">{% trans "Home page" %}</div>
+<p class="small t2" style="margin:0">{% trans "Untick anything you don't want, to keep the home page short. The large photo with the headline and search always stays." %}</p>
+<input type="hidden" name="home_form" value="1"><div class="checkgrid">{% for c in form.home_show %}<label class="chk">{{ c.tag }} {{ c.choice_label }}</label>{% endfor %}</div>
+<div><button class="btn primary">{% trans "Save" %}</button> <a class="btn" href="/" target="_blank">{% trans "View home page" %} ↗</a></div></form>
+
+<div class="card stack"><h2>🏅 {% trans "Certificates & memberships" %}</h2>
+<p class="small t2" style="margin:0">{% trans "Add only certificates, licences or memberships your business really holds (for example ISO/IEC 27001 after an accredited audit, a chamber of commerce membership or a brokerage licence). Each one shows with its badge in the home page's “Trust & security” section until its expiry date. Showing a badge you don't hold misleads customers and may break the certifier's rules." %}</p>
+{% for c in certificates %}<form method="post" class="doc">{% csrf_token %}{% if c.badge %}<img src="{% url 'core:badge' c.pk %}" alt="" style="height:44px;width:auto">{% endif %}<div class="nm"><b>{{ c.name }}</b><div class="small muted">{{ c.issuer }}{% if c.number %} · {{ c.number }}{% endif %}{% if c.valid_until %} · {% trans "valid until" %} {{ c.valid_until|date:"j M Y" }}{% if not c.valid %} <span class="chip uc">{% trans "expired — hidden" %}</span>{% endif %}{% endif %}</div></div><button class="btn sm danger" name="cert_delete" value="{{ c.pk }}" data-confirm="{% trans 'Remove this certificate?' %}">✕</button></form>{% endfor %}
+<details><summary class="small">＋ {% trans "Add a certificate" %}</summary><form method="post" enctype="multipart/form-data" class="stack" style="margin-top:8px">{% csrf_token %}<input type="hidden" name="cert_add" value="1">
+<div class="form-grid">{% for f in cform %}{% include "components/field.html" with f=f %}{% endfor %}</div><div><button class="btn primary">{% trans "Add" %}</button></div></form></details></div>
+
+<div class="card stack"><h2>{% icon "camera" %} {% trans "Photos" %}</h2>
+<p class="small t2">{% trans "Use real photos on every page. Pick them from Pexels or Wikimedia Commons (free licences only — the photographer is credited automatically on the Photo credits page), or upload photos you own." %}</p>
+<form method="post" action="{% url 'siteadmin:photo_fill' %}" class="row">{% csrf_token %}<button class="btn primary">✨ {% trans "Fill every empty place with real photos" %}</button><select name="source" style="width:auto"><option value="pexels" {% if has_pexels %}selected{% endif %}>Pexels{% if not has_pexels %} ({% trans "needs the key above" %}){% endif %}</option><option value="commons" {% if not has_pexels %}selected{% endif %}>Wikimedia Commons</option></select><label class="chk small"><input type="checkbox" name="replace" value="1"> {% trans "also replace the ones I already have" %}</label></form>
+<div class="phslots">{% for v,l in slots %}<div class="phslot"><div class="region" style="--art:url('{% region_art v %}')"><span><b>{{ l }}</b></span></div><button type="button" class="btn sm" data-photo-slot="{{ v }}" data-photo-label="{{ l }}">🔍 {% trans "Choose a photo" %}</button></div>{% endfor %}</div>
+<div class="sect">{% trans "Upload my own photo" %}</div>
+<p class="small t2" style="margin:0">{% trans "Choose the place and a photo from your computer or phone. You'll then see it with a frame in the right shape for that place — drag and zoom to pick the part you want." %}</p>
+<form method="post" enctype="multipart/form-data" class="row" id="upForm">{% csrf_token %}<select name="slot" id="upSlot" style="width:auto">{% for v,l in slots %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
+  <input type="file" name="image" id="upFile" accept="image/jpeg,image/png,image/webp" required style="flex:1"><input type="text" name="caption" placeholder="{% trans 'Caption / credit (optional)' %}" style="flex:1;min-width:160px">
+  <input type="hidden" name="crop" id="upCrop"><button class="btn primary">⬆ {% trans "Upload" %}</button></form>
+{% if images %}<div class="sect">{% trans "In use" %}</div>{% for i in images %}<form method="post" class="doc">{% csrf_token %}<img src="{% url 'core:site_image' i.pk %}" alt="" style="width:80px;height:50px;object-fit:cover;border-radius:6px"><div class="nm"><b>{{ i.get_slot_display }}</b><div class="small muted">{{ i.caption }}{% if i.credit %} · © {{ i.credit }} · {{ i.license }}{% endif %} · {{ i.created|date:"j M Y" }}</div></div><button type="button" class="btn sm" data-recrop="{{ i.pk }}" data-slot="{{ i.slot }}" data-src="{% url 'siteadmin:photo_original' i.pk %}" data-action="{% url 'siteadmin:photo_crop' i.pk %}" data-crop='{{ i.crop|default_if_none:""|json_script_attr }}'>✂ {% trans "Adjust crop" %}</button><button class="btn sm danger" name="delete_image" value="{{ i.pk }}" data-confirm="{% trans 'Remove this photo?' %}">✕</button></form>{% endfor %}{% endif %}
+</div></div>
+<dialog class="modal" id="photoDlg" style="width:min(980px,96vw)"><div class="mh"><b style="flex:1" id="phTitle"></b><button type="button" class="btn sm" data-close>✕</button></div><div class="mb stack">
+  <form class="row" id="phSearch"><select id="phSource" style="width:auto"><option value="pexels" {% if has_pexels %}selected{% endif %}>Pexels</option><option value="commons" {% if not has_pexels %}selected{% endif %}>Wikimedia Commons</option></select><input type="search" id="phQ" placeholder="{% trans 'Words, or paste a pexels.com search or photo link' %}" style="flex:1"><button class="btn">{% trans "Search" %}</button></form>
+  <p class="small muted" id="phMsg" data-loading="{% trans 'Searching…' %}" data-none="{% trans 'No suitable photos found — try other words.' %}" data-err="{% trans 'Could not get photos from that source.' %}"></p>
+  <form method="post" action="{% url 'siteadmin:photo_pick' %}" id="phGrid" class="phgrid" data-url="{% url 'siteadmin:photo_search' %}">{% csrf_token %}<input type="hidden" name="slot" id="phSlot"></form>
+</div></dialog>
+<dialog class="modal" id="cropDlg" style="width:min(1000px,96vw)"><div class="mh"><b style="flex:1">✂ {% trans "Choose the part of the photo to show" %}</b><button type="button" class="btn sm" data-close>✕</button></div>
+<div class="mb stack" id="crop" data-aspects='{{ aspects|json_script_attr }}'>
+  <div class="crop-stage"><img id="cropImg" alt=""></div>
+  <div class="row" style="gap:6px">
+    <span class="small t2">{% trans "Shape:" %}</span>
+    <button type="button" class="btn sm primary" data-ratio="slot">{% trans "Best for this place" %}</button>
+    <button type="button" class="btn sm" data-ratio="1.7778">16:9</button><button type="button" class="btn sm" data-ratio="1.3333">4:3</button>
+    <button type="button" class="btn sm" data-ratio="1">1:1</button><button type="button" class="btn sm" data-ratio="free">{% trans "Free" %}</button>
+    <span class="sp"></span>
+    <button type="button" class="btn sm" data-zoom="0.1" title="{% trans 'Zoom in' %}">＋</button><button type="button" class="btn sm" data-zoom="-0.1" title="{% trans 'Zoom out' %}">－</button>
+    <button type="button" class="btn sm" data-crop-reset>{% trans "Reset" %}</button></div>
+  <p class="small muted" style="margin:0">{% trans "Drag the photo or the frame; use the corners to resize. Pages show exactly what is inside the frame." %}</p>
+  <div class="row"><span class="sp"></span><button type="button" class="btn" id="cropNone">{% trans "Use the whole photo" %}</button><button type="button" class="btn primary" id="cropOk">✓ {% trans "Use this crop" %}</button></div>
+</div></dialog>
+<form method="post" id="recropForm">{% csrf_token %}<input type="hidden" name="crop" id="recropData"><input type="hidden" name="reset" id="recropReset"></form>
+<script nonce="{{ csp_nonce }}">
+(function(){const d=document.getElementById("photoDlg"),g=document.getElementById("phGrid"),m=document.getElementById("phMsg"),s=document.getElementById("phSlot"),q=document.getElementById("phQ");
+function load(){[...g.querySelectorAll("button")].forEach(b=>b.remove());m.textContent=m.dataset.loading;
+ fetch(g.dataset.url+"?slot="+encodeURIComponent(s.value)+"&source="+document.getElementById("phSource").value+"&q="+encodeURIComponent(q.value),{credentials:"same-origin"}).then(r=>r.json()).then(j=>{
+  if(j.error){m.textContent=m.dataset.err+" ("+j.error+")";return}
+  m.textContent=j.items.length?"":m.dataset.none;
+  j.items.forEach(c=>{const b=document.createElement("button");b.name="title";b.value=c.title;b.className="phitem";
+   const i=document.createElement("img");i.src=c.thumb;i.loading="lazy";i.alt="";const t=document.createElement("span");t.textContent=c.credit+" · "+c.license;b.append(i,t);g.append(b)})
+ }).catch(()=>{m.textContent=m.dataset.err})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-photo-slot]");if(!b)return;s.value=b.dataset.photoSlot;document.getElementById("phTitle").textContent=b.dataset.photoLabel;q.value="";d.showModal();load()});
+document.getElementById("phSearch").addEventListener("submit",e=>{e.preventDefault();load()});document.getElementById("phSource").addEventListener("change",load);
+g.addEventListener("submit",()=>{m.textContent="⏳"});})();
+</script>
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/cropper/cropper.min.js' %}"></script><script src="{% static 'js/photo_crop.js' %}"></script>{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "properties/_tabform.html" %}{% load i18n static %}
+{% block form %}<div class="form-grid">{% include "components/field.html" with f=form.address cls="full" %}{% include "components/field.html" with f=form.maps cls="full" %}{% include "components/field.html" with f=form.region %}{% include "components/field.html" with f=form.city %}</div>
+<p class="small muted">{% trans "Tip: in Google Maps, right-click the exact spot and click the coordinates to copy them, then paste them here." %}</p>{% endblock %}
+{% block after %}{% if prop.latitude is not None %}
+{% if not SITE_CONF.google_map_key %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}
+<div class="card nearby-card" style="margin-top:12px">
+  <div class="row"><h2 style="margin:0">📍 {% trans "Map" %}</h2><span class="sp"></span>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={{ prop.map_query|urlencode }}">{% trans "Open in Google Maps" %} ↗</a></div>
+  <div id="map" class="pmap" data-lat="{{ prop.latitude|stringformat:'f' }}" data-lon="{{ prop.longitude|stringformat:'f' }}" data-name="{{ prop.display_name }}"
+       data-url="{% url 'properties:nearby' prop.pk 'CAT' %}" data-unit="{% if user.home_currency == 'GBP' or user.home_currency == 'USD' %}mi{% else %}km{% endif %}"
+       data-noname="{% trans 'No name on the map' %}" data-none="{% trans 'Nothing found for:' %}" data-wider="{% trans 'try a larger distance.' %}" data-sat="{% trans 'Satellite' %}" data-fail="{% trans 'Nearby places could not be loaded right now. Please try again in a few minutes.' %}" data-street="{% trans 'Street map' %}" data-gkey="{{ SITE_CONF.google_map_key }}" data-gmap="{% trans 'Google map' %}" data-gsat="{% trans 'Google satellite' %}" data-lang="{{ LANGUAGE_CODE }}"
+       data-gauth="{% trans 'Google refused the map key. In Google Cloud enable “Maps JavaScript API” for this key and allow this website address — see Site admin → Site.' %}" data-srcg="{% trans 'Places from Google' %}" data-srco="{% trans 'Places from OpenStreetMap' %}"></div>
+  <h3 style="margin-top:14px">{% trans "Show nearby" %}</h3>
+  <div class="nb-range"><span>{% trans "Within" %}</span><input type="range" id="nbRadius" min="0" max="{{ radii|length|add:'-1' }}" step="1" value="{{ radius0 }}" data-radii="{{ radii }}">
+    <b id="nbRadiusLabel" class="num"></b><button type="button" class="btn sm" id="nbUnit">km → mi</button><button type="button" class="btn sm" id="nbRefresh" title="{% trans 'Search again (ignore saved results)' %}">↻</button></div>
+  <div class="nb-toggles">{% for k,l,i in nearby %}<label class="nb-t" data-cat="{{ k }}" data-icon="{{ i }}" data-label="{{ l }}"><input type="checkbox" value="{{ k }}"><span class="switch sm"><span></span></span><span>{{ i }} {{ l }}</span><b class="nb-n"></b></label>{% endfor %}</div>
+  <div id="nbList" class="nb-list"></div>
+  <div id="nbErr" class="msg error small" hidden style="margin-top:10px"></div>
+  <div id="nbSrc" class="small muted" style="margin-top:6px"></div>
+  {% if SITE_CONF.use_google %}<p class="small muted" style="margin-bottom:0">{% trans "Places come from Google (up to 20 nearest per type). Searches are saved for 14 days; ↻ searches again." %}</p>{% else %}<p class="small muted" style="margin-bottom:0">{% trans "Places come from OpenStreetMap, which is filled in by volunteers — new compounds may be missing places. Searches are saved for 14 days; ↻ searches again." %}</p>{% endif %}
+</div>
+{% elif prop.map_query %}<div class="msg warning" style="margin-top:12px">{% trans "Add the exact coordinates (latitude, longitude) above to see the map and nearby places." %}</div>{% endif %}{% endblock %}
+{% block scripts %}{% if prop.latitude is not None %}{% if SITE_CONF.google_map_key %}<script src="{% static 'js/nearby_google.js' %}"></script><script nonce="{{ csp_nonce }}" async src="https://maps.googleapis.com/maps/api/js?key={{ SITE_CONF.google_map_key|urlencode }}&callback=pmsGoogleMap&loading=async&v=weekly&language={{ LANGUAGE_CODE }}&region=EG"></script>{% else %}<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script><script src="{% static 'js/nearby.js' %}"></script>{% endif %}{% endif %}{% endblock %}

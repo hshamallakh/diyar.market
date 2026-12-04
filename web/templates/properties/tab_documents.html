@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ prop.display_name }}{% endblock %}
+{% block main %}{% include "properties/_header.html" %}
+{% if MOBILE %}<details class="card m-up"><summary class="btn primary" style="width:100%">⬆ {% trans "Upload documents" %}</summary>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}
+<div class="grid g4" style="align-items:end">{% include "components/field.html" with f=form.doc_type %}{% include "components/field.html" with f=form.new_type %}{% if prop.units.count > 1 %}{% include "components/field.html" with f=form.unit %}{% endif %}
+<div class="field"><label>{% trans "Files (pictures, PDFs and office documents)" %}</label><input type="file" name="files" multiple></div></div>
+<div class="row" style="margin-top:10px"><button class="btn primary">⬆ {% trans "Upload documents" %}</button><span class="small muted">{% blocktrans %}Up to 25 MB per file. Only you can open these files.{% endblocktrans %}</span></div></form>
+{% if MOBILE %}</details>{% endif %}
+<div class="msg small" style="margin-top:12px">⚖ {% trans "Want a lawyer to check or authenticate your contract?" %} <a href="{% url 'legal:index' %}?property={{ prop.pk }}">{% trans "Choose an approved solicitor" %} →</a></div>
+<form method="get" class="row" style="margin:12px 0"><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search documents…' %}" style="flex:1"><button class="btn">{% trans "Search" %}</button></form>
+{% for t, docs in grouped.items %}<div class="card" style="margin-bottom:10px"><h3>{{ t|tr }} · {{ docs|length }}</h3>
+{% for d in docs %}<div class="doc"><div class="ic">{{ d.ext }}</div><div class="nm"><a class="clip" style="display:block" href="{% url 'properties:file' d.pk %}" target="_blank">{{ d.name }}</a><span class="small muted">{{ d.size_label }} · {{ d.created|date:"j M Y" }}{% if d.unit %} · 🏠 {{ d.unit }}{% endif %}{% if d.payment %} · 🧾 {{ d.payment.label }}{% endif %}</span></div>
+<form method="post" class="row" style="gap:4px">{% csrf_token %}<input type="hidden" name="retype" value="{{ d.pk }}"><select name="doc_type" data-autosubmit style="width:150px;padding:5px">{% for v,l in type_choices %}<option value="{{ v }}" {% if v == d.doc_type %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form>
+<a class="btn sm" href="{% url 'properties:file' d.pk %}?dl=1">⬇</a>
+<form method="post">{% csrf_token %}<button class="btn sm danger" name="delete" value="{{ d.pk }}" data-confirm="{% trans 'Delete this document?' %}">✕</button></form></div>{% endfor %}</div>
+{% empty %}<div class="card muted">{% if q %}{% trans "Nothing matches that search — try another word." %}{% else %}{% trans "No documents here yet — pick a type and upload your first one." %}{% endif %}</div>{% endfor %}
+{% endblock %}

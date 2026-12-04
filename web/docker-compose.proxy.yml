@@ -1,0 +1,32 @@
+# Mode B — you already run a reverse proxy (nginx, Nginx Proxy Manager, Caddy…) on ports 80/443.
+# The app listens only on the server itself: http://127.0.0.1:${APP_PORT}. Point your proxy at it.
+#   docker compose -f docker-compose.proxy.yml up -d --build
+name: pms
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: {POSTGRES_DB: "${POSTGRES_DB}", POSTGRES_USER: "${POSTGRES_USER}", POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"], interval: 10s, retries: 5}
+  web:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: {MEDIA_ROOT: /data/media, POSTGRES_HOST: db}
+    volumes: [media:/data/media]
+    ports: ["${APP_PORT_BIND:-127.0.0.1}:${APP_PORT:-8090}:8000"]
+    depends_on: {db: {condition: service_healthy}}
+  scheduler:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: {MEDIA_ROOT: /data/media, POSTGRES_HOST: db, TZ: Europe/London}
+    command: ["sh", "deploy/scheduler.sh"]
+    volumes: [media:/data/media]
+    depends_on: [web]
+volumes: {pgdata: {}, media: {}}

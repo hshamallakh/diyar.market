@@ -1,0 +1,18 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="stack">
+<section class="kpis" style="margin:0">
+  <div class="card kpi"><div class="lbl">{% trans "Users" %}</div><div class="val num">{{ stats.users }}</div><div class="sub">{{ stats.new30 }} {% trans "new in 30 days" %}</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Active in 30 days" %}</div><div class="val num">{{ stats.active30 }}</div><div class="sub">{{ stats.suspended }} {% trans "suspended" %}</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Properties" %}</div><div class="val num">{{ stats.properties }}</div><div class="sub">{{ stats.listed }} {% trans "listed for sale" %}</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Payments" %}</div><div class="val num">{{ stats.payments }}</div><div class="sub">{{ stats.files }} {% trans "files" %}</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Enquiries" %}</div><div class="val num">{{ stats.enquiries }}</div></div>
+</section>
+<div class="card"><h2>{% trans "Status" %}</h2>
+<div class="kvlist">
+ <div><span>{% trans "Version" %}</span><b>v{{ version }}</b></div>
+ <div><span>{% trans "Registration" %}</span><b>{% if conf.registration_open %}{% trans "Open" %}{% else %}{% trans "Closed" %}{% endif %}</b></div>
+ <div><span>{% trans "Email" %}</span><b>{{ conf.get_email_mode_display }}</b><a href="{% url 'siteadmin:email' %}">{% trans "Change" %}</a></div>
+ <div><span>{% trans "SMS" %}</span><b>{% if conf.sms_ready %}✓ SMSEagle {{ conf.sms_api }}{% else %}{% trans "Off" %}{% endif %}</b><a href="{% url 'siteadmin:sms' %}">{% trans "Change" %}</a></div>
+ <div><span>{% trans "Reminders sent daily at" %}</span><b>{{ conf.reminder_hour|stringformat:"02d" }}:00</b></div>
+ <div><span>{% trans "Latest exchange rate" %}</span><b>{% if rate %}£1 = E£{{ rate.egp|floatformat:2 }} · {{ rate.date|date:"j M Y" }}{% else %}—{% endif %}</b></div>
+</div></div></div>{% endblock %}

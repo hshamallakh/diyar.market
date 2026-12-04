@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}{% load i18n static %}
+{% block title %}{% if subtitle %}{{ subtitle }} · {% endif %}{{ title }} · {% translate "Database tables" %}{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}
+{% block branding %}<a class="pms-brand" href="{% url 'siteadmin:overview' %}"><span class="logo">🏠</span><span><h1 id="site-name">{% translate "Site admin" %}</h1><small>{% translate "Database tables (advanced)" %}</small></span></a>{% endblock %}
+{% block welcome-msg %}{% endblock %}
+{% block userlinks %}<a href="{% url 'siteadmin:overview' %}">← {% translate "Site admin" %}</a><a href="{% url 'properties:dashboard' %}">{% translate "Dashboard" %}</a>
+<form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">{% translate "Sign out" %}</button></form>
+{% include "admin/color_theme_toggle.html" %}{% endblock %}
+{% block nav-global %}{% endblock %}

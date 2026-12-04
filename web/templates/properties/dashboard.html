@@ -1,0 +1,153 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block main %}
+<div class="row"><div><h1>{% blocktrans with n=user.display_name %}Welcome back, {{ n }}{% endblocktrans %}</h1>
+<div class="t2 small">{% if user.currency == 'EGP' %}{% trans "All amounts in Egyptian pounds (E£)." %}{% else %}{% blocktrans with c=user.currency|cur_sym %}Amounts are entered in E£ and shown in {{ c }}.{% endblocktrans %}{% endif %} <a href="{% url 'accounts:preferences' %}">{% trans "Change" %}</a></div></div><span class="sp"></span>
+<a class="btn" href="{% url 'properties:payment_new' %}">+ {% trans "Add payment" %}</a><a class="btn primary" href="{% url 'properties:property_new' %}">+ {% trans "Add a property" %}</a></div>
+
+{% if not user.profile_complete %}<div class="msg warning" style="margin-top:12px">{% trans "Add your name, phone and country so reminders reach you and buyers can get in touch." %} <a href="{% url 'accounts:profile' %}">{% trans "Open profile" %} →</a></div>{% endif %}
+
+
+{% if shared and not has_props %}<div class="row" style="margin:18px 0 8px"><h2 style="margin:0">👥 {% trans "Shared with me" %}</h2><span class="small muted">{% trans "view only" %}</span></div>
+<section class="props">{% for x in shared %}{% with p=x.prop s=x.s ph=x.prop.any_photo %}
+  <div class="card prop pc">
+    <a class="pc-img" href="{% url 'properties:shared' p.pk %}" style="--art:url('{% if ph and x.share.show_documents or ph and ph.is_cover %}{% url 'properties:shared_file' p.pk ph.pk %}{% else %}{% region_art p.art_slot %}{% endif %}')" aria-label="{{ p.display_name }}">
+      <span class="pc-badges">{% if x.overdue %}<span class="pc-b over">⚠ {{ x.overdue }}</span>{% endif %}</span><span class="pc-badges"><span class="pc-b">👁</span></span></a>
+    <div class="pc-body"><div class="name"><span class="clip">{{ p.display_name }}</span></div>
+      <div class="meta clip">{% blocktrans with n=p.owner.display_name %}Shared by {{ n }}{% endblocktrans %}</div>
+      <div class="pc-money"><div class="row" style="gap:10px;flex-wrap:nowrap">{% pie s.pct %}<div><small>{% trans "paid" %} · {% trans "Outstanding" %}</small><b class="num">{% money s.out %}</b></div></div>
+        <div style="text-align:end"><small>{% trans "Next due" %}</small><b class="num" style="font-size:0.9375rem">{% if x.next %}{{ x.next.due_date|date:"j M y" }}{% else %}—{% endif %}</b></div></div>
+      <div class="pc-actions"><a class="btn primary pc-details" href="{% url 'properties:shared' p.pk %}">{% trans "View" %} →</a></div></div>
+  </div>{% endwith %}{% endfor %}</section>{% endif %}
+{% if not has_props %}
+<div class="card" style="margin-top:16px;text-align:center;padding:40px">
+  <div style="font-size:2.5rem">🏠</div><h2>{% trans "Let's add your first property" %}</h2>
+  <p class="t2">{% trans "Start with its name and price. You can add the payment plan afterwards — type it in, let us generate it, or upload it from Excel." %}</p>
+  <div class="row" style="justify-content:center"><a class="btn primary" href="{% url 'properties:property_new' %}">+ {% trans "Add a property" %}</a><a class="btn" href="{% url 'accounts:data' %}">{% trans "Import from the offline app" %}</a></div>
+</div>
+{% else %}
+
+{% if alerts.overdue or alerts.soon %}<section class="alerts">
+  {% if alerts.overdue %}<div class="al-h over">⚠ {% blocktrans count n=alerts.overdue|length %}{{ n }} overdue payment{% plural %}{{ n }} overdue payments{% endblocktrans %} · {% money alerts.overdue_total %} <a href="{% url 'properties:schedule' %}?status=overdue">{% trans "Show" %}</a></div>
+  <div class="al-list">{% for r in alerts.overdue %}<a class="al-it" href="{% url 'properties:payment_edit' r.pk %}"><b class="clip" style="display:block">{{ r.property.display_name }}</b><span>{{ r.label }} · {{ r.due_date|date:"j M Y" }}</span><span class="num">{% money r.remaining %} · {% blocktrans with d=r.days_to_due|stringformat:"d"|cut:"-" %}{{ d }} days overdue{% endblocktrans %}</span></a>{% endfor %}</div>{% endif %}
+  {% if alerts.soon %}<div class="al-h soon">◷ {% blocktrans count n=alerts.soon|length %}{{ n }} payment due within 30 days{% plural %}{{ n }} payments due within 30 days{% endblocktrans %} · {% money alerts.soon_total %} <a href="{% url 'properties:schedule' %}?status=soon">{% trans "Show" %}</a></div>
+  <div class="al-list">{% for r in alerts.soon %}<a class="al-it soon" href="{% url 'properties:payment_edit' r.pk %}"><b class="clip" style="display:block">{{ r.property.display_name }}</b><span>{{ r.label }} · {{ r.due_date|date:"j M Y" }}</span><span class="num">{% money r.remaining %} · {% blocktrans with d=r.days_to_due %}in {{ d }} days{% endblocktrans %}</span></a>{% endfor %}</div>{% endif %}
+</section>{% endif %}
+
+<section class="kpis">
+  <div class="card kpi"><div class="lbl">{% trans "Total commitment" %}</div><div class="val num">{% money kpi.total %}</div><div class="sub">{% money_alt kpi.total %}</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Paid so far" %}</div><div class="val num">{% money kpi.paid %}</div><div class="bar" style="margin:6px 0"><span style="width:{{ kpi.pct }}%;background:var(--good)"></span></div><div class="sub">{{ kpi.pct }}%</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Outstanding" %}</div><div class="val num">{% money kpi.out %}</div><div class="sub">{% if FX %}{% money_alt kpi.out %} · {{ kpi.home|cur_sym }}1 = E£{{ kpi.home_rate|floatformat:2 }}{% endif %}</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Next 12 months" %}</div><div class="val num">{% money kpi.next12 %}</div><div class="sub">{% money kpi.next12_month %} / {% trans "month to set aside" %}</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Next payment" %}</div>{% if kpi.next %}<div class="val num">{{ kpi.next.due_date|date:"j M Y" }}</div><div class="sub clip">{{ kpi.next.property.display_name }} · {% money kpi.next.remaining %}</div>{% else %}<div class="val">—</div>{% endif %}</div>
+  <div class="card kpi"><div class="lbl">{% trans "Property tax (per year)" %}</div><div class="val num">{% if kpi.tax_annual %}{% money kpi.tax_annual %}{% else %}{% trans "Not due yet" %}{% endif %}</div><div class="sub">{% trans "Only completed units are taxed" %}</div></div>
+</section>
+
+<div class="row" style="margin:4px 0 8px"><h2 style="margin:0">{% trans "Your properties" %}</h2><span class="sp"></span>
+  {% if entities|length > 1 %}<button type="button" class="btn sm" id="reorderBtn" data-on="{% trans 'Done' %}" data-off="↕ {% trans 'Reorder' %}">↕ {% trans "Reorder" %}</button>{% endif %}</div>
+<div class="msg small" id="reorderHint" hidden>{% trans "Drag the cards into the order you want (or use the arrows). The order is saved automatically." %}</div>
+<section class="props" id="props" data-url="{% url 'properties:reorder' %}">
+{% for e in entities %}{% with p=e.first s=e.stats %}
+  <div class="card prop pc" data-id="{{ e.id }}">{% with ph=p.any_photo us=p.unit_summary c=e.contact %}
+    <a class="pc-img" href="{% if e.group %}{% url 'properties:group' e.name %}{% else %}{% url 'properties:tab' p.pk 'overview' %}{% endif %}" style="--art:url('{% if ph %}{% url 'properties:file' ph.pk %}{% else %}{% region_art p.art_slot %}{% endif %}')" aria-label="{{ e.name }}">
+      <span class="pc-badges">{% if e.overdue %}<span class="pc-b over" title="{% trans 'overdue' %}">⚠ {{ e.overdue|length }}</span>{% endif %}{% if e.soon %}<span class="pc-b soon" title="{% trans 'due soon' %}">◷ {{ e.soon|length }}</span>{% endif %}</span>
+      <span class="pc-badges">{% if p.is_listed %}<span class="pc-b" title="{% trans 'Listed for sale' %}">🏷</span>{% endif %}{% if p.construction == 'Completed' %}<span class="pc-b" title="{% trans 'Completed' %}">✓</span>{% elif p.construction %}<span class="pc-b" title="{% trans 'Under construction' %}">🏗</span>{% endif %}</span></a>
+    <div class="pc-body">
+      <div class="name"><span class="mv row" style="gap:2px"><button type="button" class="btn sm" data-move="-1" title="{% trans 'Move earlier' %}">◀</button><button type="button" class="btn sm" data-move="1" title="{% trans 'Move later' %}">▶</button></span><span class="dot c{{ e.color }}"></span><span class="clip">{{ e.name }}</span></div>
+      <div class="meta clip">{% if e.group %}{% blocktrans count n=e.members|length %}{{ n }} property{% plural %}{{ n }} properties{% endblocktrans %}{% if p.developer %} · {% endif %}{% endif %}{{ p.developer|default:"&nbsp;" }}</div>
+      {% if SITE_CONF.facts_style == 'icons' %}<div class="pc-facts">
+        <span title="{% trans 'Bedrooms' %}">{% if e.group %}{% icon "units" %}<b>{{ e.units|length }}</b>{% else %}{% icon "bed" %}<b>{{ us.beds|default:"—" }}</b>{% endif %}</span>
+        <span title="{% trans 'Size' %}">{% icon "area" %}<b>{% if us.size %}{{ us.size|floatformat:0 }} m²{% else %}—{% endif %}</b></span>
+        <span title="{% trans 'Next due' %}">{% icon "calendar" %}<b>{% if e.next %}{{ e.next.due_date|date:"j M y" }}{% else %}—{% endif %}</b></span>
+        <span title="{% trans 'How complete the details and documents are' %}">{% pie e.completion size="sm" tone="acc" %}</span>
+      </div>{% else %}<div class="pc-words">
+        <span>{% if e.group %}{% blocktrans count n=e.units|length %}{{ n }} unit{% plural %}{{ n }} units{% endblocktrans %}{% elif us.beds %}{% blocktrans count n=us.beds %}{{ n }} bedroom{% plural %}{{ n }} bedrooms{% endblocktrans %}{% else %}<span class="muted">{% trans "Bedrooms not set" %}</span>{% endif %}</span>
+        <span>{% if us.size %}{{ us.size|floatformat:0 }} m²{% else %}<span class="muted">{% trans "Size not set" %}</span>{% endif %}</span>
+        <span class="pw-wide"><small>{% trans "Next due" %}</small><b>{% if e.next %}{{ e.next.due_date|date:"j M Y" }}{% else %}—{% endif %}</b></span>
+        <span class="pw-pie" title="{% trans 'How complete the details and documents are' %}">{% pie e.completion size="sm" tone="acc" %}<small>{% trans "details complete" %}</small></span>
+      </div>{% endif %}
+      <div class="pc-money"><div class="row" style="gap:10px;flex-wrap:nowrap">{% pie s.pct %}<div><small>{% trans "paid" %} · {% trans "Outstanding" %}</small><b class="num">{% money s.out %}</b></div></div>
+        <div class="pc-quick">
+          {% if c %}<button type="button" class="icon-btn" data-dialog="ct{{ c.pk }}" title="{{ c.name }}{% if c.job %} · {{ c.job }}{% endif %}">{% icon "user" %}</button>
+          {% if c.tel %}<a class="qa tel" href="tel:{{ c.tel }}" title="{% trans 'Call' %} {{ c.name }}" aria-label="{% trans 'Call' %}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>{% endif %}
+          {% if c.wa %}<a class="qa wa" href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener" title="WhatsApp {{ c.name }}" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>{% endif %}
+          {% else %}<a class="icon-btn off" href="{% url 'properties:tab' p.pk 'contacts' %}" title="{% trans 'Add a contact' %}">{% icon "user" %}</a>{% endif %}
+          {% if p.map_query %}<a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query={{ p.map_query|urlencode }}" target="_blank" rel="noopener" title="{% trans 'Location' %}">{% icon "pin" %}</a>{% else %}<a class="icon-btn off" href="{% url 'properties:tab' p.pk 'location' %}" title="{% trans 'Add location' %}">{% icon "pin" %}</a>{% endif %}
+        </div></div>
+      <div class="pc-actions"><a class="btn primary pc-details" href="{% if e.group %}{% url 'properties:group' e.name %}{% else %}{% url 'properties:tab' p.pk 'overview' %}{% endif %}">{% trans "Details" %} →</a>
+        <button type="button" class="btn pc-toggle" aria-expanded="false" title="{% trans 'More' %}"><span>▾</span></button></div>
+      <div class="pc-more" hidden>
+        <div class="small t2">📌 {% if e.group %}{% for m in e.members %}{{ m.name }}{% if not forloop.last %} · {% endif %}{% endfor %}{% else %}{% for u in e.units %}{{ u.location_line|default:_("Floor & flat number not set") }}{% if not forloop.last %} · {% endif %}{% endfor %}{% endif %}</div>
+    <div class="chips">
+      {% if e.overdue %}<a class="chip over" href="{% url 'properties:schedule' %}?prop={{ e.id|urlencode }}&status=overdue">⚠ {{ e.overdue|length }} {% trans "overdue" %}</a>{% endif %}
+      {% if e.soon %}<a class="chip soon" href="{% url 'properties:schedule' %}?prop={{ e.id|urlencode }}&status=soon">◷ {{ e.soon|length }} {% trans "due soon" %}</a>{% endif %}
+      {% with us=p.unit_summary %}{% if e.group %}<span class="chip">{{ e.units|length }} {% trans "units" %}</span>{% else %}{% if us.beds %}<span class="chip">{{ us.beds }} {% trans "bed" %}</span>{% endif %}{% if us.size %}<span class="chip">{{ us.size|floatformat:0 }} m²</span>{% endif %}{% endif %}{% if us.garden %}<span class="chip opt">🌳 {% trans "Garden" %}</span>{% endif %}{% endwith %}
+      {% if p.finishing %}<span class="chip">{{ p.finishing|tr }}</span>{% endif %}
+      {% if p.purchase_type == 'Resale' %}<span class="chip opt">🔁 {% trans "Resale" %}</span>{% endif %}
+      {% if p.club == 'Included' %}<span class="chip opt">🏊 {% trans "Club" %}</span>{% endif %}{% if p.parking %}<span class="chip opt">🅿 {{ p.parking }}</span>{% endif %}
+      {% if p.is_listed %}<span class="chip opt">🏷 {% trans "Listed for sale" %}</span>{% endif %}
+      {% if p.construction == 'Completed' %}<span class="chip done">✓ {% trans "Completed" %}</span>{% elif p.construction %}<span class="chip uc">🏗 {% trans "Under construction" %}{% if p.delivery_note %} · {{ p.delivery_note }}{% elif p.delivery_date %} · {{ p.delivery_date|date:"M Y" }}{% endif %}</span>{% endif %}
+    </div>
+    {% if p.owner_name %}<div class="small t2 clip">🔑 {{ p.owner_name }}{% if p.owner_status %} · {{ p.owner_status|tr }}{% endif %}</div>{% endif %}
+        <div class="kv small"><span>{% trans "Paid" %}</span><span class="num">{% money s.paid %} / {% money s.total True %}</span></div>
+        {% if FX %}<div class="kv"><span>{% trans "Outstanding" %} ≈</span><span class="num">{% money_alt s.out %}</span></div>{% endif %}
+        <div class="kv"><span>{% trans "Next due" %}</span><span class="num">{% if e.next %}{{ e.next.due_date|date:"j M Y" }} · {% money e.next.remaining True %}{% else %}—{% endif %}</span></div>
+    {% if e.maint %}<div class="kv"><span>🛠 {% trans "Maintenance & Services" %}</span>{% pill e.maint.status %}</div>
+    <div class="kv small" style="margin-top:-4px"><span class="muted">{% if e.maint.status == 'paid' %}{% trans "Paid" %}{% elif e.maint.next.due_date %}{% trans "Due" %} {{ e.maint.next.due_date|date:"j M Y" }}{% else %}{% trans "Due date not set" %}{% endif %}</span><span class="num">{% if e.maint.total %}{% money e.maint.total %}{% else %}<span class="muted">{% trans "amount TBC" %}</span>{% endif %}</span></div>{% endif %}
+    <div class="taxrow"><span>🏛 {% trans "Property tax" %}</span><span class="num">{% if e.tax_due %}{% money e.tax_annual %} / {% trans "yr" %}{% else %}{% trans "after handover" %} · {% trans "est." %} {% money e.tax_annual %}{% endif %}</span></div>
+        <div class="row" style="gap:6px;margin-top:8px">
+          {% if p.developer_website %}<a class="icon-btn" href="{% if 'http' in p.developer_website %}{{ p.developer_website }}{% else %}https://{{ p.developer_website }}{% endif %}" target="_blank" rel="noopener" title="{% trans 'Developer website' %}">{% icon "globe" %}</a>{% endif %}
+          <a class="icon-btn" href="{% url 'properties:tab' p.pk 'sharing' %}" title="{% trans 'Share with someone (view only)' %}">{% icon "users" %}</a>
+          <a class="icon-btn" href="{% url 'properties:brochure' p.pk %}" target="_blank" title="{% trans 'Brochure to print or send' %}">{% icon "file" %}</a>
+          <a class="icon-btn" href="{% url 'properties:tab' p.pk 'photos' %}" title="{% trans 'Photos' %}">{% icon "camera" %}</a>
+          <a class="icon-btn" href="{% url 'properties:tab' p.pk 'plan' %}" title="{% trans 'Payment plan' %}">{% icon "card" %}</a>
+          <a class="icon-btn" href="{% url 'properties:tab' p.pk 'documents' %}" title="{% trans 'Documents' %}">📁</a>
+          <a class="icon-btn" href="{% url 'properties:report' %}?ids={% for m in e.members %}{{ m.pk }}{% if not forloop.last %},{% endif %}{% endfor %}" target="_blank" title="{% trans 'Print A4 report' %}">🖨</a><span class="sp"></span>
+      {% if e.group %}<form method="post" action="{% url 'properties:toggle_combine' %}">{% csrf_token %}<button class="btn link" name="development" value="{{ e.name }}">{% trans "Show separately" %}</button></form>
+      {% elif e.can_combine %}<form method="post" action="{% url 'properties:toggle_combine' %}">{% csrf_token %}<button class="btn link" name="development" value="{{ p.development }}">{% blocktrans with d=p.development %}Combine in {{ d }}{% endblocktrans %}</button></form>{% endif %}</div>
+      </div>
+      {% if c %}<dialog class="modal" id="ct{{ c.pk }}"><div class="mh"><b style="flex:1">👤 {{ c.name }}</b><button type="button" class="btn sm" data-close>✕</button></div><div class="mb stack">
+        {% if c.job or c.company %}<div class="t2">{{ c.job }}{% if c.job and c.company %} · {% endif %}{{ c.company }}</div>{% endif %}
+        {% for ph in c.phone_list %}<div class="row"><b class="num" style="flex:1">{{ ph }}</b><a class="btn sm" href="tel:{{ ph|cut:' '|cut:'-' }}">📞 {% trans "Call" %}</a></div>{% endfor %}
+        {% if c.wa %}<div class="row"><span class="num" style="flex:1">WhatsApp</span><a class="btn sm" href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener">💬 {% trans "Open chat" %}</a></div>{% endif %}
+        {% if c.email %}<div class="row"><span style="flex:1" class="clip">{{ c.email }}</span><a class="btn sm" href="mailto:{{ c.email }}">✉ {% trans "Email" %}</a></div>{% endif %}
+        {% if c.notes %}<div class="small t2">{{ c.notes }}</div>{% endif %}
+        <a class="small" href="{% url 'properties:tab' c.property_id 'contacts' %}">{% trans "All contacts for this property" %} →</a></div></dialog>{% endif %}
+    </div>{% endwith %}
+  </div>
+{% endwith %}{% endfor %}
+  <a class="card addtile" href="{% url 'properties:property_new' %}"><div><div style="font-size:1.875rem">＋</div><b>{% trans "Add a property" %}</b><div class="small muted">{% trans "Units, payment plan, contacts, documents" %}</div></div></a>
+</section>
+
+
+{% if shared %}<div class="row" style="margin:18px 0 8px"><h2 style="margin:0">👥 {% trans "Shared with me" %}</h2><span class="small muted">{% trans "view only" %}</span></div>
+<section class="props">{% for x in shared %}{% with p=x.prop s=x.s ph=x.prop.any_photo %}
+  <div class="card prop pc">
+    <a class="pc-img" href="{% url 'properties:shared' p.pk %}" style="--art:url('{% if ph and x.share.show_documents or ph and ph.is_cover %}{% url 'properties:shared_file' p.pk ph.pk %}{% else %}{% region_art p.art_slot %}{% endif %}')" aria-label="{{ p.display_name }}">
+      <span class="pc-badges">{% if x.overdue %}<span class="pc-b over">⚠ {{ x.overdue }}</span>{% endif %}</span><span class="pc-badges"><span class="pc-b">👁</span></span></a>
+    <div class="pc-body"><div class="name"><span class="clip">{{ p.display_name }}</span></div>
+      <div class="meta clip">{% blocktrans with n=p.owner.display_name %}Shared by {{ n }}{% endblocktrans %}</div>
+      <div class="bar" title="{{ s.pct }}% {% trans 'paid' %}"><span style="width:{{ s.pct }}%;background:var(--good)"></span></div>
+      <div class="pc-money"><div><small>{{ s.pct }}% {% trans "paid" %} · {% trans "Outstanding" %}</small><b class="num">{% money s.out %}</b></div>
+        <div style="text-align:end"><small>{% trans "Next due" %}</small><b class="num" style="font-size:0.9375rem">{% if x.next %}{{ x.next.due_date|date:"j M y" }}{% else %}—{% endif %}</b></div></div>
+      <div class="pc-actions"><a class="btn primary pc-details" href="{% url 'properties:shared' p.pk %}">{% trans "View" %} →</a></div></div>
+  </div>{% endwith %}{% endfor %}</section>{% endif %}
+<section class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:16px">
+  <div class="card">
+    <div class="row"><h2 style="margin:0">{% if chart_mode == 'all' %}{% trans "All payments, start to finish" %}{% else %}{% trans "Outstanding by year" %}{% endif %}</h2><span class="sp"></span>
+      <a class="btn sm {% if chart_mode != 'all' %}primary{% endif %}" href="?chart=out">{% trans "Outstanding" %}</a><a class="btn sm {% if chart_mode == 'all' %}primary{% endif %}" href="?chart=all">{% trans "All payments" %}</a></div>
+    <div class="row small t2" style="margin:8px 0">{% for s in chart.series %}<span class="row" style="gap:5px"><span class="dot c{{ s.color }}"></span>{{ s.name }}</span>{% endfor %}{% if chart_mode == 'all' %}<span>■ {% trans "paid" %} · <span style="opacity:.4">■</span> {% trans "still to pay" %}</span>{% endif %}</div>
+    {{ chart|json_script:"chartData" }}
+    <div data-chart="chartData" data-mode="{{ chart_mode }}" data-rate="{{ cur_rate }}" data-sym="{% if cur == 'EGP' %}E£{% elif cur == 'GBP' %}£{% elif cur == 'USD' %}${% elif cur == 'EUR' %}€{% else %}{{ cur }} {% endif %}" data-empty="{% trans 'Nothing outstanding' %}"></div>
+  </div>
+  <div class="card"><h2>{% trans "Next payments" %}</h2>
+    {% for r in upcoming %}<a href="{% url 'properties:payment_edit' r.pk %}" class="row" style="padding:8px 0;border-top:1px solid var(--grid);color:inherit;flex-wrap:nowrap">
+      <div style="text-align:center;min-width:46px;line-height:1.1"><small class="muted">{{ r.due_date|date:"M" }}</small><br><b style="font-size:1.125rem">{{ r.due_date|date:"j" }}</b><br><small class="muted">{{ r.due_date|date:"Y" }}</small></div>
+      <div style="flex:1;min-width:0"><b class="clip" style="display:block">{{ r.property.display_name }}</b><span class="small muted clip" style="display:block">{{ r.label }}</span></div>
+      <div style="text-align:end"><b class="num">{% money r.remaining %}</b>{% if FX %}<div class="small muted num">{% money_alt r.remaining %}</div>{% endif %}</div></a>
+    {% empty %}<p class="muted">{% trans "Nothing due soon — you're all caught up." %}</p>{% endfor %}
+    <a class="btn sm" href="{% url 'properties:schedule' %}" style="margin-top:8px">{% trans "All payments" %} →</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

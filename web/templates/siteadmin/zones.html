@@ -1,0 +1,44 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}"><link rel="stylesheet" href="{% static 'vendor/geoman/leaflet-geoman.css' %}">{% endblock %}
+{% block panel %}<div class="card stack">
+<div class="row"><h2 style="margin:0">🗺 {% trans "Map zones" %}</h2><span class="sp"></span><span class="small t2">{% blocktrans %}{{ n }} zones · {{ n_changed }} edited or added · {{ n_hidden }} hidden{% endblocktrans %}</span></div>
+<p class="small t2" style="margin:0">{% trans "These are the governorates and city zones on the map of Egypt. Pick one from the list (or click it on the map) to rename it, change its shape, or hide it. You can also draw a new zone — for example a new city that doesn't have its own district yet. Official zones keep their original shape, so you can always reset them." %}</p>
+<div class="ze" id="ze" data-data="{% url 'siteadmin:zones_data' %}" data-save="{% url 'siteadmin:zone_save' %}" data-lang="{{ LANGUAGE_CODE }}"
+     data-t-saved="{% trans 'Saved — the public map shows it within a few seconds.' %}" data-t-err="{% trans 'Could not save:' %}"
+     data-t-draw="{% trans 'Click on the map to place the corners; click the first corner again to finish.' %}"
+     data-t-edit="{% trans 'Drag the white corner points. Drag a small middle point to add a corner; right-click a corner to remove it.' %}"
+     data-t-del="{% trans 'Delete this zone for good?' %}" data-t-reset="{% trans 'Put back the official shape? Your changes to the shape will be lost.' %}"
+     data-t-new="{% trans 'New zone' %}" data-t-none="{% trans 'Nothing matches.' %}" data-t-unsaved="{% trans 'You have unsaved changes to this zone. Leave them?' %}">
+  <div class="ze-side">
+    <div class="ze-filters">
+      <select id="zeLevel"><option value="zone">{% trans "City zones" %}</option><option value="gov">{% trans "Governorates" %}</option></select>
+      <select id="zeGov"><option value="">{% trans "All governorates" %}</option>{% for en, ar in govs %}<option value="{{ en }}">{% if LANGUAGE_CODE == 'ar' and ar %}{{ ar }}{% else %}{{ en }}{% endif %}</option>{% endfor %}</select>
+      <input type="search" id="zeQ" placeholder="{% trans 'Search a zone…' %}">
+      <label class="chk small"><input type="checkbox" id="zeChanged"> {% trans "only edited, added or hidden" %}</label>
+    </div>
+    <div class="ze-list" id="zeList"></div>
+    <button type="button" class="btn" id="zeNew">➕ {% trans "Draw a new zone" %}</button>
+  </div>
+  <div class="ze-main">
+    <div class="ze-map" id="zeMap"></div>
+    <p class="small t2 ze-hint" id="zeHint"></p>
+    <form class="ze-form card" id="zeForm" hidden>
+      <div class="row"><b id="zeTitle" style="flex:1"></b><span class="small muted" id="zeMeta"></span></div>
+      <div class="form-grid">
+        <div class="field"><label for="zeEn">{% trans "name in English" %}</label><input class="inp" id="zeEn" maxlength="120" required></div>
+        <div class="field"><label for="zeAr">{% trans "name in Arabic" %}</label><input class="inp" id="zeAr" maxlength="120" dir="rtl"></div>
+        <div class="field" id="zeGovWrap"><label for="zeGovSel">{% trans "governorate" %}</label><select class="inp" id="zeGovSel">{% for en, ar in govs %}<option value="{{ en }}">{% if LANGUAGE_CODE == 'ar' and ar %}{{ ar }}{% else %}{{ en }}{% endif %}</option>{% endfor %}</select></div>
+        <label class="chk"><input type="checkbox" id="zeHidden"> {% trans "hide from the map" %}</label>
+      </div>
+      <div class="row" style="gap:6px;margin-top:10px">
+        <button type="button" class="btn" id="zeEdit">✏ {% trans "Change the shape" %}</button>
+        <button type="submit" class="btn primary" id="zeSave">💾 {% trans "Save" %}</button>
+        <button type="button" class="btn" id="zeCancel">{% trans "Cancel" %}</button><span class="sp"></span>
+        <button type="button" class="btn" id="zeReset">↺ {% trans "Official shape" %}</button>
+        <button type="button" class="btn danger" id="zeDel">🗑 {% trans "Delete" %}</button>
+      </div>
+      <p class="small" id="zeMsg" role="status" style="margin:6px 0 0"></p>
+    </form>
+  </div>
+</div></div>{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script><script src="{% static 'vendor/geoman/leaflet-geoman.min.js' %}"></script><script src="{% static 'js/zone_editor.js' %}"></script>{% endblock %}

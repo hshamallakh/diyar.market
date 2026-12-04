@@ -1,0 +1,10 @@
+{% extends "allauth/layouts/entrance.html" %}{% load i18n %}
+{% block head_title %}{% trans "Remember this device?" %}{% endblock head_title %}
+{% block content %}<div class="stack signin">
+<div class="si-ic">💻</div>
+<h1>{% trans "Remember this device?" %}</h1>
+<p class="t2">{% blocktranslate with period=trust_until|timeuntil:trust_from %}On your own phone or computer we can skip the code for {{ period }}. Don't choose this on a shared or public computer.{% endblocktranslate %}</p>
+<form method="post" action="{% url 'mfa_trust' %}" class="stack">{% csrf_token %}{% for f in form %}{{ f }}{% endfor %}
+  <button class="btn primary" style="width:100%" name="action" value="trust">✓ {% trans "Yes, this is my device" %}</button>
+  <button class="btn" style="width:100%" name="action" value="skip">{% trans "No, ask every time" %}</button>
+</form></div>{% endblock content %}

@@ -1,0 +1,20 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="card">
+<form class="row" method="get"><h2 style="margin:0">👥 {% trans "Users" %}</h2><span class="sp"></span>
+<select name="status" data-autosubmit style="width:auto"><option value="">{% trans "Everyone" %}</option><option value="suspended" {% if st == 'suspended' %}selected{% endif %}>{% trans "Suspended" %}</option><option value="staff" {% if st == 'staff' %}selected{% endif %}>{% trans "Admins" %}</option></select>
+<input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Email, name or phone' %}" style="width:220px"><button class="btn">{% trans "Search" %}</button></form>
+<div class="tblwrap" style="margin-top:10px"><table class="tbl cards">
+<thead><tr><th>{% trans "User" %}</th><th>{% trans "Joined" %}</th><th>{% trans "Last sign-in" %}</th><th class="r">{% trans "Properties" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead><tbody>
+{% for u in rows %}<tr class="item">
+<td class="wide"><b>{{ u.full_name|default:u.email }}</b>{% if u.full_name %}<div class="small muted">{{ u.email }}</div>{% endif %}{% if u.phone %}<div class="small muted">{{ u.phone }}</div>{% endif %}</td>
+<td class="small">{{ u.date_joined|date:"j M Y" }}</td><td class="small">{{ u.last_login|date:"j M Y H:i"|default:"—" }}</td><td class="r">{{ u.nprops }}</td>
+<td><div class="chips" style="margin:0">{% if not u.is_active %}<span class="chip over">{% trans "Suspended" %}</span>{% endif %}{% if u.is_staff %}<span class="chip opt">{% trans "Admin" %}</span>{% endif %}
+{% if u.v %}<span class="chip done">✓ {% trans "Verified" %}</span>{% else %}<span class="chip uc">{% trans "Not verified" %}</span>{% endif %}{% if u.mfa %}<span class="chip">🔐 {% trans "Authenticator" %}</span>{% elif u.sms_2fa %}<span class="chip">📱 SMS</span>{% endif %}</div></td>
+<td><form method="post" action="{% url 'siteadmin:user_action' u.pk %}" class="row" style="gap:4px;flex-wrap:nowrap">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<select name="action" style="width:auto;padding:4px 6px;font-size:0.8125rem">
+{% if u.is_active %}<option value="suspend">{% trans "Suspend access" %}</option>{% else %}<option value="activate">{% trans "Restore access" %}</option>{% endif %}
+{% if not u.v %}<option value="verify">{% trans "Mark email verified" %}</option>{% endif %}
+<option value="reset2fa">{% trans "Reset two-factor" %}</option>
+{% if u.is_staff %}<option value="unstaff">{% trans "Remove admin" %}</option>{% else %}<option value="staff">{% trans "Make admin" %}</option>{% endif %}</select>
+<button class="btn sm" data-confirm="{% trans 'Apply this change?' %}">{% trans "Apply" %}</button></form></td></tr>
+{% empty %}<tr><td colspan="6" class="muted">{% trans "No users found." %}</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% load static %}{# part="head" or part="scripts": Google Maps when the admin chose Google and saved a key, otherwise Leaflet/OpenStreetMap #}
+{% if part == "head" %}{% if not SITE_CONF.google_map_key %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}
+{% elif SITE_CONF.google_map_key %}<script src="{% static 'js/egypt_map_google.js' %}"></script><script nonce="{{ csp_nonce }}" async src="https://maps.googleapis.com/maps/api/js?key={{ SITE_CONF.google_map_key|urlencode }}&callback=pmsEgyptMap&loading=async&v=weekly&language={{ LANGUAGE_CODE }}&region=EG"></script>
+{% else %}<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script><script src="{% static 'js/egypt_map.js' %}"></script>{% endif %}

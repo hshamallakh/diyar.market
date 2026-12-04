@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Compare homes" %}{% endblock %}{% block mtitle %}{% trans "Compare" %}{% endblock %}
+{% block main %}
+<div class="row"><h1 style="margin:0">⚖ {% trans "Compare homes" %}</h1><span class="sp"></span>
+  {% if items %}<form method="post">{% csrf_token %}<button class="btn sm" name="clear" value="1">{% trans "Clear the list" %}</button></form>{% endif %}
+  <a class="btn sm" href="{% url 'listings:browse' %}">← {% trans "Homes for sale" %}</a></div>
+{% if not items %}<div class="card muted" style="margin-top:12px">{% blocktrans with n=SITE_CONF.compare_max %}Nothing to compare yet. Press ⚖ Compare on up to {{ n }} homes and they'll line up here side by side.{% endblocktrans %}</div>{% else %}
+<div class="tablewrap" style="margin-top:12px"><table class="tbl cmp">
+<thead><tr><th></th>{% for p in items %}<th><a href="{% url 'listings:detail' p.public_id %}">{% with c=p.cover_photo %}{% if c %}<img src="{% url 'listings:photo' c.pk %}" alt=""{% if c.stock %} title="{{ c.credit_line }}"{% endif %}>{% else %}<span class="noimg" style="--art:url('{% region_art p.art_slot %}')"></span>{% endif %}{% endwith %}<b>{{ p.listing_title|default:p.display_name }}</b></a>
+  <form method="post" action="{% url 'listings:compare_toggle' p.public_id %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'listings:compare' %}"><button class="btn link small">✕ {% trans "Remove" %}</button></form></th>{% endfor %}</tr></thead>
+<tbody>
+<tr><th>{% trans "Asking price" %}</th>{% for p in items %}<td><b class="num">{{ p.v.sym }}{{ p.v.price_foreign|floatformat:"0g" }}</b><div class="small muted num">{{ p.v.price|egp }}</div>{% if p.negotiable %}<span class="chip opt">{% trans "Open to offers" %}</span>{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% trans "Still to pay the developer" %}</th>{% for p in items %}<td class="num">{{ p.v.remaining|egp }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Next installment" %}</th>{% for p in items %}<td class="num">{% if p.facts.installment %}{{ p.facts.installment|egp }}{% if p.facts.frequency %} · {% trans p.facts.frequency %}{% endif %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% trans "Where" %}</th>{% for p in items %}<td>{% if p.city %}{{ p.city }} · {% endif %}{{ p.region|region_short }}{% if p.development %}<div class="small muted">{{ p.development }}</div>{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% trans "Type" %}</th>{% for p in items %}<td>{{ p.us.types|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Size" %}</th>{% for p in items %}<td>{% if p.facts.size %}{{ p.facts.size|floatformat:0 }} m²{% else %}—{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% trans "Contract price per m²" %}</th>{% for p in items %}<td class="num">{% if p.facts.per_m2 %}{{ p.facts.per_m2|egp }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% trans "Bedrooms" %}</th>{% for p in items %}<td>{{ p.us.beds|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Bathrooms" %}</th>{% for p in items %}<td>{{ p.facts.baths|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Floor" %}</th>{% for p in items %}<td>{{ p.facts.floor|default:"—" }}{% if p.building_floors %} / {{ p.building_floors }}{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% trans "Lifts" %}</th>{% for p in items %}<td>{{ p.lifts|default_if_none:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Garden / roof" %}</th>{% for p in items %}<td>{% if p.facts.garden_area %}🌳 {{ p.facts.garden_area|floatformat:0 }} m² {% endif %}{% if p.facts.roof_area %}☀️ {{ p.facts.roof_area|floatformat:0 }} m²{% endif %}{% if not p.facts.garden_area and not p.facts.roof_area %}—{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% trans "Finishing" %}</th>{% for p in items %}<td>{{ p.finishing|tr|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Furniture" %}</th>{% for p in items %}<td>{{ p.get_furnishing_display|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Handover" %}</th>{% for p in items %}<td>{% if p.construction == 'Completed' %}{% trans "Ready to move in" %}{% elif p.delivery_note %}{{ p.delivery_note }}{% elif p.delivery_date %}{{ p.delivery_date|date:"M Y" }}{% else %}{% trans "Under construction" %}{% endif %}</td>{% endfor %}</tr>
+<tr><th>{% trans "View" %}</th>{% for p in items %}<td>{{ p.get_view_display|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Faces" %}</th>{% for p in items %}<td>{{ p.get_facing_display|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Year built" %}</th>{% for p in items %}<td>{{ p.year_built|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Ownership papers" %}</th>{% for p in items %}<td>{{ p.get_title_type_display|default:"—" }}</td>{% endfor %}</tr>
+<tr><th>{% trans "Mortgage / court case" %}</th>{% for p in items %}<td>{% if p.mortgaged or p.disputes %}⚠ {% if p.mortgaged %}{% trans "Mortgage" %}{% endif %}{% if p.mortgaged and p.disputes %} · {% endif %}{% if p.disputes %}{% trans "Court case" %}{% endif %}{% else %}✓ {% trans "None declared" %}{% endif %}</td>{% endfor %}</tr>
+{% for fac in facilities %}<tr><th>{{ fac|tr }}</th>{% for p in items %}<td>{% if fac in p.facilities %}✓{% else %}<span class="muted">—</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

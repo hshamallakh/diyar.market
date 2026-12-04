@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Payments" %}{% endblock %}{% block mtitle %}{% trans "Payments" %}{% endblock %}
+{% block main %}
+<div class="m-pills">{% with s=f.status %}
+  <a href="?status=open&prop={{ f.prop }}" class="{% if s == 'open' or not s and not request.GET.status %}on{% endif %}">{% trans "To pay" %}</a>
+  <a href="?status=overdue&prop={{ f.prop }}" class="{% if s == 'overdue' %}on{% endif %}">⚠ {% trans "Overdue" %}</a>
+  <a href="?status=soon&prop={{ f.prop }}" class="{% if s == 'soon' %}on{% endif %}">◷ {% trans "Soon" %}</a>
+  <a href="?status=paid&prop={{ f.prop }}" class="{% if s == 'paid' %}on{% endif %}">✓ {% trans "Paid" %}</a>
+  <a href="?status=all&prop={{ f.prop }}" class="{% if s == 'all' %}on{% endif %}">{% trans "All" %}</a>{% endwith %}</div>
+<form method="get"><input type="hidden" name="status" value="{{ f.status|default:'open' }}">
+<select name="prop" data-autosubmit><option value="">{% trans "All properties" %}</option>{% for d in devs %}<option value="dev:{{ d }}" {% if f.prop == 'dev:'|add:d %}selected{% endif %}>{{ d }} ({% trans "all" %})</option>{% endfor %}{% for p in props %}<option value="{{ p.pk }}" {% if f.prop == p.pk|stringformat:"d" %}selected{% endif %}>{{ p.display_name }}</option>{% endfor %}</select></form>
+<p class="small t2" style="margin:8px 2px">{% if f.status == 'paid' %}{% trans "Paid" %} <b class="num">{% money stats.paid %}</b>{% else %}{% trans "Outstanding" %} <b class="num">{% money stats.out %}</b>{% endif %}</p>
+{% for g in groups %}<div class="m-grp">{{ g.key }}<span class="num">{% if g.stats.out %}{% money g.stats.out True %}{% else %}✓{% endif %}</span></div>
+<div class="card" style="padding:0 12px">{% for r in g.rows %}{% include "properties/_schedule_row_m.html" %}{% endfor %}</div>
+{% empty %}<div class="card muted" style="text-align:center;padding:30px">{% trans "No payments match these filters." %}</div>{% endfor %}
+{% endblock %}

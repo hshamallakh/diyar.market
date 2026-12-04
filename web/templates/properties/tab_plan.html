@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ prop.display_name }}{% endblock %}
+{% block main %}{% include "properties/_header.html" %}
+<div class="grid plan-top">
+<div class="card"><h2>{% trans "Summary" %}</h2>
+<div class="tblwrap"><table class="tbl num"><thead><tr><th>{% trans "Type" %}</th><th class="r">#</th><th class="r">{% trans "Total" %}</th><th class="r">{% trans "Paid" %}</th><th class="r">{% trans "Outstanding" %}</th><th>{% trans "Status" %}</th><th>{% trans "Next due" %}</th></tr></thead>
+{% for l in summary.lines %}<tr><td>{{ l.type|tr }}</td><td class="r">{{ l.count }}</td><td class="r">{{ l.total|egp }}</td><td class="r">{{ l.paid|egp }}</td><td class="r">{{ l.out|egp }}</td><td>{% pill l.status %}</td><td>{% if l.next %}{{ l.next.due_date|date:"j M Y"|default:_("Date TBC") }}{% else %}—{% endif %}</td></tr>{% endfor %}
+<tr style="font-weight:700"><td>{% trans "Plan total" %}</td><td class="r">{{ fs.total_form_count }}</td><td class="r">{{ summary.total.total|egp }}</td><td class="r">{{ summary.total.paid|egp }}</td><td class="r">{{ summary.total.out|egp }}</td><td colspan="2"></td></tr></table></div>
+<p class="small t2">{% if prop.contract_value %}{% trans "Full price" %} {{ prop.contract_value|egp }}{% if summary.diff %} · <span class="{% if summary.diff > 0 %}worse{% endif %}">{% trans "difference" %} {{ summary.diff|egp }}</span>{% else %} · ✓{% endif %}{% else %}<a href="{% url 'properties:tab' prop.pk 'overview' %}">{% trans "Add the full price" %}</a>{% endif %}
+{% if prop.purchase_type == 'Resale' and prop.over_amount %} · {% trans "Over" %} {{ prop.over_amount|egp }}{% endif %}{% if bc %} · {% trans "Broker" %} {{ bc|egp }}{% if prop.broker_pct %} ({{ prop.broker_pct|num }}%){% endif %}{% endif %} · <a href="{% url 'properties:tab' prop.pk 'purchase' %}">{% trans "Edit price, over & broker" %}</a></p></div>
+
+<div class="card"><h2>{% trans "Generate payments" %}</h2>
+<form method="post">{% csrf_token %}<input type="hidden" name="action" value="generate">
+<div class="form-grid">{% for f in gen %}{% include "components/field.html" with f=f %}{% endfor %}</div>
+<div class="row" style="margin-top:10px"><button class="btn primary">{% trans "Generate and add" %}</button></div>
+<p class="small muted">{% trans "Generate the deposit (one-off), then the installments, then any yearly payments as a separate series." %}</p></form>
+<form method="post" action="{% url 'properties:add_type' %}" class="row small">{% csrf_token %}<input type="hidden" name="kind" value="payment"><input type="hidden" name="next" value="{{ request.get_full_path }}"><input name="name" placeholder="{% trans 'New payment type…' %}" style="flex:1"><button class="btn sm">+ {% trans "Add type" %}</button></form>
+</div></div>
+
+{% if MOBILE %}<div class="card" style="margin-top:12px"><a class="btn primary" style="width:100%" href="{% url 'properties:schedule' %}?prop={{ prop.pk }}&status=all">💳 {% trans "See every payment of this property" %}</a>
+<p class="small muted" style="margin-bottom:0">{% trans "Editing the whole plan row by row and uploading Excel files work best on a computer (Full site link at the bottom)." %}</p></div>
+{% else %}<div class="card" style="margin-top:12px"><div class="row"><h2 style="margin:0">{% trans "Payment plan — edit any row" %}</h2><span class="sp"></span>
+<form method="post">{% csrf_token %}<button class="btn sm" name="action" value="upto" data-confirm="{% trans 'Mark every payment due up to today as paid?' %}">✓ {% trans "Mark all paid up to today" %}</button>
+<button class="btn sm danger" name="action" value="clear_unpaid" data-confirm="{% trans 'Remove all unpaid payments? Paid ones are kept.' %}">{% trans "Remove all unpaid" %}</button></form></div>
+<form method="post">{% csrf_token %}<input type="hidden" name="action" value="save">{{ fs.management_form }}
+<div class="tblwrap"><table class="tbl cards num" style="margin-top:8px">
+<thead><tr><th>#</th><th>{% trans "Due date" %}</th><th>{% trans "Type" %}</th><th>{% trans "Description" %}</th><th class="r">{% trans "Amount (E£)" %}</th><th>{% trans "Paid" %}</th><th>{% trans "Date paid" %}</th><th>{% trans "Receipts" %}</th><th>{% trans "Delete" %}</th></tr></thead>
+<tbody id="planRows">{% for f in fs %}<tr class="item st-{{ f.instance.status }}">{% for h in f.hidden_fields %}{{ h }}{% endfor %}
+<td class="muted">{{ forloop.counter }}</td><td>{{ f.due_date }}</td><td>{{ f.payment_type }}</td><td class="wide">{{ f.label }}</td><td class="r">{{ f.amount_due }}</td>
+<td><label class="chk">{{ f.paid }}{% if f.instance.pk and f.instance.status in 'overdue soon partial' %} {% pill f.instance.status %}{% endif %}</label></td><td>{{ f.paid_date }}</td>
+<td>{% if f.instance.pk %}<a class="btn sm" href="{% url 'properties:payment_edit' f.instance.pk %}?next={{ request.get_full_path|urlencode }}">🧾{% with n=f.instance.receipts.count %}{% if n %} {{ n }}{% endif %}{% endwith %}</a>{% endif %}</td><td><label class="chk">{{ f.DELETE }}</label></td></tr>
+{% if f.errors %}<tr><td colspan="9" class="err">{{ f.errors }}</td></tr>{% endif %}{% endfor %}</tbody></table></div>
+<template id="planTpl">{% with f=fs.empty_form %}<tr class="item">{% for h in f.hidden_fields %}{{ h }}{% endfor %}<td>＋</td><td>{{ f.due_date }}</td><td>{{ f.payment_type }}</td><td class="wide">{{ f.label }}</td><td class="r">{{ f.amount_due }}</td><td>{{ f.paid }}</td><td>{{ f.paid_date }}</td><td></td><td>{{ f.DELETE }}</td></tr>{% endwith %}</template>
+<div class="row" style="margin-top:10px"><button type="button" class="btn" data-addrow="id_pl-TOTAL_FORMS|planRows|planTpl">+ {% trans "Add row" %}</button><span class="sp"></span><button class="btn primary">{% trans "Save payment plan" %}</button></div>
+</form></div>
+
+<div class="card" style="margin-top:12px"><h2>{% trans "Upload a payment plan" %}</h2>
+<p class="small t2">{% trans "Excel (.xlsx) or CSV, or paste rows copied from Excel. Each row needs a date and an amount; a description, a “paid” column (yes/no), a payment date and a paid amount are optional." %}</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="import">
+<div class="form-grid">{% for f in imp %}{% include "components/field.html" with f=f %}{% endfor %}</div>
+<div class="row" style="margin-top:10px"><button class="btn primary">{% trans "Import plan" %}</button></div></form></div>
+{% endif %}
+{% endblock %}

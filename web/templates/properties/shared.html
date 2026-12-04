@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ prop.display_name }}{% endblock %}
+{% block mtitle %}{{ prop.name }}{% endblock %}
+{% block main %}{% with ph=prop.any_photo %}
+<div class="ph-hero" style="--art:url('{% if ph and share.show_documents or ph and ph.is_cover %}{% url 'properties:shared_file' prop.pk ph.pk %}{% else %}{% region_art prop.art_slot %}{% endif %}')">
+  <div class="ph-top"><a href="{% url 'properties:dashboard' %}">← {% trans "Dashboard" %}</a><span class="sp"></span><span class="pc-b">👁 {% trans "Shared with you — view only" %}</span></div>
+  <div class="ph-main"><h1>{{ prop.display_name }}</h1>
+    <div class="ph-chips"><span>👤 {% blocktrans with n=prop.owner.display_name %}Shared by {{ n }}{% endblocktrans %}</span>{% if prop.developer %}<span>🏢 {{ prop.developer }}</span>{% endif %}{% if prop.city or prop.region %}<span>📍 {% if prop.city %}{{ prop.city }}{% else %}{{ prop.region|region_short }}{% endif %}</span>{% endif %}{% if prop.construction %}<span>{% if prop.construction == 'Completed' %}✓{% else %}🏗{% endif %} {{ prop.construction|tr }}{% if prop.delivery_note %} · {{ prop.delivery_note }}{% elif prop.delivery_date %} · {{ prop.delivery_date|date:"M Y" }}{% endif %}</span>{% endif %}</div></div>
+</div>{% endwith %}
+
+<section class="kpis" style="margin-top:14px">
+  <div class="card kpi"><div class="lbl">{% trans "Total of all charges" %}</div><div class="val num">{% money s.total %}</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Paid so far" %}</div><div class="val num">{% money s.paid %}</div><div class="bar" style="margin:6px 0"><span style="width:{{ s.pct }}%;background:var(--good)"></span></div><div class="sub">{{ s.pct }}%</div></div>
+  <div class="card kpi"><div class="lbl">{% trans "Outstanding" %}</div><div class="val num">{% money s.out %}</div>{% if overdue %}<div class="sub" style="color:var(--bad,#c8342c)">⚠ {{ overdue|length }} {% trans "overdue" %}</div>{% endif %}</div>
+  <div class="card kpi"><div class="lbl">{% trans "Next payment" %}</div>{% if next %}<div class="val num">{{ next.due_date|date:"j M Y" }}</div><div class="sub clip">{{ next.label|default:next.payment_type }} · {% money next.remaining %}</div>{% else %}<div class="val">—</div>{% endif %}</div>
+</section>
+
+<section class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:12px">
+  <div class="card"><h2>{% trans "Charges by type" %}</h2><div class="tablewrap"><table class="tbl"><thead><tr><th>{% trans "Type" %}</th><th class="r">#</th><th class="r">{% trans "Total" %}</th><th class="r">{% trans "Paid" %}</th><th class="r">{% trans "Outstanding" %}</th></tr></thead><tbody>
+    {% for g in groups %}<tr><td>{{ g.type|tr }}</td><td class="r">{{ g.count }}</td><td class="r num">{% money g.total %}</td><td class="r num">{% money g.paid %}</td><td class="r num"><b>{% money g.out %}</b></td></tr>{% endfor %}</tbody></table></div></div>
+  <div class="card"><h2>{% trans "Latest updates" %}</h2>
+    {% for r in recent %}<div class="row" style="padding:8px 0;border-top:1px solid var(--grid);flex-wrap:nowrap"><span>✓</span><div style="flex:1;min-width:0"><b class="clip" style="display:block">{{ r.label|default:r.payment_type }}</b><span class="small muted">{% trans "Paid" %} {{ r.paid_date|date:"j M Y" }}</span></div><b class="num">{% money r.amount_paid %}</b></div>
+    {% empty %}<p class="muted" style="margin:0">{% trans "No payments recorded yet." %}</p>{% endfor %}
+    {% if units %}<div class="sect" style="margin-top:12px">{% trans "Units" %}</div>{% for u in units %}<div class="small">🏠 {{ u.unit_type|tr }}{% if u.bedrooms %} · {{ u.bedrooms }} {% trans "bed" %}{% endif %}{% if u.size %} · {{ u.size|floatformat:0 }} m²{% endif %}{% if u.location_line %} · {{ u.location_line }}{% endif %}</div>{% endfor %}{% endif %}</div>
+</section>
+
+<div class="card" style="margin-top:12px"><h2>{% trans "All charges" %}</h2>
+<div class="tablewrap"><table class="tbl"><thead><tr><th>{% trans "Due" %}</th><th>{% trans "Description" %}</th><th class="r">{% trans "Amount due" %}</th><th class="r">{% trans "Paid" %}</th><th>{% trans "Date paid" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+{% for r in pays %}<tr class="item st-{{ r.status }}"><td class="num">{{ r.due_date|date:"j M Y"|default:"—" }}</td><td>{{ r.label|default:r.payment_type }}{% if r.payment_type != 'Installment' and r.label %} <span class="mtag">{{ r.payment_type|tr }}</span>{% endif %}</td><td class="r num">{% money r.amount_due %}</td><td class="r num">{% if r.amount_paid %}{% money r.amount_paid %}{% else %}—{% endif %}</td><td class="num">{{ r.paid_date|date:"j M Y"|default:"—" }}</td><td>{% pill r.status %}</td></tr>
+{% empty %}<tr><td colspan="6" class="muted">{% trans "No charges have been added yet." %}</td></tr>{% endfor %}</tbody></table></div></div>
+
+{% if share.show_documents %}
+{% if photos %}<div class="card" style="margin-top:12px"><h2>{% icon "camera" %} {% trans "Photos" %}</h2><div class="gal">{% for d in photos %}<div class="ph"><a href="{% url 'properties:shared_file' prop.pk d.pk %}" target="_blank"><img src="{% url 'properties:shared_file' prop.pk d.pk %}" alt="{{ d.caption }}" loading="lazy"></a>{% if d.caption %}<span class="capline">{{ d.caption }}</span>{% endif %}</div>{% endfor %}</div></div>{% endif %}
+{% if docs %}<div class="card" style="margin-top:12px"><h2>📁 {% trans "Documents" %}</h2>{% for d in docs %}<div class="doc"><div class="nm"><b>{{ d.name }}</b><div class="small muted">{{ d.doc_type|tr }} · {{ d.created|date:"j M Y" }}</div></div><a class="btn sm" href="{% url 'properties:shared_file' prop.pk d.pk %}" target="_blank">{% trans "Open" %}</a><a class="btn sm" href="{% url 'properties:shared_file' prop.pk d.pk %}?dl=1">⬇</a></div>{% endfor %}</div>{% endif %}
+{% endif %}
+
+<form method="post" style="margin-top:16px">{% csrf_token %}<button class="btn sm" name="leave" value="1" data-confirm="{% trans 'Remove this shared property from your dashboard?' %}">{% trans "Remove from my dashboard" %}</button></form>
+{% endblock %}

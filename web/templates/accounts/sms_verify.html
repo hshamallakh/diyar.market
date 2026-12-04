@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Enter your code" %}{% endblock %}
+{% block main %}<div class="card auth-card stack signin">
+<div class="si-ic">📱</div>
+<h1>{% trans "Enter your code" %}</h1>
+{% if by_email %}<p class="t2">{% blocktrans %}We emailed a 6-digit code to {{ email }}.{% endblocktrans %}</p>{% elif send_err %}<div class="msg error" role="alert">⚠ {{ send_err }} {% trans "Use “Email me the code instead” below." %}</div>{% else %}<div class="msg success sms-sent" role="status">✓ {% blocktrans %}SMS sent to {{ masked }} — it can take up to a minute to arrive.{% endblocktrans %}</div>{% endif %}
+<form method="post" class="stack">{% csrf_token %}
+<input class="codebox" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" autofocus required>
+<button class="btn primary" style="width:100%">{% trans "Continue" %}</button></form>
+<div class="si-alt"><form method="post">{% csrf_token %}<button class="btn link" name="resend" value="1" data-countdown="{{ wait }}" data-label="{% trans 'Text me a new code' %}" data-wait="{% trans 'Text me a new code in %s' %}">{% trans "Text me a new code" %}</button></form></div>
+<div class="si-options"><div class="small muted">{% trans "Other ways to sign in" %}</div>
+<form method="post">{% csrf_token %}<button class="si-opt" name="by_email" value="1">✉ <span><b>{% trans "Email me the code instead" %}</b><small>{{ email }}</small></span></button></form></div>
+<form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="btn link">← {% trans "Sign out" %}</button></form>
+</div>{% endblock %}

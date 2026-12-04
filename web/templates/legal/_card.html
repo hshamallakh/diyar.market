@@ -1,0 +1,9 @@
+{% load i18n pms %}<div class="card sol">
+  <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="dev-logo">⚖</div>
+  <div style="flex:1;min-width:0"><a href="{% url 'legal:detail' s.pk %}{% if q %}?{{ q }}{% endif %}" style="color:inherit"><b style="font-size:1rem">{{ s.name }}</b></a>{% if s.is_demo %} <span class="chip uc">{% trans "Demo — not a real firm" %}</span>{% endif %}
+    <div class="small muted">{% if s.firm %}{{ s.firm }} · {% endif %}{{ s.city }}{% if s.region %} · {{ s.region|region_short }}{% endif %}</div>
+    <div class="stars small">{% if s.n %}<span class="st">{% for i in "12345" %}{% if forloop.counter <= s.avg|floatformat:0|add:0 %}★{% else %}☆{% endif %}{% endfor %}</span> {{ s.avg|floatformat:1 }} · {% blocktrans count n=s.n %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktrans %}{% else %}<span class="muted">{% trans "No reviews yet" %}</span>{% endif %}</div></div></div>
+  <div class="chips">{% for l in s.service_labels %}<span class="chip">{{ l }}</span>{% endfor %}</div>
+  <div class="small t2">🗣 {{ s.languages }}{% if s.fees %} · 💷 {{ s.fees }}{% endif %}</div>
+  <div class="row" style="margin-top:10px"><a class="btn sm" href="{% url 'legal:detail' s.pk %}{% if q %}?{{ q }}{% endif %}">{% trans "Profile & reviews" %}</a><a class="btn sm primary" href="{% url 'legal:request' s.pk %}{% if q %}?{{ q }}{% endif %}">{% trans "Choose this solicitor" %}</a></div>
+</div>

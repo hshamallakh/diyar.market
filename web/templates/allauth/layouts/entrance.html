@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% block head_title %}{% endblock head_title %}{% endblock %}
+{% block main %}
+<div class="auth-split">
+  <aside class="auth-art" style="--art:url('{% region_art 'auth' %}')">
+    <div class="auth-art-in">
+      <div class="brand wordmark light">{% include "components/wordmark.html" %}</div>
+      <h2>{% trans "Your property in Egypt, wherever you live." %}</h2>
+      <ul class="auth-points">
+        <li>📅 {% trans "Every installment, receipt and contract in one place" %}</li>
+        <li>💷 {% trans "See what you really paid in £, € or $" %}</li>
+        <li>🔔 {% trans "Reminders by email or SMS before payments are due" %}</li>
+        <li>🏷 {% trans "Sell with a price that protects your money's value" %}</li>
+      </ul>
+      <p class="small" style="opacity:.85;margin:0">🔒 {% trans "Two-factor sign-in · your documents stay private" %}</p>
+    </div>
+  </aside>
+  <section class="auth-panel">{% block content %}{% endblock content %}{% block extra_body %}{% endblock extra_body %}</section>
+</div>
+{% endblock %}

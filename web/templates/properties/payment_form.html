@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% if obj %}{{ obj.label }}{% else %}{% trans "Add payment" %}{% endif %}{% endblock %}
+{% block main %}
+<div style="max-width:820px;margin:0 auto">
+<a class="small" href="{{ request.GET.next|default:'/app/schedule/' }}">← {% trans "Back" %}</a>
+<h1>{% if obj %}{{ obj.property.display_name }} · {{ obj.label }}{% else %}{% trans "Add payment" %}{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="card stack" style="margin-top:12px">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="form-grid">
+    {% include "components/field.html" with f=form.property %}{% include "components/field.html" with f=form.payment_type %}
+    {% include "components/field.html" with f=form.label cls="full" %}
+    {% include "components/field.html" with f=form.due_date %}{% include "components/field.html" with f=form.amount_due %}
+  </div>
+  <div class="sect">{% trans "What was actually paid" %}</div>
+  <div class="form-grid">{% include "components/field.html" with f=form.paid_date %}{% include "components/field.html" with f=form.amount_paid %}
+    {% if form.gbp_paid %}{% include "components/field.html" with f=form.gbp_paid %}{% endif %}
+    {% if mkt %}<div class="field"><label>{% trans "Market rate on that day" %}</label><div class="card" style="padding:8px 10px;background:var(--surface-2)"><b class="num">{% if mkt.approx %}≈ {% endif %}{{ mkt.cur|cur_sym }}1 = E£{{ mkt.rate|floatformat:2 }}</b> · {{ mkt.cur|cur_sym }}{{ mkt.home|floatformat:0 }} {% trans "at market" %}{% if mkt.eff %}<br>{% trans "You got" %} <b>{{ mkt.eff|floatformat:2 }}</b>{% endif %}</div></div>{% endif %}
+  </div>
+  <div class="sect">{% trans "How it was paid" %}</div>
+  <div class="form-grid">{% include "components/field.html" with f=form.method %}
+    {% include "components/field.html" with f=form.account show_if="method=Bank transfer" %}
+    {% include "components/field.html" with f=form.via show_if="method=P2B transfer" %}
+    {% include "components/field.html" with f=form.reference %}{% include "components/field.html" with f=form.notes cls="full" %}</div>
+  <div class="sect">🧾 {% trans "Payment receipts" %}</div>
+  {% if obj %}{% for d in obj.receipts.all %}<div class="doc"><div class="ic">{{ d.ext }}</div><div class="nm"><a href="{% url 'properties:file' d.pk %}" target="_blank" class="clip" style="display:block">{{ d.name }}</a><span class="small muted">{{ d.size_label }} · {{ d.created|date:"j M Y" }}</span></div><a class="btn sm" href="{% url 'properties:file' d.pk %}?dl=1">⬇</a><button class="btn sm danger" formaction="{% url 'properties:file_delete' d.pk %}" name="next" value="{{ request.get_full_path }}" data-confirm="{% trans 'Delete this receipt?' %}">✕</button></div>{% endfor %}{% endif %}
+  <div class="field"><label>{% trans "Attach receipts (PDF or photos)" %}</label><input type="file" name="receipts" multiple accept="image/*,application/pdf"></div>
+  <div class="row"><button class="btn primary">{% trans "Save" %}</button><a class="btn" href="{{ request.GET.next|default:'/app/schedule/' }}">{% trans "Cancel" %}</a><span class="sp"></span>
+  {% if obj %}<button class="btn danger" name="delete" value="1" data-confirm="{% trans 'Delete this payment and its receipts?' %}">{% trans "Delete" %}</button>{% endif %}</div>
+</form>
+<form method="post" action="{% url 'properties:add_type' %}" class="row small" style="margin-top:10px">{% csrf_token %}<input type="hidden" name="kind" value="payment"><input type="hidden" name="next" value="{{ request.get_full_path }}"><input name="name" placeholder="{% trans 'New payment type…' %}" style="width:220px"><button class="btn sm">+ {% trans "Add type" %}</button></form>
+</div>
+{% endblock %}

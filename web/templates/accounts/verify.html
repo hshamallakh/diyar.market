@@ -1,0 +1,16 @@
+{% extends "accounts/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="card stack">
+<h2>🪪 {% trans "Seller verification" %}</h2>
+<p class="small t2">{% trans "Before a property can be listed for sale we check who the seller is. This protects buyers and you. Your ID is only seen by our admin team and is never shown on listings." %}</p>
+{% if v and v.status == 'verified' %}<div class="msg success">✓ {% trans "You are verified as a seller." %} {% if v.reviewed %}({{ v.reviewed|date:"j M Y" }}){% endif %}</div>
+{% elif v and v.status == 'pending' and not form %}<div class="msg">⏳ {% blocktrans with d=v.submitted|date:"j M Y" %}Sent on {{ d }} — waiting for review. We'll email you.{% endblocktrans %}</div>
+{% elif v and v.status == 'rejected' %}<div class="msg warning">{% trans "We need a little more information:" %} {{ v.note|linebreaksbr }}</div>{% endif %}
+{% if form %}<form method="post" enctype="multipart/form-data" class="stack">{% csrf_token %}
+  <div class="form-grid">{% include "components/field.html" with f=form.legal_name %}{% include "components/field.html" with f=form.nationality %}
+  {% include "components/field.html" with f=form.id_type %}{% include "components/field.html" with f=form.id_file %}
+  {% include "components/field.html" with f=form.ownership_file cls="full" %}</div>
+  {% include "components/field.html" with f=form.agree %}
+  <div><button class="btn primary">{% trans "Send for verification" %}</button></div></form>
+{% elif v %}<div class="small t2">{% trans "Name" %}: <b>{{ v.legal_name }}</b> · {{ v.get_id_type_display }} · <a href="{% url 'listings:verify_file' v.pk 'id' %}" target="_blank">{% trans "view" %}</a></div>
+{% if v.status != 'verified' %}<a class="small" href="?update=1">{% trans "Update my details" %}</a>{% endif %}{% endif %}
+</div>{% endblock %}

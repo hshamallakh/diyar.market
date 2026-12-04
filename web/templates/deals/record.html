@@ -1,0 +1,16 @@
+{% load i18n static pms %}<!doctype html><html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ t.ref }} — {% trans "Conversation record" %}</title><link rel="stylesheet" href="{% static 'css/print.css' %}"></head>
+<body class="doc"><div class="noprint bar"><button data-print>🖨 {% trans "Print or save as PDF" %}</button></div>
+<header><div><b class="mark">{% include "components/wordmark.html" %}</b><small>{% if LANGUAGE_CODE == 'ar' %}ديار — بيتك في مصر{% else %}Your home in Egypt{% endif %}</small></div><div class="end"><b>{% trans "Conversation record" %}</b><small>{{ t.ref }} · {% trans "printed" %} {{ now|date:"j M Y H:i T" }}</small></div></header>
+<table class="facts"><tr><th>{% trans "Property" %}</th><td>{{ t.property.listing_title|default:t.property.display_name }} ({{ t.property.ref }})</td></tr>
+<tr><th>{% trans "Owner" %}</th><td>{{ t.seller.display_name }} · {{ t.seller.email }}</td></tr><tr><th>{% trans "Buyer" %}</th><td>{{ t.buyer.display_name }} · {{ t.buyer.email }}</td></tr>
+<tr><th>{% trans "Started" %}</th><td>{{ t.created|date:"j M Y H:i T" }}</td></tr>
+<tr><th>{% trans "Record check" %}</th><td>{% if ok %}✓ {% trans "Complete and unchanged: every entry's fingerprint matches." %}{% else %}⚠ {% trans "WARNING: the fingerprints do not match — this record may have been altered." %}{% endif %}</td></tr>
+{% if last %}<tr><th>{% trans "Final fingerprint" %}</th><td class="mono">{{ last.hash }}</td></tr>{% endif %}</table>
+{% if agreed %}<div class="agreed"><b>✓ {% trans "Offer accepted" %}</b> — {{ agreed.currency }} {{ agreed.price|floatformat:"2g" }}{% if agreed.deposit %} · {% trans "Deposit" %} {{ agreed.currency }} {{ agreed.deposit|floatformat:"2g" }}{% endif %}<br>
+  {% blocktrans with a=agreed.sender_name d=agreed.created|date:"j M Y H:i T" o=agreed.ref_offer.sender_name %}Offered by {{ o }}, accepted by {{ a }} on {{ d }} (confirmed with their password).{% endblocktrans %}</div>{% endif %}
+{% for m in msgs %}<section class="entry"><div class="meta"><b>#{{ forloop.counter }} · {{ m.get_kind_display }}</b> · {{ m.sender_name }} &lt;{{ m.sender_email }}&gt; · {{ m.created|date:"j M Y H:i:s T" }}</div>
+  {% if m.price is not None %}<div>{% trans "Price" %}: <b>{{ m.currency }} {{ m.price|floatformat:"2g" }}</b>{% if m.deposit %} · {% trans "Deposit" %}: <b>{{ m.currency }} {{ m.deposit|floatformat:"2g" }}</b>{% endif %}{% if m.valid_until %} · {% trans "Valid until" %}: {{ m.valid_until|date:"j M Y" }}{% endif %}</div>{% endif %}
+  {% if m.body %}<div class="body">{{ m.body|linebreaksbr }}</div>{% endif %}<div class="mono small">{{ m.hash }}</div></section>{% endfor %}
+<footer>{% trans "This is a record of what was written on the platform and when. Each fingerprint is calculated from the entry and the one before it, so a later change anywhere would show. It is evidence of what was said and agreed; it is not a sale contract and does not transfer ownership." %} {{ site }}</footer>
+<script nonce="{{ csp_nonce }}">document.querySelector("[data-print]").addEventListener("click",function(){print()})</script></body></html>

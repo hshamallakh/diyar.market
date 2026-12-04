@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Copy details" %}{% endblock %}
+{% block main %}<div class="card" style="max-width:760px;margin:20px auto"><h1>⧉ {% trans "Copy to another property" %}</h1>
+<p class="t2">{% blocktrans with n=prop.display_name %}Copy from <b>{{ n }}</b>. Each property keeps its own copy — changing or deleting one later never changes the others.{% endblocktrans %}</p>
+<form method="post" class="stack">{% csrf_token %}
+{% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+<div><h3>{% trans "Copy to" %}</h3>{% for c in form.targets %}<label class="chk">{{ c.tag }} {{ c.choice_label }}</label>{% empty %}<p class="muted small">{% trans "You have no other properties yet — make a new one below." %}</p>{% endfor %}
+  <div class="field" style="margin-top:8px"><label for="{{ form.new_name.id_for_label }}">{{ form.new_name.label }}</label>{{ form.new_name }}
+  <span class="help">{% trans "Creates a new property with the same details and units, then copies what you tick below into it." %}</span></div></div>
+<div><h3>{% trans "What to copy" %}</h3><div class="checkgrid">{% for c in form.sections %}<label class="chk">{{ c.tag }} {{ c.choice_label }}{% if c.data.value == 'photos' %} <span class="muted small">({{ n_photos }})</span>{% elif c.data.value == 'docs' %} <span class="muted small">({{ n_docs }})</span>{% endif %}</label>{% endfor %}</div>
+  <p class="small muted" style="margin:6px 0 0">{% trans "Photos and files the other property already has are not copied twice. Payment receipts stay with their own payments." %}</p></div>
+<div class="row"><button class="btn primary" data-confirm="{% trans 'Copy the selected details? Existing values on the targets will be replaced.' %}">⧉ {% trans "Copy" %}</button><a class="btn" href="{% url 'properties:tab' prop.pk 'overview' %}">{% trans "Cancel" %}</a></div></form></div>{% endblock %}

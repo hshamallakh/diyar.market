@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ s.name }}{% endblock %}{% block mtitle %}{{ s.name }}{% endblock %}
+{% block main %}
+<a class="small" href="{% url 'legal:index' %}{% if q %}?{{ q }}{% endif %}">← {% trans "Approved solicitors" %}</a>
+<div class="grid sell-grid" style="margin-top:10px">
+<div class="stack">{% include "legal/_card.html" %}
+  <div class="card"><h3>{% trans "About" %}</h3><p style="margin:0;white-space:pre-wrap">{{ s.about|default:"—" }}</p>
+  <div class="kvlist small" style="margin-top:10px">{% if s.address %}<div><span>{% trans "Office" %}</span>{{ s.address }}</div>{% endif %}{% if s.phone %}<div><span>{% trans "Phone" %}</span><a href="tel:{{ s.phone|cut:' ' }}">{{ s.phone }}</a></div>{% endif %}
+  {% if s.website %}<div><span>{% trans "Website" %}</span><a href="{{ s.website }}" target="_blank" rel="noopener">{{ s.website }}</a></div>{% endif %}{% if s.bar_number %}<div><span>{% trans "Bar Association no." %}</span>{{ s.bar_number }}</div>{% endif %}</div></div></div>
+<div class="card"><h3>{% trans "Reviews" %}</h3>
+  {% if form %}<form method="post" class="stack" style="margin-bottom:14px">{% csrf_token %}<b>{% trans "Review your experience" %}</b>{% include "components/fields.html" %}<div><button class="btn primary">{% trans "Post review" %}</button></div></form>{% endif %}
+  {% for r in reviews %}<div class="fb-it"><div class="row"><span class="st">{% for i in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</span><b style="flex:1">{{ r.title }}</b>{% if r.is_demo %}<span class="chip uc">{% trans "Demo" %}</span>{% elif r.verified %}<span class="chip done">✓ {% trans "Verified client" %}</span>{% endif %}</div>
+  <div class="small t2" style="margin-top:4px">{{ r.text|linebreaksbr }}</div><div class="small muted">{{ r.user.display_name }} · {{ r.created|date:"M Y" }}</div></div>
+  {% empty %}<p class="muted">{% trans "No reviews yet." %}</p>{% endfor %}</div></div>
+{% endblock %}

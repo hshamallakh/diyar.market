@@ -1,0 +1,21 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n pms %}
+{% block panel %}<div class="card">
+<form class="row" method="get"><h2 style="margin:0">🏷 {% trans "Listings" %}{% if pending %} <span class="pill overdue">{{ pending }}</span>{% endif %}</h2><span class="sp"></span>
+<select name="status" data-autosubmit style="width:auto"><option value="requested" {% if st == 'requested' %}selected{% endif %}>{% trans "Waiting for approval" %}</option><option value="approved" {% if st == 'approved' %}selected{% endif %}>{% trans "Approved" %}</option><option value="rejected" {% if st == 'rejected' %}selected{% endif %}>{% trans "Changes needed" %}</option><option value="" {% if not st %}selected{% endif %}>{% trans "All" %}</option></select></form>
+{% for p in rows %}<div class="fb-it">
+<div class="row"><b style="flex:1">{{ p.listing_title|default:p.display_name }}</b>{% if p.is_listed %}<span class="chip done">👁 {% trans "visible" %}</span>{% endif %}<span class="pill {% if p.listing_status == 'approved' %}paid{% elif p.listing_status == 'requested' %}soon{% else %}overdue{% endif %}">{{ p.get_listing_status_display }}</span></div>
+<div class="small muted">{{ p.owner.email }} · {% if p.seller and p.seller.is_verified %}<span class="good">✓ {% trans "seller verified" %}</span>{% else %}<a href="{% url 'siteadmin:verifications' %}">⚠ {% trans "seller not verified" %}</a>{% endif %} · {% trans "details" %} {{ p.chk.score.pct }}% ({% trans "needs" %} {{ p.chk.need }}%){% if p.listing_requested_at %} · {% trans "requested" %} {{ p.listing_requested_at|date:"j M Y" }}{% endif %}</div>
+<div class="row small" style="margin:6px 0;gap:14px">
+  <span>{% trans "Paid" %} <b class="num">{{ p.v.paid|egp }}</b></span><span>📈 {% trans "Value today" %} <b class="num">{{ p.v.adjusted|egp }}</b> (+{{ p.v.gain_pct }}%)</span>
+  {% if p.listing_over %}<span>{% trans "Over requested" %} <b class="num">{{ p.listing_over|egp }}</b>{% if not p.over_allowed %} <span class="chip uc">{% trans "not allowed yet" %}</span>{% endif %}</span>{% endif %}
+  {% if p.v.discount %}<span>🏷 −{{ p.v.discount_pct|floatformat:"-1" }}%</span>{% endif %}
+  <span>{% trans "Price" %} <b class="num">{{ p.v.sym }}{{ p.v.price_foreign|floatformat:"0g" }}</b> · {{ p.v.price|egp }}</span></div>
+{% if not p.chk.ready %}<div class="small" style="color:var(--crit)">{% trans "Missing:" %} {% for r in p.chk.rows %}{% if not r.ok %}{{ r.label }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}</div>{% endif %}
+<form method="post" class="row" style="margin-top:6px">{% csrf_token %}<input type="hidden" name="id" value="{{ p.pk }}">
+<label class="chk small"><input type="checkbox" name="over_allowed" value="1" {% if p.over_allowed %}checked{% endif %}> {% trans "Allow “Over”" %}</label>
+<input type="text" name="note" placeholder="{% trans 'Message to the owner (optional)' %}" style="flex:1;min-width:200px">
+{% if p.listing_status != 'approved' %}<button class="btn sm primary" name="action" value="approve" {% if not p.seller or not p.seller.is_verified %}title="{% trans 'Verify the seller first' %}"{% endif %}>✓ {% trans "Approve" %}</button><button class="btn sm danger" name="action" value="reject">{% trans "Ask for changes" %}</button>
+{% else %}<button class="btn sm" name="action" value="approve">{% trans "Save" %}</button><button class="btn sm danger" name="action" value="unlist" data-confirm="{% trans 'Remove this listing from the website?' %}">{% trans "Remove from website" %}</button>{% endif %}
+{% if p.listing_status == 'approved' %}{% if p.is_featured %}<button class="btn sm" name="action" value="unfeature">★ {% blocktrans with d=p.featured_until|date:"j M" %}Featured until {{ d }} — stop{% endblocktrans %}</button>{% else %}<button class="btn sm" name="action" value="feature">☆ {% blocktrans with n=conf.featured_days %}Feature for {{ n }} days{% endblocktrans %}</button>{% endif %}{% endif %}
+<a class="btn sm" href="{% url 'admin:properties_property_change' p.pk %}">🗄</a></form></div>
+{% empty %}<p class="muted" style="margin-top:12px">{% trans "Nothing here." %}</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,1 @@
+{% load i18n %}{% if over %}{% blocktrans count n=over|length %}{{ n }} overdue{% plural %}{{ n }} overdue{% endblocktrans %}{% if soon %} · {% endif %}{% endif %}{% if soon %}{% blocktrans count n=soon|length %}{{ n }} reminder coming up{% plural %}{{ n }} reminders coming up{% endblocktrans %}{% endif %}

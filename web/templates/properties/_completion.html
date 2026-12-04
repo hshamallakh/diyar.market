@@ -1,0 +1,6 @@
+{% load i18n %}{% with c=completion %}{% if c %}
+<div class="card" id="completion" style="margin-top:12px"><div class="row"><h2 style="margin:0">{% trans "How complete is this property?" %}</h2><span class="sp"></span><b class="num" style="font-size:1.25rem">{{ c.pct }}%</b></div>
+<div class="cmpl big {% if c.pct >= 80 %}hi{% elif c.pct >= 50 %}mid{% endif %}" style="margin:8px 0 10px"><span class="cbar"><i style="width:{{ c.pct }}%"></i></span></div>
+<p class="small t2">{% trans "Complete details and documents make reminders, reports and selling easier. A listing needs at least" %} {{ SITE_CONF.listing_min_completion }}%.</p>
+<div class="checklist">{% for r in c.rows %}<a href="{{ r.url }}" class="ck {% if r.ok %}ok{% endif %}"><span>{% if r.ok %}✓{% elif r.part %}◐{% else %}○{% endif %}</span>{{ r.label }}<small class="muted" style="margin-inline-start:auto">{{ r.weight }}%</small>{% if not r.ok %}<em>{% trans "Add" %} ›</em>{% endif %}</a>{% endfor %}</div>
+</div>{% endif %}{% endwith %}

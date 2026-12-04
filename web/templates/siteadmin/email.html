@@ -1,0 +1,26 @@
+{% extends "siteadmin/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="stack">
+<form method="post" class="card stack">{% csrf_token %}<h2>✉ {% trans "Email" %}</h2>
+<p class="small t2">{% trans "Used for sign-in codes, reminders and enquiries." %}</p>
+{% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+<div class="form-grid">{% include "components/field.html" with f=form.email_mode %}{% include "components/field.html" with f=form.email_from %}</div>
+<div data-show-if="email_mode=env" class="msg">{% if env_host %}{% blocktrans %}Using the server file (.env): {{ env_host }}.{% endblocktrans %}{% else %}{% trans "No mail server is set in .env — emails are written to the log." %}{% endif %}</div>
+<div data-show-if="email_mode=smtp"><div class="sect">{% trans "SMTP server" %}</div>
+ <div class="form-grid">{% include "components/field.html" with f=form.smtp_host %}{% include "components/field.html" with f=form.smtp_port %}
+ {% include "components/field.html" with f=form.smtp_security %}{% include "components/field.html" with f=form.smtp_user %}
+ {% include "components/field.html" with f=form.smtp_password_new %}{% include "components/field.html" with f=form.smtp_password_new_clear %}</div>
+ <p class="small muted">{% trans "Microsoft 365: smtp.office365.com, port 587, STARTTLS, the mailbox address and its password. SMTP AUTH must be allowed for that mailbox, and Microsoft switches it off by default from the end of December 2026 — prefer the Microsoft 365 option." %}</p></div>
+<div data-show-if="email_mode=graph"><div class="sect">Microsoft 365</div>
+ <div class="form-grid">{% include "components/field.html" with f=form.graph_tenant %}{% include "components/field.html" with f=form.graph_client_id %}
+ {% include "components/field.html" with f=form.graph_secret_new %}{% include "components/field.html" with f=form.graph_sender %}{% include "components/field.html" with f=form.graph_secret_new_clear %}</div>
+ <details class="small t2" style="margin-top:8px"><summary><b>{% trans "How to set this up (10 minutes)" %}</b></summary><ol>
+  <li>{% trans "Microsoft 365 admin: create a mailbox (or shared mailbox) such as no-reply@wf1.com." %}</li>
+  <li>{% trans "entra.microsoft.com → App registrations → New registration → name it “PMS mail”. Copy the Application (client) ID and Directory (tenant) ID here." %}</li>
+  <li>{% trans "Certificates & secrets → New client secret → copy the Value here (note when it expires)." %}</li>
+  <li>{% trans "API permissions → Add → Microsoft Graph → Application permissions → Mail.Send → Grant admin consent." %}</li>
+  <li>{% trans "Recommended: limit the app to that one mailbox (Exchange Online PowerShell: New-ApplicationAccessPolicy, or RBAC for Applications)." %}</li>
+ </ol></details></div>
+<div><button class="btn primary">{% trans "Save" %}</button></div></form>
+<form method="post" class="card row">{% csrf_token %}<b>{% trans "Send a test email" %}</b><input type="email" name="test_to" value="{{ user.email }}" style="flex:1;min-width:200px"><button class="btn" name="test" value="1">{% trans "Send test" %}</button></form>
+<div class="card row"><b>{% trans "See the email design" %}</b><span class="sp"></span><a class="btn sm" target="_blank" href="{% url 'siteadmin:email_preview' %}?kind=reminder">{% trans "Payment reminder" %} ↗</a><a class="btn sm" target="_blank" href="{% url 'siteadmin:email_preview' %}?kind=code">{% trans "Sign-in code" %} ↗</a><a class="btn sm" target="_blank" href="{% url 'siteadmin:email_preview' %}?kind=message">{% trans "Notification" %} ↗</a></div>
+</div>{% endblock %}

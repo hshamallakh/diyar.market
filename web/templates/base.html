@@ -1,0 +1,101 @@
+{% load i18n static pms %}{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}<!doctype html>
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}" {% if THEME != 'auto' %}data-theme="{{ THEME }}"{% endif %} data-user-theme="{% if user.is_authenticated %}{{ THEME }}{% endif %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}"{% if MOBILE %} class="m"{% endif %} data-skin="{{ SITE_CONF.skin|default:'nile' }}" data-layout="{{ SITE_CONF.layout|default:'top' }}" data-font="{{ SITE_CONF.font|default:'jakarta' }}" data-corners="{{ SITE_CONF.corners|default:'soft' }}" data-size="{{ SITE_CONF.font_size|default:'large' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a78d6">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Diyar">
+<title>{% block title %}{{ APP_NAME }}{% endblock %} · {{ APP_NAME }}</title>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<link rel="stylesheet" href="{% static 'css/theme.css' %}">
+{% if SITE_CONF.skin == 'aqar' %}<link rel="stylesheet" href="{% static 'css/aqar.css' %}">{% endif %}
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+{% block head %}{% endblock %}
+</head>
+<body>
+{% if MOBILE %}
+<header class="top mtop noprint"><div class="wrap">
+  {% if user.is_authenticated %}<a class="brand wordmark" href="{% url 'properties:dashboard' %}" title="{{ APP_NAME }}">{% include "components/wordmark.html" %}</a>{% else %}<a class="brand wordmark" href="{% url 'core:landing' %}?home=1" title="{{ APP_NAME }}">{% include "components/wordmark.html" %}{% if SITE_CONF.show_version or user.is_staff %}<small>v{{ APP_VERSION }}</small>{% endif %}</a>{% endif %}
+  <b class="mtitle clip">{% block mtitle %}{% endblock %}</b>
+  <div class="tools">
+    <form method="post" action="{% url 'accounts:language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn sm" name="language" value="{% if LANG == 'ar' %}en{% else %}ar{% endif %}">{% if LANG == 'ar' %}EN{% else %}ع{% endif %}</button></form>
+    {% if not user.is_authenticated %}<a class="btn sm primary" href="{% url 'account_login' %}">{% trans "Sign in" %}</a>{% endif %}
+    {% if SITE_CONF.skin == 'aqar' %}<button type="button" class="btn sm aq-burger" id="aqBurger" aria-label="{% trans 'Menu' %}">☰</button>{% endif %}
+  </div></div></header>
+{% else %}
+<header class="top noprint">
+  <div class="wrap">
+    <a class="brand wordmark" href="{% url 'core:landing' %}?home=1" title="{{ APP_NAME }}">{% include "components/wordmark.html" %}{% if SITE_CONF.show_version or user.is_staff %}<small>v{{ APP_VERSION }}</small>{% endif %}</a>
+    {% if not user.is_authenticated %}<nav class="nav"><a href="{% url 'listings:browse' %}">{% trans "For sale" %}</a><a href="{% url 'guide:index' %}">{% trans "Developers guide" %}</a><a href="{% url 'legal:index' %}">{% trans "Solicitors" %}</a></nav>{% endif %}
+    {% if user.is_authenticated %}
+    <nav class="nav">{% for k in SITE_CONF.nav %}{% include "components/navlink.html" with k=k %}{% endfor %}
+      {% if user.is_staff %}{% url 'siteadmin:overview' as u5 %}<a href="{{ u5 }}" class="navadmin {% if u5 in request.path %}on{% endif %}">⚙ {% trans "Admin" %}</a>{% endif %}
+    </nav>
+    {% endif %}
+    <div class="tools">
+      {% if user.is_authenticated and FX %}
+      <form method="post" action="{% url 'accounts:currency' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="currency" data-autosubmit aria-label="{% trans 'Display currency' %}">{% for c,l in CURRENCIES %}<option value="{{ c }}" {% if user.currency == c %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form>
+      {% endif %}
+      <form method="post" action="{% url 'accounts:language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn sm" name="language" value="{% if LANG == 'ar' %}en{% else %}ar{% endif %}" title="English / العربية">{% if LANG == 'ar' %}EN{% else %}ع{% endif %}</button></form>
+      <button class="btn sm" id="themeBtn" type="button" data-url="{% url 'accounts:theme' %}" title="{% trans 'Light / dark theme' %}">🌓</button>
+      {% if user.is_authenticated %}
+        <a class="btn sm" href="{% url 'feedback:index' %}?page={{ request.path|urlencode }}" title="{% trans 'Feedback & ideas' %}">💬</a>
+        <a class="btn sm" href="{% url 'accounts:profile' %}" title="{% trans 'Your profile' %}">👤 <span class="clip pname" style="max-width:110px">{{ user.display_name }}</span></a>
+        <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="btn sm signout" title="{% trans 'Sign out' %}">{% icon "logout" %}<span>{% trans "Sign out" %}</span></button></form>
+      {% else %}
+        <a class="btn sm" href="{% url 'account_login' %}">{% trans "Sign in" %}</a>
+        <a class="btn sm primary" href="{% url 'account_signup' %}">{% trans "Create free account" %}</a>
+      {% endif %}
+      {% if SITE_CONF.skin == 'aqar' %}<button type="button" class="btn sm aq-burger" id="aqBurger" aria-label="{% trans 'Menu' %}">☰</button>{% endif %}
+    </div>
+  </div>
+</header>
+{% endif %}
+{% if SITE_CONF.skin == 'aqar' %}<div class="aq-mm noprint" id="aqMM"><button type="button" class="btn sm" id="aqMMClose" aria-label="{% trans 'Close' %}">✕</button>
+  <a href="{% url 'core:landing' %}?home=1">{% trans "Home" %}</a>{% if user.is_authenticated %}{% for k in SITE_CONF.nav %}{% include "components/navlink.html" with k=k plain=1 %}{% endfor %}{% endif %}
+  <a href="{% url 'listings:browse' %}">{% trans "For sale" %}</a><a href="{% url 'listings:map' %}">{% trans "Map of homes" %}</a><a href="{% url 'wanted:board' %}">{% trans "Buyers looking" %}</a><a href="{% url 'listings:directory' %}">{% trans "Brokers & companies" %}</a><a href="{% url 'guide:index' %}">{% trans "Developers guide" %}</a><a href="{% url 'legal:index' %}">{% trans "Solicitors" %}</a>
+  {% if user.is_authenticated %}<a href="{% url 'accounts:profile' %}">{% trans "Your profile" %}</a>{% if user.is_staff %}<a href="{% url 'siteadmin:overview' %}">⚙ {% trans "Admin" %}</a>{% endif %}<form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="btn signout">{% icon "logout" %}<span>{% trans "Sign out" %}</span></button></form>{% else %}<a href="{% url 'account_login' %}">{% trans "Sign in" %}</a><a href="{% url 'account_signup' %}">{% trans "Create a free account" %}</a>{% endif %}
+</div>{% endif %}
+{% if SITE_CONF.site_paused and user.is_staff %}<div class="pausebar noprint">⏸ {% trans "The website is paused — only admins can use it." %} <a href="{% url 'siteadmin:overview' %}">{% trans "Resume" %}</a></div>{% endif %}
+<main class="wrap">
+  {% if messages %}<div class="msgs">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% block main %}{% endblock %}
+</main>
+<footer class="site noprint" style="--art:url('{% region_art 'footer' %}')">
+  <div class="fart" aria-hidden="true"></div>
+  <div class="wrap fgrid">
+    <div class="fbrand"><a class="brand wordmark light" href="{% url 'core:landing' %}?home=1">{% include "components/wordmark.html" %}</a>
+      <p>{% trans "Manage, maintain and sell your property in Egypt — from wherever you live." %}</p>
+      <div class="row fchips">
+        <form method="post" action="{% url 'accounts:language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn sm" name="language" value="{% if LANG == 'ar' %}en{% else %}ar{% endif %}">🌐 {% if LANG == 'ar' %}English{% else %}العربية{% endif %}</button></form>
+        {% if MOBILE %}<a class="btn sm" href="{% url 'core:set_view' 'd' %}?next={{ request.get_full_path|urlencode }}">🖥 {% trans "Full site" %}</a>{% else %}<a class="btn sm" href="{% url 'core:set_view' 'm' %}?next={{ request.get_full_path|urlencode }}">📱 {% trans "Phone view" %}</a>{% endif %}
+      </div></div>
+    <div><h4>{% trans "Explore" %}</h4><a href="{% url 'listings:browse' %}">{% trans "Homes for sale" %}</a><a href="{% url 'listings:browse' %}?deals=1">{% trans "Discounted homes" %}</a><a href="{% url 'listings:map' %}">{% trans "Map of homes" %}</a><a href="{% url 'wanted:board' %}">{% trans "Buyers looking" %}</a><a href="{% url 'wanted:new' %}?kind=valuation">{% trans "Value my home" %}</a><a href="{% url 'listings:directory' %}">{% trans "Brokers & companies" %}</a><a href="{% url 'guide:index' %}">{% trans "Developers guide" %}</a><a href="{% url 'legal:index' %}">{% trans "Approved solicitors" %}</a></div>
+    <div><h4>{% trans "Your account" %}</h4>{% if user.is_authenticated %}<a href="{% url 'properties:dashboard' %}">{% trans "Dashboard" %}</a><a href="{% url 'properties:schedule' %}">{% trans "Payments" %}</a><a href="{% url 'accounts:profile' %}">{% trans "Profile & security" %}</a><a href="{% url 'feedback:index' %}?page={{ request.path|urlencode }}">{% trans "Feedback & ideas" %}</a>{% else %}<a href="{% url 'account_signup' %}">{% trans "Create a free account" %}</a><a href="{% url 'account_login' %}">{% trans "Sign in" %}</a><a href="{% url 'account_reset_password' %}">{% trans "Forgot password" %}</a>{% endif %}</div>
+    <div><h4>{% trans "Contact" %}</h4>{% if SITE_CONF.support_email %}<a href="mailto:{{ SITE_CONF.support_email }}">✉ {{ SITE_CONF.support_email }}</a>{% endif %}{% if user.is_authenticated %}<a href="{% url 'feedback:index' %}">💬 {% trans "Send us a message" %}</a>{% else %}<a href="{% url 'account_login' %}">💬 {% trans "Sign in to message us" %}</a>{% endif %}
+      {% if HOME_RATE %}<p class="num frate">{{ HOME_RATE.sym }}1 = E£{{ HOME_RATE.rate|floatformat:2 }}<br><small>{{ HOME_RATE.date|date:"j M Y" }}</small></p>{% endif %}</div>
+  </div>
+  <div class="wrap fbottom"><span>© {% now "Y" %} {{ APP_NAME }}{% if SITE_CONF.show_version or user.is_staff %} · v{{ APP_VERSION }}{% endif %} · <a href="{% url 'core:credits' %}" style="color:inherit">{% trans "Photo credits" %}</a> · <a href="{% url 'core:privacy' %}" style="color:inherit">{% trans "Privacy" %}</a>{% if SITE_CONF.app_play_url and not request.in_app %} · <a href="{{ SITE_CONF.app_play_url }}" style="color:inherit" rel="noopener">{% trans "Android app" %}</a>{% endif %}</span><span class="sp"></span><span>{% trans "Prices and dates in listings are set by owners and developers and may change. Not legal or financial advice." %}</span></div>
+</footer>
+{% if MOBILE and user.is_authenticated %}
+{% url 'properties:dashboard' as m1 %}{% url 'properties:schedule' as m2 %}{% url 'listings:browse' as m4 %}{% url 'core:menu' as m5 %}
+<nav class="bnav noprint">
+  <a href="{{ m1 }}" class="{% if request.path == m1 or '/app/p/' in request.path %}on{% endif %}"><span>🏠</span>{% trans "Home" %}</a>
+  <a href="{{ m2 }}" class="{% if request.path == m2 %}on{% endif %}"><span>💳</span>{% trans "Payments" %}</a>
+  <button type="button" class="plus" data-dialog="addMenu" aria-label="{% trans 'Add' %}"><span>＋</span></button>
+  <a href="{{ m4 }}" class="{% if m4 in request.path %}on{% endif %}"><span>🏷</span>{% trans "For sale" %}</a>
+  <a href="{{ m5 }}" class="{% if request.path == m5 or '/me/' in request.path or '/feedback/' in request.path or '/console/' in request.path %}on{% endif %}"><span>☰</span>{% trans "More" %}</a>
+</nav>
+<dialog class="modal sheet" id="addMenu"><div class="mh"><b style="flex:1">{% trans "Add" %}</b><button type="button" class="btn sm" data-close>✕</button></div><div class="mb stack">
+  <a class="btn primary" style="width:100%" href="{% url 'properties:payment_new' %}">💳 {% trans "Add payment" %}</a>
+  <a class="btn" style="width:100%" href="{% url 'properties:property_new' %}">🏠 {% trans "Add a property" %}</a>
+  <a class="btn" style="width:100%" href="{% url 'feedback:index' %}?page={{ request.path|urlencode }}">💬 {% trans "Send feedback" %}</a></div></dialog>
+{% endif %}
+<script src="{% static 'js/htmx.min.js' %}" defer></script>
+<script src="{% static 'js/app.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

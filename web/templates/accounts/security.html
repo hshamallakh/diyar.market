@@ -1,0 +1,26 @@
+{% extends "accounts/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="stack">
+<div class="card stack"><h2>🔐 {% trans "Authenticator app (strongest)" %}</h2>
+<div class="row"><div style="flex:1;min-width:220px"><div class="small t2">{% trans "Use Google Authenticator or Microsoft Authenticator on your phone. When it is on, it replaces the email or SMS code." %}</div></div>
+{% if mfa_on %}<span class="pill paid">✓ {% trans "On" %}</span><a class="btn" href="{% url 'mfa_index' %}">{% trans "Manage" %}</a>{% else %}<a class="btn primary" href="{% url 'mfa_activate_totp' %}">{% trans "Set up" %}</a>{% endif %}</div>
+{% if not mfa_on %}<ol class="small t2 steps">
+<li>{% trans "Install Google Authenticator or Microsoft Authenticator from the App Store or Google Play." %}</li>
+<li>{% trans "Click Set up. In the app tap + (Google) or + → Other account (Microsoft) and scan the QR code." %}</li>
+<li>{% trans "Type the 6-digit code from the app to finish, then save the recovery codes somewhere safe." %}</li></ol>{% endif %}
+<div class="small"><a href="{% url 'mfa_index' %}">{% trans "Passkeys (Face ID, fingerprint, Windows Hello) and recovery codes" %} →</a></div></div>
+
+<form method="post" class="card stack">{% csrf_token %}<input type="hidden" name="action" value="method">
+<h2>{% trans "Sign-in code" %}</h2>
+<p class="small t2">{% if mfa_on %}{% trans "Your authenticator app is on, so it is used instead of this setting." %}{% else %}{% trans "Used when you sign in with your password." %}{% endif %}</p>
+{% include "components/field.html" with f=form.second_step %}
+{% if not sms_ready %}<p class="small muted">📱 {% trans "SMS codes are not available yet." %}</p>{% endif %}
+<div><button class="btn primary">{% trans "Save" %}</button></div></form>
+
+{% if sms_ready %}<div class="card stack"><h2>📱 {% trans "Mobile number" %}</h2>
+{% if user.phone_is_verified %}<div class="row"><span class="pill paid">✓ {% trans "Verified" %}</span><b class="num">{{ user.phone }}</b></div>{% endif %}
+<form method="post" class="row">{% csrf_token %}<input type="hidden" name="action" value="phone_send">
+<input type="tel" name="phone" value="{{ user.phone }}" placeholder="+44 7…" style="flex:1;min-width:180px"><button class="btn">{% if user.phone_is_verified %}{% trans "Change & verify" %}{% else %}{% trans "Text me a code" %}{% endif %}</button></form>
+{% if code_sent %}<form method="post" class="row">{% csrf_token %}<input type="hidden" name="action" value="phone_check">
+<input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" style="width:160px" required><button class="btn primary">{% trans "Verify" %}</button></form>{% endif %}
+<p class="small muted">{% trans "Include the country code, e.g. +44 for the UK or +20 for Egypt." %}</p></div>{% endif %}
+</div>{% endblock %}

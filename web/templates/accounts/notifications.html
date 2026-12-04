@@ -1,0 +1,10 @@
+{% extends "accounts/_layout.html" %}{% load i18n %}
+{% block panel %}<form method="post" class="card stack">{% csrf_token %}<h2>🔔 {% trans "Reminders" %}</h2>
+<p class="small t2">{% trans "We remind you before payments, maintenance fees, property tax and your own reminders are due. Choose what to be reminded about for each property in its Reminders tab." %}</p>
+{% include "components/field.html" with f=form.reminders_enabled %}
+<div class="form-grid" data-show-if="reminders_enabled=on">
+{% include "components/field.html" with f=form.remind_by_email %}
+{% if sms_ready %}{% include "components/field.html" with f=form.remind_by_sms %}{% else %}<span class="small muted">📱 {% trans "SMS reminders are not available yet." %}</span>{% endif %}
+{% include "components/field.html" with f=form.reminder_days %}{% include "components/field.html" with f=form.overdue_reminders %}</div>
+{% if sms_ready and form.instance.remind_by_sms and not user.phone_is_verified %}<div class="msg warning">{% trans "To get reminders by text, please verify your mobile number in Security first." %} <a href="{% url 'accounts:security' %}">{% trans "Security" %} →</a></div>{% endif %}
+<div><button class="btn primary">{% trans "Save" %}</button></div></form>{% endblock %}

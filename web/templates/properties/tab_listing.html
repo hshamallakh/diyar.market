@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ prop.display_name }}{% endblock %}
+{% block main %}{% include "properties/_header.html" %}
+{% with st=prop.listing_status %}
+<div class="card sell-status st-{{ st }}">
+  <div class="row"><b style="flex:1">🏷 {% trans "Listing status" %}: {{ prop.get_listing_status_display }}{% if st == 'approved' %} · {% if prop.is_listed %}<span class="good">{% trans "visible for sale" %}</span>{% else %}<span class="muted">{% trans "hidden" %}</span>{% endif %}{% endif %}</b>
+  {% if st == 'approved' and prop.is_listed %}<a class="btn sm" href="{% url 'listings:detail' prop.public_id %}" target="_blank">{% trans "View public page" %} ↗</a>{% endif %}</div>
+  {% if prop.listing_note %}<div class="msg warning small" style="margin:8px 0 0">{{ prop.listing_note|linebreaksbr }}</div>{% endif %}
+  <form method="post" class="row" style="margin-top:10px">{% csrf_token %}
+  {% if st == 'approved' %}
+    {% if prop.is_listed %}<button class="btn" name="action" value="hide">🙈 {% trans "Hide from the For sale page" %}</button>{% else %}<button class="btn primary" name="action" value="show">👁 {% trans "Show on the For sale page" %}</button>{% endif %}
+    <button class="btn link" name="action" value="withdraw" data-confirm="{% trans 'Withdraw this listing? You would need approval again.' %}">{% trans "Withdraw listing" %}</button>
+  {% elif st == 'requested' %}<span class="small t2">⏳ {% blocktrans with d=prop.listing_requested_at|date:"j M Y" %}Sent on {{ d }}. We'll email you when it's approved.{% endblocktrans %}</span>
+    <button class="btn link" name="action" value="withdraw">{% trans "Cancel request" %}</button>
+  {% else %}<button class="btn primary" name="action" value="request" {% if not chk.ready %}disabled{% endif %}>📨 {% trans "Request listing" %}</button>
+    {% if not chk.ready %}<span class="small muted">{% blocktrans with d=chk.done t=chk.total %}{{ d }} of {{ t }} steps done{% endblocktrans %}</span>{% endif %}{% endif %}
+  </form>
+</div>
+{% endwith %}
+
+<div class="grid sell-grid" style="margin-top:12px">
+<div class="card"><h2>✅ {% trans "Almost there — before you list" %} <span class="muted small">{{ chk.done }}/{{ chk.total }}</span></h2>
+  <div class="cmpl big {% if chk.score.pct >= chk.need %}hi{% elif chk.score.pct >= 50 %}mid{% endif %}" style="margin:0 0 8px"><span class="cbar"><i style="width:{{ chk.score.pct }}%"></i></span><b class="num">{{ chk.score.pct }}%</b></div>
+  <div class="checklist">{% for r in chk.rows %}<a href="{{ r.url }}" class="ck {% if r.ok %}ok{% endif %}"><span>{% if r.ok %}✓{% else %}○{% endif %}</span>{{ r.label }}{% if not r.ok %}<em>{% trans "Fix" %} ›</em>{% endif %}</a>{% endfor %}</div>
+  {% if chk.score.missing %}<details class="small" style="margin-top:8px"><summary>{% trans "A few things still to add" %}</summary><div class="checklist">{% for r in chk.score.missing %}<a href="{{ r.url }}" class="ck"><span>{% if r.part %}◐{% else %}○{% endif %}</span>{{ r.label }}<small class="muted" style="margin-inline-start:auto">+{{ r.weight }}%</small></a>{% endfor %}</div></details>{% endif %}
+</div>
+<div class="card"><h2>📈 {% trans "What your payments are worth today" %}</h2>
+  <a class="small" href="{% url 'legal:index' %}?property={{ prop.pk }}" style="float:inline-end">⚖ {% trans "Have your contract reviewed" %}</a>
+  <p class="small t2">{% blocktrans with c=v.sym %}The Egyptian pound has lost much of its value. To protect you, each payment is valued in {{ c }} at the rate on the day you paid it, then converted back to E£ at today's rate.{% endblocktrans %}</p>
+  {% include "listings/_valuation.html" %}
+</div></div>
+
+<form method="post" class="card" style="margin-top:12px">{% csrf_token %}<input type="hidden" name="action" value="save">
+<h2>💰 {% trans "Price & listing" %}</h2>
+<div class="grid sell-grid"><div class="stack">
+  <div class="form-grid">{% include "components/field.html" with f=form.listing_title cls="full" %}{% include "components/field.html" with f=form.listing_base %}
+  <div class="field">{% include "components/field.html" with f=form.listing_over %}<span class="help">{% if prop.over_allowed %}✓ {% trans "Allowed by the admin." %}{% else %}{% trans "Needs the admin's permission — we'll review it with your listing request." %}{% endif %}</span></div>
+  {% include "components/field.html" with f=form.discount_type %}{% include "components/field.html" with f=form.discount_value show_if="discount_type=amount|percent" %}
+  {% include "components/field.html" with f=form.listing_description cls="full" %}{% include "components/field.html" with f=form.listing_notes cls="full" %}</div>
+</div>
+<div><div class="small t2" style="margin-bottom:6px">{% trans "Buyers will see:" %}</div>{% include "listings/_price.html" %}</div></div>
+<div class="sect">{% trans "Photos shown on the listing" %}</div>
+{% if photos %}<div class="gal">{% for d in photos %}<label class="ph"><img src="{% url 'properties:file' d.pk %}" alt="" loading="lazy"><span class="sel"><input type="checkbox" name="public_photos" value="{{ d.pk }}" {% if d.public %}checked{% endif %}></span></label>{% endfor %}</div>
+{% else %}<p class="muted small">{% trans "Add photos in the Photos tab first." %}</p>{% endif %}
+<p class="small muted">{% trans "Public: title, price, description, area, unit details and the photos you tick. Private: your payments, documents, contacts and ID." %}</p>
+<div class="row"><button class="btn primary">{% trans "Save" %}</button></div></form>
+{% endblock %}

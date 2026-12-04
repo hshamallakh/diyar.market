@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Add a property" %}{% endblock %}
+{% block main %}<div style="max-width:900px;margin:0 auto"><a class="small" href="{% url 'properties:dashboard' %}">← {% trans "Dashboard" %}</a>
+<h1>{% trans "Add a property" %}</h1><p class="t2">{% trans "Pick the kind of property first — we'll only ask the questions that fit it. You can add the payment plan, contacts and documents next, in your own time." %}</p>
+<form method="post" class="stack">{% csrf_token %}
+{% if form.non_field_errors or uform.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }} {{ uform.non_field_errors|join:" " }}</div>{% endif %}
+<div class="card"><div class="sect" style="margin-top:0">{{ uform.unit_type.label }}</div>
+  <div class="kindgrid">{% for r in uform.unit_type %}<label class="kind">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div></div>
+
+<div class="card"><div class="sect" style="margin-top:0">{% trans "The basics" %}</div><div class="form-grid">
+  {% include "components/field.html" with f=form.name cls="full" %}{% include "components/field.html" with f=form.development %}{% include "components/field.html" with f=form.developer %}
+  {% include "components/field.html" with f=form.contract_value %}{% include "components/field.html" with f=form.contract_date %}
+  {% include "components/field.html" with f=form.construction %}{% include "components/field.html" with f=form.delivery_date %}
+  {% include "components/field.html" with f=form.finishing %}{% include "components/field.html" with f=form.view %}</div></div>
+
+<div class="card"><div class="sect" style="margin-top:0">{% trans "About this unit" %}</div><div class="form-grid">
+  {% with k="u-unit_type=" %}
+  {% include "components/field.html" with f=uform.villa_kind show_if=k|add:show.house %}
+  {% include "components/field.html" with f=uform.plot show_if=k|add:show.house %}
+  {% include "components/field.html" with f=uform.land_area show_if=k|add:show.land %}
+  {% include "components/field.html" with f=uform.building show_if=k|add:show.aptcom %}
+  {% include "components/field.html" with f=uform.floor show_if=k|add:show.aptcom %}
+  {% include "components/field.html" with f=uform.flat show_if=k|add:show.aptcom %}
+  {% include "components/field.html" with f=form.building_floors show_if=k|add:show.aptcom %}
+  {% include "components/field.html" with f=form.lifts show_if=k|add:show.aptcom %}
+  {% include "components/field.html" with f=uform.size show_if=k|add:show.built %}
+  {% include "components/field.html" with f=uform.bedrooms show_if=k|add:show.rooms %}
+  {% include "components/field.html" with f=uform.bathrooms show_if=k|add:show.built %}
+  {% include "components/field.html" with f=uform.garden_area show_if=k|add:show.outdoor %}
+  {% include "components/field.html" with f=uform.roof_area show_if=k|add:show.roof %}
+  <div class="field full" data-show-if="{{ k }}{{ show.house }}"><label>{{ uform.levels.label|capfirst }}</label><div class="checkgrid">{% for c in uform.levels %}<label class="chk">{{ c.tag }} {{ c.choice_label }}</label>{% endfor %}</div></div>
+  {% include "components/field.html" with f=uform.private_pool show_if=k|add:show.house %}
+  {% endwith %}</div>
+  <p class="small muted" style="margin:8px 0 0">{% trans "More than one unit in this purchase? Add the others on the Units tab afterwards." %}</p></div>
+
+<div class="row"><button class="btn primary">{% trans "Create property" %}</button></div></form></div>{% endblock %}

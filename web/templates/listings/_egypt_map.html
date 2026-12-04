@@ -1,0 +1,26 @@
+{% load i18n static %}{# Interactive map of Egypt: governorates, city zones (districts), and homes for sale. Needs: points, map_id #}
+<div class="emap" data-emap
+     data-lang="{{ LANGUAGE_CODE }}" data-gov="{% url 'listings:zones' 'gov' %}" data-zones="{% url 'listings:zones' 'zone' %}"
+     data-points="emapPts" data-browse="{% url 'listings:browse' %}" data-wanted="{% url 'wanted:new' %}"
+     data-t-homes="{% trans 'homes for sale' %}" data-t-one="{% trans 'home for sale' %}" data-t-none="{% trans 'No homes listed here yet.' %}"
+     data-t-ask="{% trans 'Tell sellers you want one here' %}" data-t-zoom="{% trans 'Zoom in' %}" data-t-view="{% trans 'View' %}"
+     data-t-sat="{% trans 'Satellite' %}" data-t-street="{% trans 'Street map' %}" data-t-gov="{% trans 'Governorates' %}" data-t-zones="{% trans 'City zones' %}"
+     data-t-pins="{% trans 'Homes for sale' %}" data-t-inview="{% trans 'In this view' %}" data-t-featured="{% trans 'Featured' %}">
+  <div class="emap-bar">
+    <b class="small t2">{% trans "Jump to:" %}</b>
+    <button type="button" class="btn sm" data-go="26.8,30.8,6">🇪🇬 {% trans "All Egypt" %}</button>
+    <button type="button" class="btn sm" data-go="30.045,31.33,11">{% trans "Cairo" %}</button>
+    <button type="button" class="btn sm" data-go="30.03,31.47,12">{% trans "New Cairo" %}</button>
+    <button type="button" class="btn sm" data-go="30.02,31.0,11">{% trans "Sheikh Zayed & October" %}</button>
+    <button type="button" class="btn sm" data-go="30.02,31.75,11">{% trans "New Capital" %}</button>
+    <button type="button" class="btn sm" data-go="31.2,29.95,11">{% trans "Alexandria" %}</button>
+    <button type="button" class="btn sm" data-go="30.95,28.85,9">{% trans "North Coast" %}</button>
+    <button type="button" class="btn sm" data-go="29.6,32.35,10">{% trans "Ain Sokhna" %}</button>
+    <button type="button" class="btn sm" data-go="27.2,33.8,10">{% trans "Red Sea" %}</button>
+    <button type="button" class="btn sm" data-go="27.95,34.35,10">{% trans "Sharm El Sheikh" %}</button>
+  </div>
+  <div class="emap-body"><div class="emap-map"></div>
+    <aside class="emap-side"><div class="emap-info small t2">{% trans "Hover over a governorate or a city zone. Click to zoom in and see the homes there." %}</div><div class="emap-list"></div></aside></div>
+  <p class="small muted" style="margin:6px 0 0">{% trans "Zones are the official districts (aqsam / marakiz); new cities may sit inside a larger district. Boundaries courtesy of geoBoundaries.org (OCHA, CAPMAS)." %}</p>
+</div>
+{{ points|json_script:"emapPts" }}

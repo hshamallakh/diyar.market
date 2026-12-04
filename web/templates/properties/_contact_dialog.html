@@ -1,0 +1,7 @@
+{% load i18n %}<dialog class="modal" id="ct{{ c.pk }}"><div class="mh"><b style="flex:1">👤 {{ c.name }}</b><button type="button" class="btn sm" data-close>✕</button></div><div class="mb stack">
+  {% if c.job or c.company %}<div class="t2">{{ c.job }}{% if c.job and c.company %} · {% endif %}{{ c.company }}</div>{% endif %}
+  {% for ph in c.phone_list %}<div class="row"><b class="num" style="flex:1">{{ ph }}</b><a class="btn sm" href="tel:{{ ph|cut:' '|cut:'-' }}">📞 {% trans "Call" %}</a></div>{% endfor %}
+  {% if c.wa %}<div class="row"><span class="num" style="flex:1">WhatsApp</span><a class="btn sm" href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener">💬 {% trans "Open chat" %}</a></div>{% endif %}
+  {% if c.email %}<div class="row"><span style="flex:1" class="clip">{{ c.email }}</span><a class="btn sm" href="mailto:{{ c.email }}">✉ {% trans "Email" %}</a></div>{% endif %}
+  {% if c.notes %}<div class="small t2">{{ c.notes }}</div>{% endif %}
+  <a class="small" href="{% url 'properties:tab' c.property_id 'contacts' %}">{% trans "All contacts for this property" %} →</a></div></dialog>

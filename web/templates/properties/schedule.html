@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Payments" %}{% endblock %}
+{% block main %}
+<div class="row"><h1>{% trans "Payment schedule" %}</h1><span class="sp"></span><a class="btn primary" href="{% url 'properties:payment_new' %}">+ {% trans "Add payment" %}</a></div>
+<p class="t2 small" style="margin:2px 0 12px">{% trans "Every cell saves as soon as you change it. Overdue rows are red, payments due within 30 days are orange." %}</p>
+<form class="row card" method="get" style="padding:10px">
+  <select name="prop" style="width:auto" data-autosubmit><option value="">{% trans "All properties" %}</option>{% for d in devs %}<option value="dev:{{ d }}" {% if f.prop == 'dev:'|add:d %}selected{% endif %}>{{ d }} ({% trans "all" %})</option>{% endfor %}{% for p in props %}<option value="{{ p.pk }}" {% if f.prop == p.pk|stringformat:"d" %}selected{% endif %}>{{ p.display_name }}</option>{% endfor %}</select>
+  <select name="status" style="width:auto" data-autosubmit>{% for v,l in status_choices %}{% endfor %}
+    <option value="">{% trans "All statuses" %}</option><option value="open" {% if f.status == 'open' %}selected{% endif %}>{% trans "Not yet paid" %}</option><option value="overdue" {% if f.status == 'overdue' %}selected{% endif %}>{% trans "Overdue" %}</option><option value="soon" {% if f.status == 'soon' %}selected{% endif %}>{% trans "Due within 30 days" %}</option><option value="paid" {% if f.status == 'paid' %}selected{% endif %}>{% trans "Paid" %}</option></select>
+  <select name="year" style="width:auto" data-autosubmit><option value="">{% trans "All years" %}</option>{% for y in years %}<option {% if f.year == y|stringformat:"d" %}selected{% endif %}>{{ y }}</option>{% endfor %}<option value="none" {% if f.year == 'none' %}selected{% endif %}>{% trans "No due date" %}</option></select>
+  <span class="sp"></span><input type="search" name="q" value="{{ f.q }}" placeholder="{% trans 'Search…' %}" style="width:200px"><button class="btn">{% trans "Filter" %}</button>
+</form>
+<form method="post" id="bulkForm" action="{% url 'properties:payments_bulk' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<div class="row" style="margin:10px 0"><button class="btn sm" name="action" value="paid">✓ {% trans "Mark selected paid" %}</button><button class="btn sm" name="action" value="unpaid">{% trans "Mark selected unpaid" %}</button>
+<button class="btn sm danger" name="action" value="delete" data-confirm="{% trans 'Delete the selected payments?' %}">{% trans "Delete selected" %}</button><span class="sp"></span>
+<button class="btn sm" name="action" value="upto" data-confirm="{% trans 'Mark every payment due up to today as paid in full?' %}">✓ {% trans "Mark all paid up to today" %}</button></div></form>
+<div class="card tblwrap" style="padding:6px 10px">
+<table class="tbl cards num">
+<thead><tr><th><input type="checkbox" data-selall=".rowsel"></th><th>{% trans "Due date" %}</th><th>{% trans "Property" %}</th><th class="c">{% trans "Item" %}</th><th class="c">{% trans "E£ due" %}</th><th class="c">{% trans "E£ paid" %}</th><th>{% trans "Date paid" %}</th>{% if home != 'EGP' %}<th class="r">{% blocktrans with c=home|cur_sym %}{{ c }} paid{% endblocktrans %}</th>{% endif %}{% if FX %}<th class="r">{% blocktrans with c=home|cur_sym %}Rate E£/{{ c }}{% endblocktrans %}</th>{% endif %}<th>{% trans "Status" %}</th><th></th></tr></thead>
+<tbody>
+{% for g in groups %}
+<tr class="grp"><td colspan="4">{{ g.key }}</td><td class="r">{{ g.stats.total|egp }}</td><td colspan="6">{% if g.stats.out %}{% trans "Outstanding" %} {{ g.stats.out|egp }}{% if FX %} · {% money_alt g.stats.out %}{% endif %}{% else %}✓ {% trans "All paid" %}{% endif %}</td></tr>
+{% for r in g.rows %}{% include "properties/_schedule_row.html" %}{% endfor %}
+{% empty %}<tr><td colspan="11" class="muted" style="padding:30px;text-align:center">{% trans "No payments match these filters." %}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="small muted">{{ stats.total|egp }} {% trans "due" %} · {{ stats.paid|egp }} {% trans "paid" %} · {{ stats.out|egp }} {% trans "outstanding" %}</p>
+{% endblock %}

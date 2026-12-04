@@ -1,0 +1,82 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ p.listing_title|default:p.display_name }}{% endblock %}
+{% block main %}{% with us=p.unit_summary %}
+<a href="{% url 'listings:browse' %}" class="small">← {% trans "All properties for sale" %}</a>
+<div class="ld-gal n{% if photos|length > 4 %}5{% else %}{{ photos|length }}{% endif %}">{% for d in photos|slice:":5" %}<a href="{% url 'listings:photo' d.pk %}" target="_blank" title="{{ d.caption }}"><img src="{% url 'listings:photo' d.pk %}" alt="{{ d.caption }}" loading="lazy">{% if d.stock %}<span class="illus-tag">{{ d.credit_line }}</span>{% endif %}{% if d.caption %}<em>{{ d.caption }}</em>{% endif %}</a>{% empty %}<span style="background-image:url('{% region_art p.art_slot %}');position:relative"><span class="illus">{% trans "Illustrative photo — the owner has not added photos yet" %}</span></span>{% endfor %}</div>
+<div class="ld-head"><div><span class="aq-kicker">{% if p.city %}{{ p.city }} · {% endif %}{{ p.region|region_short }}</span><h1>{{ p.listing_title|default:p.display_name }}</h1>
+    <div class="t2">📍 {{ p.address|default:p.development }} · <span class="num" title="{% trans 'Reference' %}">{{ p.ref }}</span> · ✓ {% trans "Seller verified" %}</div></div>
+  <div class="ld-share">
+    <form method="post" action="{% url 'listings:favourite' p.public_id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn sm {% if saved %}primary{% endif %}" title="{% trans 'Save this home' %}">{% if saved %}♥ {% trans "Saved" %}{% else %}♡ {% trans "Save" %}{% endif %}</button></form>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text={{ p.listing_title|default:p.display_name|urlencode }}%20{{ share_url|urlencode }}" title="WhatsApp">WhatsApp</a>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://t.me/share/url?url={{ share_url|urlencode }}" title="Telegram">Telegram</a>
+    <a class="btn sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}" title="Facebook">Facebook</a>
+    <a class="btn sm" href="mailto:?subject={{ p.listing_title|default:p.display_name|urlencode }}&body={{ share_url|urlencode }}" title="{% trans 'Email' %}">✉</a>
+    <form method="post" action="{% url 'listings:compare_toggle' p.public_id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn sm {% if in_compare %}primary{% endif %}">⚖ {% if in_compare %}{% trans "Comparing" %}{% else %}{% trans "Compare" %}{% endif %}</button></form>
+    <button type="button" class="btn sm" data-copy="{{ share_url }}" data-done="✓ {% trans 'Copied' %}">🔗 {% trans "Copy link" %}</button></div></div>
+<div class="ld-grid">
+  <div><span>🏠</span><small>{% trans "Type" %}</small><b>{{ us.types|default:"—" }}</b></div>
+  <div><span>📐</span><small>{% trans "Size" %}</small><b>{% if facts.size %}{{ facts.size|floatformat:0 }} m²{% else %}—{% endif %}</b></div>
+  <div><span>🛏</span><small>{% trans "Bedrooms" %}</small><b>{{ us.beds|default:"—" }}</b></div>
+  <div><span>🚿</span><small>{% trans "Bathrooms" %}</small><b>{{ facts.baths|default:"—" }}</b></div>
+  {% if facts.floor %}<div><span>🏢</span><small>{% trans "Floor" %}</small><b>{{ facts.floor }}{% if p.building_floors %} / {{ p.building_floors }}{% endif %}</b></div>{% endif %}
+  {% if p.lifts is not None %}<div><span>🛗</span><small>{% trans "Lifts" %}</small><b>{{ p.lifts }}</b></div>{% endif %}
+  {% if facts.garden_area %}<div><span>🌳</span><small>{% trans "Garden" %}</small><b>{{ facts.garden_area|floatformat:0 }} m²</b></div>{% endif %}
+  {% if facts.roof_area %}<div><span>☀️</span><small>{% trans "Roof / terrace" %}</small><b>{{ facts.roof_area|floatformat:0 }} m²</b></div>{% endif %}
+  {% if p.finishing %}<div><span>🎨</span><small>{% trans "Finishing" %}</small><b>{{ p.finishing|tr }}</b></div>{% endif %}
+  {% if p.view %}<div><span>🌅</span><small>{% trans "View" %}</small><b>{{ p.get_view_display }}</b></div>{% endif %}
+  {% if p.construction %}<div><span>{% if p.construction == 'Completed' %}🔑{% else %}🏗{% endif %}</span><small>{% trans "Handover" %}</small><b>{% if p.construction == 'Completed' %}{% trans "Ready to move in" %}{% elif p.delivery_note %}{{ p.delivery_note }}{% elif p.delivery_date %}{{ p.delivery_date|date:"M Y" }}{% else %}{% trans "Under construction" %}{% endif %}</b></div>{% endif %}
+  {% if p.contract_date %}<div><span>📝</span><small>{% trans "Contract year" %}</small><b>{{ p.contract_date|date:"Y" }}</b></div>{% endif %}
+  {% if facts.per_m2 %}<div><span>🧮</span><small>{% trans "Contract price per m²" %}</small><b class="num">{{ facts.per_m2|egp }}</b></div>{% endif %}
+  {% if p.parking %}<div><span>🅿</span><small>{% trans "Parking spaces" %}</small><b>{{ p.parking }}</b></div>{% endif %}
+</div>
+<div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+  <div class="stack">
+    {% if photos|length > 1 %}<button type="button" class="btn sm" data-dialog="allPhotos">{% icon "camera" %} {% blocktrans with n=photos|length %}See all {{ n }} photos{% endblocktrans %}</button>
+    <dialog class="modal" id="allPhotos" style="width:min(1100px,96vw)"><div class="mh"><b style="flex:1">{{ p.listing_title|default:p.display_name }}</b><button type="button" class="btn sm" data-close>✕</button></div>
+      <div class="mb lb-grid">{% for d in photos %}<figure><img src="{% url 'listings:photo' d.pk %}" alt="{{ d.caption }}" loading="lazy">{% if d.caption or d.stock %}<figcaption>{{ d.caption }}{% if d.stock %}{% if d.caption %} · {% endif %}<i>{{ d.credit_line }}</i>{% endif %}</figcaption>{% endif %}</figure>{% endfor %}</div></dialog>{% endif %}
+    {% if photos|length > 5 %}<div class="gal">{% for d in photos|slice:"5:" %}<a class="ph" href="{% url 'listings:photo' d.pk %}" target="_blank" style="position:relative"><img src="{% url 'listings:photo' d.pk %}" alt="" loading="lazy">{% if d.stock %}<span class="illus-tag">{{ d.credit_line }}</span>{% endif %}</a>{% endfor %}</div>{% endif %}
+    <div class="card"><h3>{% trans "About this property" %}</h3><p style="white-space:pre-wrap;margin:0">{{ p.listing_description|default:_("The owner hasn't written a description yet — feel free to ask them anything.") }}</p></div>
+    {% if p.facilities or p.amenities or p.club == 'Included' %}<div class="card"><h3>{% trans "What you get" %}</h3>
+      <ul class="ticks">{% for f in p.facilities %}<li>{{ f|tr }}</li>{% endfor %}{% if p.club == 'Included' %}<li>{% trans "Club membership" %}{% if p.club_notes %} — {{ p.club_notes }}{% endif %}</li>{% endif %}{% for f in p.amenity_list %}<li>{{ f }}</li>{% endfor %}</ul>
+      {% if p.development %}<div class="small t2" style="margin-top:8px">{% trans "Development" %}: {{ p.development }}{% if p.developer %} · {{ p.developer }}{% endif %}</div>{% endif %}</div>
+    {% elif p.development %}<div class="card"><div class="small t2">{% trans "Development" %}: {{ p.development }}{% if p.developer %} · {{ p.developer }}{% endif %}</div></div>{% endif %}
+    {% if p.year_built or p.furnishing or p.facing or p.street_width or p.utilities %}<div class="card"><h3>{% trans "The building" %}</h3>
+      {% if p.year_built %}<div class="kv"><span>{% trans "Year built" %}</span><b>{{ p.year_built }}{% if p.age %} <span class="muted small">({% blocktrans count n=p.age %}{{ n }} year old{% plural %}{{ n }} years old{% endblocktrans %})</span>{% elif p.age == 0 %} <span class="muted small">({% trans "new" %})</span>{% endif %}</b></div>{% endif %}
+      {% if p.furnishing %}<div class="kv"><span>{% trans "Furniture" %}</span><b>{{ p.get_furnishing_display }}</b></div>{% endif %}
+      {% if p.facing %}<div class="kv"><span>{% trans "Faces" %}</span><b>{{ p.get_facing_display }}</b></div>{% endif %}
+      {% if p.street_width %}<div class="kv"><span>{% trans "Street width" %}</span><b>{{ p.street_width|floatformat:"-1" }} m</b></div>{% endif %}
+      {% if p.utilities %}<div class="kv"><span>{% trans "Connected services" %}</span><b>{% for x in p.utilities %}{{ x|tr }}{% if not forloop.last %} · {% endif %}{% endfor %}</b></div>{% endif %}</div>{% endif %}
+    {% if p.title_type or p.mortgaged or p.disputes or p.legal_notes or p.boundaries %}<div class="card"><h3>{% trans "Papers & legal status" %}</h3>
+      {% if p.title_type %}<div class="kv"><span>{% trans "Ownership papers" %}</span><b>{{ p.get_title_type_display }}</b></div>{% endif %}
+      <div class="kv"><span>{% trans "Mortgage or loan" %}</span><b>{% if p.mortgaged %}⚠ {% trans "Yes" %}{% if p.mortgage_note %} — {{ p.mortgage_note }}{% endif %}{% else %}✓ {% trans "None declared" %}{% endif %}</b></div>
+      <div class="kv"><span>{% trans "Court case or dispute" %}</span><b>{% if p.disputes %}⚠ {% trans "Yes" %}{% else %}✓ {% trans "None declared" %}{% endif %}</b></div>
+      {% if p.legal_notes %}<p class="small" style="margin:8px 0 0;white-space:pre-wrap">{{ p.legal_notes }}</p>{% endif %}
+      {% if p.boundaries %}<div class="sect" style="margin-top:10px">{% trans "Boundaries" %}</div>{% for lbl, val in p.boundaries %}<div class="kv small"><span>{{ lbl }}</span><span>{{ val }}</span></div>{% endfor %}{% endif %}
+      <p class="small muted" style="margin:8px 0 0">{% trans "As declared by the owner. Ask an approved solicitor to check the papers before you pay anything." %}</p></div>{% endif %}
+    {% if p.listing_notes %}<div class="card"><h3>{% trans "Notes from the owner" %}</h3><p style="white-space:pre-wrap;margin:0">{{ p.listing_notes }}</p></div>{% endif %}
+    <div class="card"><h3>{% trans "The payment plan you take over" %}</h3>
+      <div class="kv"><span>{% trans "Still to pay the developer" %}</span><b class="num">{{ v.remaining|egp }}</b></div>
+      {% if facts.installment %}<div class="kv"><span>{% trans "Next installment" %}</span><b class="num">{{ facts.installment|egp }}{% if facts.frequency %} · {% trans facts.frequency %}{% endif %}</b></div>{% endif %}
+      {% if facts.years_left %}<div class="kv"><span>{% trans "Time left on the plan" %}</span><b>{% blocktrans with y=facts.years_left|floatformat:"-1" %}about {{ y }} years{% endblocktrans %}{% if facts.last_due %} <span class="muted small">({% trans "last payment" %} {{ facts.last_due|date:"M Y" }})</span>{% endif %}</b></div>{% endif %}
+      {% if p.developer_price_now %}<div class="kv"><span>{% trans "Same unit from the developer today" %}</span><b class="num">{{ p.developer_price_now|egp }}</b></div><p class="small muted" style="margin:4px 0 0">{% trans "This figure is the owner's own estimate — please check it with the developer." %}</p>{% endif %}
+      {% if not v.remaining %}<p class="small muted" style="margin:6px 0 0">{% trans "Good news: this home is fully paid — nothing left to pay the developer." %}</p>{% endif %}</div>
+    {% if p.map_query %}<div class="card" style="padding:0;overflow:hidden"><iframe src="{% if SITE_CONF.map_provider == 'osm' and p.latitude is not None %}https://www.openstreetmap.org/export/embed.html?bbox={{ p.osm_bbox }}&layer=mapnik&marker={{ p.latitude }}%2C{{ p.longitude }}{% else %}https://maps.google.com/maps?q={{ p.map_query|urlencode }}&z=15&t=k&output=embed{% endif %}" style="width:100%;height:320px;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>{% endif %}
+  </div>
+  <div class="stack">
+    <div class="card"><h3>{% trans "Price" %}{% if p.negotiable %} <span class="chip opt" style="text-transform:none">↓ {% trans "Open to offers" %}</span>{% endif %}</h3>{% include "listings/_price.html" %}
+      <p class="small muted" style="margin:8px 0 0">{% trans "Paid to the owner. The buyer then continues the remaining installments with the developer." %} ✓ {% trans "Seller verified" %}</p>
+      <a class="btn" style="width:100%;margin-top:10px" href="{% url 'legal:index' %}?listing={{ p.public_id }}">⚖ {% trans "Choose a solicitor to check this property" %}</a></div>
+    <div class="card"><h3>{% trans "Talk to the owner" %}</h3>
+      <p class="small t2" style="margin:0 0 8px">{% trans "Chat here on the site. Messages and offers are time-stamped and kept as a record you can both print." %}</p>
+      {% if user.is_authenticated %}{% if user.pk != p.owner_id %}<a class="btn primary" style="width:100%" href="{% url 'deals:start' p.public_id %}">💬 {% trans "Message the owner" %}</a>{% else %}<a class="btn" style="width:100%" href="{% url 'deals:inbox' %}">💬 {% trans "See buyers' messages" %}</a>{% endif %}
+      {% else %}<a class="btn primary" style="width:100%" href="{% url 'account_login' %}?next={% url 'deals:start' p.public_id %}">💬 {% trans "Sign in to message the owner" %}</a>{% endif %}</div>
+    <div class="card"><h3>{% trans "Or send a quick email" %}</h3>
+      {% if p.owner.show_phone_on_listings and p.owner.phone %}<p>📞 <a href="tel:{{ p.owner.phone }}">{{ p.owner.phone }}</a>{% if p.owner.whatsapp %} · <a href="https://wa.me/{{ p.owner.whatsapp|cut:'+'|cut:' ' }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</p>{% endif %}
+      <form method="post" class="stack">{% csrf_token %}{{ form.website }}
+        {% for f in form %}{% if f.name != 'website' %}{% include "components/field.html" with f=f %}{% endif %}{% endfor %}
+        <button class="btn primary">{% trans "Send message" %}</button></form>
+      <p class="small muted">{% trans "We'll email your message straight to the owner. The sale itself is between the two of you." %}</p></div>
+  </div>
+</div>{% if similar %}<h2 style="margin-top:26px">{% trans "More homes nearby" %}</h2><div class="props" style="margin-top:10px">{% for p in similar %}{% include "listings/_card.html" with compare=None %}{% endfor %}</div>{% endif %}
+{% endwith %}
+{% endblock %}

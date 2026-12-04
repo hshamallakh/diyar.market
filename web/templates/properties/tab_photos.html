@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n pms static %}
+{% block title %}{{ prop.display_name }}{% endblock %}
+{% block main %}{% include "properties/_header.html" %}
+<form method="post" enctype="multipart/form-data" class="card row">{% csrf_token %}<input type="file" name="photos" accept="image/*" multiple style="flex:1"><button class="btn primary">＋ {% trans "Add photos" %}</button>
+  {% if pexels_on %}<button type="button" class="btn" data-dialog="pxDlg">{% icon "camera" %} {% trans "Find photos on Pexels" %}</button>{% endif %}</form>
+{% if pexels_on %}<dialog class="modal" id="pxDlg" style="width:min(1100px,96vw)"><div class="mh"><b style="flex:1">{% icon "camera" %} {% trans "Free photos from Pexels" %}</b><button type="button" class="btn sm" data-close>✕</button></div>
+<div class="mb stack" id="px" data-url="{% url 'properties:pexels_search' prop.pk %}" data-none="{% trans 'No photos found — try other words.' %}" data-err="{% trans 'Could not get photos from Pexels:' %}" data-loading="{% trans 'Searching…' %}">
+  <form class="row" id="pxSearch"><input type="search" id="pxQ" value="{{ pexels_q }}" placeholder="{% trans 'e.g. modern kitchen, villa pool, sea view balcony' %}" style="flex:1"><button class="btn">{% trans "Search" %}</button></form>
+  <div class="row small" style="gap:6px">{% for s in pexels_ideas %}<button type="button" class="btn sm" data-pxq="{{ s }}">{{ s }}</button>{% endfor %}</div>
+  <p class="small t2" style="margin:0">{% trans "Use these when you don't have your own photos yet. On your listing and brochure they are always marked “Illustrative photo” with the photographer's name, so buyers know they are not of this exact home." %}</p>
+  <p class="small muted" id="pxMsg" role="status"></p>
+  <form method="post" id="pxForm">{% csrf_token %}<input type="hidden" name="action" value="pexels">
+    <div class="pxgrid" id="pxGrid"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm" id="pxMore" hidden>{% trans "More photos" %}</button><span class="sp"></span>
+      <span class="small muted" id="pxCount" data-tpl="{% trans '%s selected (up to 12)' %}"></span>
+      <button class="btn primary" id="pxAdd" disabled>＋ {% trans "Add selected photos" %}</button></div></form>
+  <p class="small muted" style="margin:0"><a href="https://www.pexels.com" target="_blank" rel="noopener">{% trans "Photos provided by Pexels" %}</a></p>
+</div></dialog>{% endif %}
+<form method="post" class="card" style="margin-top:12px">{% csrf_token %}
+<div class="row" style="margin-bottom:10px"><label class="chk"><input type="checkbox" data-selall=".phsel"> {% trans "Select all" %}</label><span class="sp"></span><span class="small muted">{{ photos|length }} {% trans "photos" %}</span>
+<button class="btn sm primary" name="action" value="captions">💾 {% trans "Save descriptions" %}</button>
+<button class="btn sm danger" name="action" value="delete" data-confirm="{% trans 'Delete the selected photos?' %}">🗑 {% trans "Delete selected" %}</button></div>
+<p class="small t2" style="margin:0 0 10px">{% trans "Pick the ★ main picture — it is the one shown on your dashboard, the property page and the listing. Add a short description under each photo so people know what they are looking at." %}</p>
+<datalist id="capIdeas">{% for c in cap_ideas %}<option value="{{ c }}">{% endfor %}</datalist>
+<div class="gal capgal">{% for d in photos %}<div class="ph"><a href="{% url 'properties:file' d.pk %}" target="_blank"><img src="{% url 'properties:file' d.pk %}" alt="{{ d.caption }}" loading="lazy"></a><label class="sel"><input type="checkbox" class="phsel" name="ids" value="{{ d.pk }}"></label>{% if d.is_cover %}<span class="cover-on">★ {% trans "Main picture" %}</span>{% else %}<button class="cover-set" name="cover" value="{{ d.pk }}" title="{% trans 'Use as the main picture of this property' %}">☆ {% trans "Set as main" %}</button>{% endif %}
+  {% if d.stock %}<span class="stock-tag" title="{{ d.credit_line }}">Pexels · {{ d.credit }}</span>{% endif %}
+  <input class="cap" type="text" name="cap{{ d.pk }}" value="{{ d.caption }}" maxlength="120" list="capIdeas" placeholder="{% trans 'What does this photo show?' %}" aria-label="{% trans 'Photo description' %}"></div>
+{% empty %}<p class="muted">{% trans "No photos yet — add a few and your property will look much better." %}</p>{% endfor %}</div></form>
+{% endblock %}
+{% block scripts %}{% if pexels_on %}<script src="{% static 'js/pexels_pick.js' %}"></script>{% endif %}{% endblock %}

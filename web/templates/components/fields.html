@@ -1,0 +1,2 @@
+{% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+<div class="form-grid">{% for f in form %}{% include "components/field.html" with f=f cls="" %}{% endfor %}</div>

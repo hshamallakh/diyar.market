@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{{ prop.display_name }}{% endblock %}{% block mtitle %}{{ prop.name }}{% endblock %}
+{% block main %}
+<a class="m-back" href="{% url 'properties:dashboard' %}">‹ {% trans "My properties" %}</a>
+{% with gal=prop.photos_sorted %}{% if photo %}<button type="button" class="m-hero" data-gallery-open="propGal" style="background-image:url('{% url 'properties:file' photo.pk %}')" aria-label="{% trans 'Open the photos' %}">{% if gal|length > 1 %}<span class="ph-gal" style="position:absolute;bottom:10px;inset-inline-end:10px">{% icon "camera" %} {{ gal|length }}</span>{% endif %}</button>
+{% include "components/gallery.html" with gid="propGal" title=prop.display_name photos=gal %}{% endif %}{% endwith %}
+<div class="m-title"><span class="dot c{{ prop.color }}"></span><div><h1>{{ prop.name }}</h1>{% if prop.development %}<div class="muted">{{ prop.development }}</div>{% endif %}</div></div>
+
+<div class="card m-sum">
+  <div class="m-big"><span>{% trans "Still to pay" %}</span><b class="num">{% money s.out %}</b></div>
+  <div class="bar"><span class="c{{ prop.color }}" style="width:{{ s.pct }}%"></span></div>
+  <div class="m-row"><span>{% blocktrans with p=s.pct %}{{ p }}% paid{% endblocktrans %}</span><span class="num muted">{% money s.paid True %} / {% money s.total True %}</span></div>
+  {% if overdue %}<a class="m-warn" href="{% url 'properties:schedule' %}?prop={{ prop.pk }}&status=overdue">⚠ {% blocktrans count n=overdue|length %}{{ n }} overdue payment{% plural %}{{ n }} overdue payments{% endblocktrans %} ›</a>{% endif %}
+  {% if next %}<div class="m-row m-next"><span>{% trans "Next payment" %}</span><span class="num"><b>{{ next.due_date|date:"j M Y" }}</b> · {% money next.remaining True %}</span></div>{% endif %}
+</div>
+
+{% if c %}<div class="card m-contact"><button type="button" class="nm" data-dialog="ct{{ c.pk }}"><span class="avatar sm">{{ c.name|slice:":1"|upper }}</span><span><b class="clip" style="display:block">{{ c.name }}</b><small class="muted">{{ c.job|default:_("Contact") }}</small></span></button>
+  {% if c.tel %}<a class="qa tel big" href="tel:{{ c.tel }}" aria-label="{% trans 'Call' %}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>{% endif %}
+  {% if c.wa %}<a class="qa wa big" href="https://wa.me/{{ c.wa }}" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>{% endif %}
+  {% include "properties/_contact_dialog.html" %}</div>{% endif %}
+
+<div class="m-facts">
+  {% if us.types %}<span>🏠 {{ us.types }}</span>{% endif %}{% if us.beds %}<span>🛏 {{ us.beds }}</span>{% endif %}{% if us.size %}<span>📐 {{ us.size|floatformat:0 }} m²</span>{% endif %}
+  {% if prop.construction == 'Completed' %}<span>✓ {% trans "Completed" %}</span>{% elif prop.construction %}<span>🏗 {{ prop.delivery_note|default:prop.delivery_date|date:"M Y"|default:prop.delivery_note }}</span>{% endif %}
+</div>
+
+<div class="m-grid">
+  {% url 'properties:schedule' as sch %}
+  <a href="{{ sch }}?prop={{ prop.pk }}&status=all"><span>💳</span>{% trans "Payments" %}<small>{{ counts.pays }}</small></a>
+  <a href="{% url 'properties:tab' prop.pk 'documents' %}"><span>📄</span>{% trans "Documents" %}<small>{{ counts.docs }}</small></a>
+  <a href="{% url 'properties:tab' prop.pk 'photos' %}"><span>{% icon "camera" %}</span>{% trans "Photos" %}<small>{{ counts.photos }}</small></a>
+  <a href="{% url 'properties:tab' prop.pk 'location' %}"><span>📍</span>{% trans "Map & nearby" %}</a>
+  <a href="{% url 'properties:tab' prop.pk 'contacts' %}"><span>👥</span>{% trans "Contacts" %}<small>{{ counts.contacts }}</small></a>
+  <a href="{% url 'properties:tab' prop.pk 'reminders' %}"><span>🔔</span>{% trans "Reminders" %}</a>
+  <a href="{% url 'properties:tab' prop.pk 'tax' %}"><span>🏛</span>{% trans "Property tax" %}<small>{% if tax.annual %}{% money tax.annual True %}{% endif %}</small></a>
+  <a href="{% url 'properties:tab' prop.pk 'plan' %}"><span>📋</span>{% trans "Payment plan" %}</a>
+</div>
+<a class="card m-cmpl" href="{% url 'properties:tab' prop.pk 'overview' %}?edit=1#completion"><span>{% trans "Details complete" %}</span><span class="cmpl big {% if completion.pct >= 80 %}hi{% elif completion.pct >= 50 %}mid{% endif %}" style="flex:1"><span class="cbar"><i style="width:{{ completion.pct }}%"></i></span></span><b class="num">{{ completion.pct }}%</b></a>
+<details class="m-more"><summary>{% trans "More" %}</summary><div class="mlist card">
+  <a href="{% url 'properties:tab' prop.pk 'overview' %}?edit=1">✏ {% trans "Edit details" %}</a>
+  <a href="{% url 'properties:tab' prop.pk 'units' %}">🚪 {% trans "Units" %}</a>
+  <a href="{% url 'properties:tab' prop.pk 'purchase' %}">🧾 {% trans "Purchase" %}</a>
+  <a href="{% url 'properties:tab' prop.pk 'listing' %}">🏷 {% trans "Sell / listing" %}</a>
+  <a href="{% url 'properties:booklet' prop.pk %}" target="_blank">📘 {% trans "Sales booklet (PDF)" %}</a>
+  <a href="{% url 'properties:report' %}?ids={{ prop.pk }}" target="_blank">🖨 {% trans "Payment statement" %}</a>
+</div></details>
+{% endblock %}

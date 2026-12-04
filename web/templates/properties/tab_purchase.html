@@ -1,0 +1,25 @@
+{% extends "properties/_tabform.html" %}{% load i18n pms %}
+{% block form %}
+<div class="sect">{% trans "Current ownership" %}</div>
+<div class="form-grid">{% include "components/field.html" with f=form.owner_name %}{% include "components/field.html" with f=form.owner_status %}{% include "components/field.html" with f=form.owner_notes cls="full" %}</div>
+<div class="sect">{% trans "Purchase" %}</div>
+<div class="form-grid">{% include "components/field.html" with f=form.purchase_type %}<div></div>
+{% include "components/field.html" with f=form.original_price show_if="purchase_type=Resale" %}{% include "components/field.html" with f=form.over_amount show_if="purchase_type=Resale" %}
+{% include "components/field.html" with f=form.buyer_name show_if="purchase_type=Resale" %}{% include "components/field.html" with f=form.buyer_phones show_if="purchase_type=Resale" %}
+{% include "components/field.html" with f=form.buyer_email show_if="purchase_type=Resale" %}{% include "components/field.html" with f=form.buyer_notes show_if="purchase_type=Resale" %}</div>
+<div class="sect">{% trans "Papers & legal status" %}</div>
+<p class="small t2" style="margin:0 0 8px">{% trans "Shown on your listing so buyers know where things stand. Being open about a mortgage or a pending case builds trust — and a solicitor will find it anyway." %}</p>
+<div class="form-grid">{% include "components/field.html" with f=form.title_type %}<div></div>
+{% include "components/field.html" with f=form.mortgaged %}{% include "components/field.html" with f=form.mortgage_note show_if="mortgaged=on" %}
+{% include "components/field.html" with f=form.disputes %}<div></div>
+{% include "components/field.html" with f=form.legal_notes cls="full" %}</div>
+<div class="sect">{% trans "Boundaries (for land, villas and buildings)" %}</div>
+<div class="form-grid">{% include "components/field.html" with f=form.bound_north %}{% include "components/field.html" with f=form.bound_east %}{% include "components/field.html" with f=form.bound_south %}{% include "components/field.html" with f=form.bound_west %}</div>
+<div class="sect">{% trans "Broker" %}</div>
+{% include "components/field.html" with f=form.broker_used %}
+<div class="form-grid" data-show-if="broker_used=on" style="margin-top:10px">{% include "components/field.html" with f=form.broker_name %}{% include "components/field.html" with f=form.broker_company %}
+{% include "components/field.html" with f=form.broker_phones %}{% include "components/field.html" with f=form.broker_email %}
+{% include "components/field.html" with f=form.broker_pct %}{% include "components/field.html" with f=form.broker_amount %}
+<div class="full small t2">{% if prop.broker_commission %}{% trans "Commission" %}: <b>{{ prop.broker_commission|egp }}</b> — {% if prop.broker_base_is_original %}{% trans "calculated on the original property price (without the over)" %}{% else %}{% trans "calculated on the contract value" %}{% endif %}{% endif %}</div>
+{% include "components/field.html" with f=form.broker_notes cls="full" %}</div>
+{% endblock %}

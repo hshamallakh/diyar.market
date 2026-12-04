@@ -1,0 +1,45 @@
+# Mode C — your n8n setup already uses Traefik (as in n8n's official docker-compose).
+# The app joins Traefik's network and Traefik issues the Let's Encrypt certificate.
+#   docker compose -f docker-compose.traefik.yml up -d --build
+name: pms
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: {POSTGRES_DB: "${POSTGRES_DB}", POSTGRES_USER: "${POSTGRES_USER}", POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [internal]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"], interval: 10s, retries: 5}
+  web:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: {MEDIA_ROOT: /data/media, POSTGRES_HOST: db}
+    volumes: [media:/data/media]
+    networks: [internal, proxy]
+    depends_on: {db: {condition: service_healthy}}
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-traefik}
+      - traefik.http.routers.pms.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.pms.entrypoints=websecure
+      - traefik.http.routers.pms.tls=true
+      - traefik.http.routers.pms.tls.certresolver=${TRAEFIK_CERTRESOLVER:-mytlschallenge}
+      - traefik.http.services.pms.loadbalancer.server.port=8000
+  scheduler:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: {MEDIA_ROOT: /data/media, POSTGRES_HOST: db, TZ: Europe/London}
+    command: ["sh", "deploy/scheduler.sh"]
+    volumes: [media:/data/media]
+    networks: [internal]
+    depends_on: [web]
+networks:
+  internal: {}
+  proxy: {external: true, name: "${TRAEFIK_NETWORK:-traefik}"}
+volumes: {pgdata: {}, media: {}}

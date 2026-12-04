@@ -1,0 +1,6 @@
+{% extends "properties/_tabform.html" %}{% load i18n %}
+{% block form %}<div class="form-grid">
+{% for f in form %}{% if f.name in "delivery_date delivery_note" %}{% include "components/field.html" with f=f show_if="construction=Under construction|Completed" %}{% elif f.name == "facilities" or f.name == "utilities" %}<div class="field full"><label>{{ f.label }}</label><div class="checkgrid">{% for c in f %}<label class="chk">{{ c.tag }} {{ c.choice_label }}</label>{% endfor %}</div></div>{% elif f.name == "amenities" %}{% include "components/field.html" with f=f cls="full" %}{% elif f.name == "notes" %}{% include "components/field.html" with f=f cls="full" %}{% else %}{% include "components/field.html" with f=f %}{% endif %}{% endfor %}
+</div>{% endblock %}
+
+{% block after %}{% include "properties/_completion.html" %}{% endblock %}

@@ -1,0 +1,45 @@
+# Mode A — this server's ports 80 and 443 are free: Caddy handles https for pm.wf1.com.
+#   docker compose up -d --build
+name: pms
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"], interval: 10s, retries: 5}
+
+  web:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: {MEDIA_ROOT: /data/media, POSTGRES_HOST: db}
+    volumes: [media:/data/media]
+    depends_on: {db: {condition: service_healthy}}
+
+  scheduler:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: {MEDIA_ROOT: /data/media, POSTGRES_HOST: db, TZ: Europe/London}
+    command: ["sh", "deploy/scheduler.sh"]
+    volumes: [media:/data/media]
+    depends_on: [web]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    # BIND_IP = the address this site answers on (one of your static IPs). Empty = all addresses.
+    ports: ["${BIND_IP:-0.0.0.0}:80:80", "${BIND_IP:-0.0.0.0}:443:443", "${BIND_IP:-0.0.0.0}:443:443/udp"]
+    environment: {DOMAIN: "${DOMAIN}", ACME_EMAIL: "${ACME_EMAIL}"}
+    volumes: [./deploy/Caddyfile:/etc/caddy/Caddyfile:ro, caddy_data:/data, caddy_config:/config]
+    depends_on: [web]
+
+volumes: {pgdata: {}, media: {}, caddy_data: {}, caddy_config: {}}

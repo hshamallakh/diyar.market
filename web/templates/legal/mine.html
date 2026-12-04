@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "My solicitor requests" %}{% endblock %}{% block mtitle %}{% trans "Solicitors" %}{% endblock %}
+{% block main %}
+<div class="row"><h1 style="flex:1">⚖ {% trans "My solicitor requests" %}</h1><a class="btn" href="{% url 'legal:index' %}">+ {% trans "New request" %}</a></div>
+<div class="card">{% for r in rows %}<div class="fb-it">
+  <div class="row"><b style="flex:1">{{ r.get_service_display }}</b><span class="pill {% if r.status == 'done' %}paid{% elif r.status in 'declined cancelled' %}overdue{% elif r.status == 'new' %}tbc{% else %}soon{% endif %}">{{ r.get_status_display }}</span></div>
+  <div class="small muted">{{ r.solicitor.name }}{% if r.property %} · {{ r.property.display_name }}{% elif r.listing %} · 🏷 {{ r.listing.listing_title|default:r.listing.display_name }}{% endif %} · {{ r.created|date:"j M Y" }}</div>
+  {% if r.quote %}<div class="small">💷 {% trans "Fee quoted" %}: <b>{{ r.quote }}</b></div>{% endif %}
+  {% if r.solicitor_note %}<div class="fb-reply">{{ r.solicitor_note|linebreaksbr }}</div>{% endif %}
+  <div class="row" style="margin-top:6px">{% if r.report %}<a class="btn sm" href="{% url 'legal:report' r.pk %}">📄 {% trans "Download report" %}</a>{% endif %}
+  {% if r.status == 'done' and r.solicitor_id not in reviewed %}<a class="btn sm primary" href="{% url 'legal:detail' r.solicitor_id %}">★ {% trans "Write a review" %}</a>{% endif %}
+  {% if r.status in 'new accepted' %}<form method="post">{% csrf_token %}<button class="btn sm link" name="id" value="{{ r.pk }}" data-confirm="{% trans 'Cancel this request?' %}">{% trans "Cancel request" %}</button></form>{% endif %}</div></div>
+{% empty %}<p class="muted">{% trans "No requests yet." %}</p>{% endfor %}</div>
+{% endblock %}

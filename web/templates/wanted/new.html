@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Your request" %}{% endblock %}{% block mtitle %}{% trans "Request" %}{% endblock %}
+{% block main %}
+<h1>{% if service %}🤝 {% trans "Ask us for help" %}{% else %}📣 {% trans "Tell sellers what you want" %}{% endif %}</h1>
+<p class="t2 small">{% if service %}{% trans "We'll call you back within one working day. Free, no obligation." %}{% else %}{% trans "Your request goes on the board without your phone or email. Owners with a matching home send it to you under Messages." %}{% endif %}</p>
+<form method="post" class="card" novalidate>{% csrf_token %}
+  <div class="hp" aria-hidden="true">{{ form.website }}</div>
+  {% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="form-grid">{% for f in form %}{% if f.name != "website" %}{% include "components/field.html" with f=f cls="" %}{% endif %}{% endfor %}</div>
+  <button class="btn primary">{% trans "Send" %}</button>
+  {% if not user.is_authenticated %}<p class="small muted">{% trans "Tip: sign in first, so sellers can message you here and you can close the request when you've found a home." %}</p>{% endif %}
+</form>
+{% endblock %}

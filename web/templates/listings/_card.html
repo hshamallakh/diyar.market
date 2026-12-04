@@ -1,0 +1,14 @@
+{% load i18n pms %}{% with cover=p.cover_photo us=p.unit_summary v=p.v %}{% if compare is not None %}<div class="lc-wrap">{% endif %}
+<a class="card listing-card" href="{% url 'listings:detail' p.public_id %}" style="color:inherit;text-decoration:none">
+  {% if cover %}{% if cover.stock %}<div class="lc-img"><img src="{% url 'listings:photo' cover.pk %}" alt="" loading="lazy"><span class="illus">{% trans "Illustrative photo" %}</span></div>{% else %}<img src="{% url 'listings:photo' cover.pk %}" alt="" loading="lazy">{% endif %}{% else %}<div class="noimg art" style="--art:url('{% region_art p.art_slot %}')"><span class="illus">{% trans "Illustrative photo" %}</span></div>{% endif %}
+  {% if p.is_featured %}<span class="ribbon feat">★ {% trans "Featured" %}</span>{% endif %}
+  {% if p.negotiable %}<span class="ribbon alt">↓ {% trans "Open to offers" %}</span>{% endif %}
+  {% if v.discount %}<span class="ribbon">🏷 −{{ v.discount_pct|floatformat:"-1" }}%</span>{% endif %}
+  <div style="margin-top:10px"><b class="clip" style="display:block">{{ p.listing_title|default:p.display_name }}</b>
+  <div class="small muted clip">📍 {% if p.city %}{{ p.city }}{% if p.region %} · {{ p.region|region_short }}{% endif %}{% else %}{{ p.address|default:p.development }}{% endif %}</div>
+  <div class="chips">{% if us.types %}<span class="chip">{{ us.types }}</span>{% endif %}{% if us.beds %}<span class="chip">{{ us.beds }} {% trans "bed" %}</span>{% endif %}{% if us.size %}<span class="chip">{{ us.size|floatformat:0 }} m²</span>{% endif %}{% if p.lifts %}<span class="chip">🛗 {{ p.lifts }}</span>{% endif %}{% if p.construction %}<span class="chip {% if p.construction == 'Completed' %}done{% else %}uc{% endif %}">{{ p.construction|tr }}</span>{% endif %}</div>
+  {% if v %}<div class="row" style="gap:8px;align-items:baseline"><span style="font-size:1.25rem;font-weight:800" class="num">{{ v.sym }}{{ v.price_foreign|floatformat:"0g" }}</span>
+  {% if v.discount %}<s class="small muted num">{{ v.sym }}{{ v.before_foreign|floatformat:"0g" }}</s>{% endif %}<span class="sp"></span>{% if v.gain > 0 %}<span class="badge-fx" title="{% trans 'Inflation-protected price' %}">📈</span>{% endif %}</div>
+  <div class="small muted num">≈ {{ v.price|egp }}{% if v.remaining %} + {{ v.remaining|egp }} {% trans "installments" %}{% endif %}</div>{% endif %}
+  </div>
+</a>{% if compare is not None %}<form method="post" action="{% url 'listings:compare_toggle' p.public_id %}" class="cmp-form">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn sm {% if p.public_id|stringformat:'s' in compare %}primary{% endif %}" title="{% trans 'Compare side by side' %}">{% if p.public_id|stringformat:'s' in compare %}✓ {% trans "Comparing" %}{% else %}⚖ {% trans "Compare" %}{% endif %}</button></form></div>{% endif %}{% endwith %}

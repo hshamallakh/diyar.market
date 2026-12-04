@@ -1,0 +1,18 @@
+{% extends "allauth/layouts/entrance.html" %}{% load i18n allauth account %}
+{% block head_title %}{% trans "Sign In" %}{% endblock head_title %}
+{% block content %}
+<div class="auth-head"><h1>{% trans "Welcome back" %}</h1><p class="t2">{% trans "Good to see you again. Sign in to pick up where you left off." %}</p></div>
+{% if form.non_field_errors %}<div class="msg error">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
+<form method="post" action="{% url 'account_login' %}" class="stack">{% csrf_token %}{{ redirect_field }}
+  <div class="field"><label for="id_login">{% trans "Email" %}</label><input class="inp" type="email" name="login" id="id_login" value="{{ form.login.value|default:'' }}" autocomplete="email" placeholder="you@example.com" required autofocus>{% if form.login.errors %}<div class="err">{{ form.login.errors|join:" " }}</div>{% endif %}</div>
+  <div class="field"><div class="row" style="justify-content:space-between"><label for="id_password">{% trans "Password" %}</label><a class="small" href="{% url 'account_reset_password' %}">{% trans "Forgot password?" %}</a></div>
+    <div class="pw"><input class="inp" type="password" name="password" id="id_password" autocomplete="current-password" required><button type="button" class="pw-eye" aria-label="{% trans 'Show password' %}">👁</button></div>{% if form.password.errors %}<div class="err">{{ form.password.errors|join:" " }}</div>{% endif %}</div>
+  {% if form.remember %}<label class="chk small"><input type="checkbox" name="remember" {% if form.remember.value %}checked{% endif %}> {% trans "Keep me signed in on this device" %}</label>{% endif %}
+  <button class="btn primary wide" type="submit">{% trans "Sign In" %}</button>
+</form>
+{% if LOGIN_BY_CODE_ENABLED or PASSKEY_LOGIN_ENABLED %}<div class="or"><span>{% trans "or" %}</span></div>
+<div class="stack">{% if PASSKEY_LOGIN_ENABLED %}<button type="submit" form="mfa_login" id="passkey_login" class="btn wide">👆 {% trans "Sign in with a passkey" %}</button>{% endif %}
+{% if LOGIN_BY_CODE_ENABLED %}<a class="btn wide" href="{{ request_login_code_url }}">✉ {% trans "Email me a sign-in code" %}</a>{% endif %}</div>{% endif %}
+<p class="auth-foot">{% trans "New here?" %} <a href="{{ signup_url }}"><b>{% trans "Create a free account" %}</b></a></p>
+{% endblock content %}
+{% block extra_body %}{% if PASSKEY_LOGIN_ENABLED %}{% include "mfa/webauthn/snippets/login_script.html" with button_id="passkey_login" %}{% endif %}{% endblock %}

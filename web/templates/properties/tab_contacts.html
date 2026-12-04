@@ -1,0 +1,9 @@
+{% extends "properties/_tabform.html" %}{% load i18n %}
+{% block form %}{{ fs.management_form }}
+<p class="small t2">{% trans "Sales agents, account managers, site engineers, lawyers — add as many as you need." %}</p>
+<div id="contacts">{% for f in fs %}<div class="formset-item">{% for h in f.hidden_fields %}{{ h }}{% endfor %}
+<div class="row"><b>👤 {{ f.instance.name|default:_("Contact") }}</b><span class="sp"></span>{% if f.instance.is_main %}<span class="pill upcoming">★ {% trans "Main" %}</span>{% endif %}{% for p in f.instance.phone_list %}<a class="small" href="tel:{{ p|cut:' '|cut:'-' }}">📞 {{ p }}</a>{% endfor %}{% if f.instance.wa %} <a class="small" target="_blank" rel="noopener" href="https://wa.me/{{ f.instance.wa }}">💬 WhatsApp</a>{% endif %}{% if f.instance.email %}<a class="small" href="mailto:{{ f.instance.email }}">✉</a>{% endif %}{% if f.instance.pk %}<label class="chk small">{{ f.DELETE }} {% trans "Remove" %}</label>{% endif %}</div>
+<div class="grid g3" style="margin-top:8px">{% for fld in f.visible_fields %}{% if fld.name != "DELETE" %}{% include "components/field.html" with f=fld %}{% endif %}{% endfor %}</div></div>{% endfor %}</div>
+<template id="cTpl">{% with f=fs.empty_form %}<div class="formset-item">{% for h in f.hidden_fields %}{{ h }}{% endfor %}<b>👤 {% trans "New contact" %}</b><div class="grid g3" style="margin-top:8px">{% for fld in f.visible_fields %}{% if fld.name != "DELETE" %}{% include "components/field.html" with f=fld %}{% endif %}{% endfor %}</div></div>{% endwith %}</template>
+<button type="button" class="btn" data-addrow="id_c-TOTAL_FORMS|contacts|cTpl">+ {% trans "Add contact" %}</button>
+{% endblock %}

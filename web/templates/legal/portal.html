@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n pms %}
+{% block title %}{% trans "Client request" %}{% endblock %}
+{% block main %}<div style="max-width:860px;margin:0 auto" class="stack">
+<h1>⚖ {{ r.get_service_display }}</h1>
+<p class="t2" style="margin:0">{% blocktrans with s=r.solicitor.name d=r.created|date:"j M Y" %}For {{ s }} · received {{ d }}{% endblocktrans %}</p>
+<div class="card"><h3>{% trans "Client" %}</h3><div class="kvlist small">
+  <div><span>{% trans "Name" %}</span>{{ r.user.full_name|default:"—" }}</div><div><span>{% trans "Email" %}</span><a href="mailto:{{ r.user.email }}">{{ r.user.email }}</a></div>
+  <div><span>{% trans "Phone" %}</span>{% if r.phone %}<a href="tel:{{ r.phone|cut:' ' }}">{{ r.phone }}</a>{% else %}—{% endif %}</div><div><span>{% trans "Lives in" %}</span>{{ r.user.country|default:"—" }}</div></div>
+  {% if r.message %}<div class="fb-reply">{{ r.message|linebreaksbr }}</div>{% endif %}</div>
+{% if r.property %}<div class="card"><h3>{% trans "Property" %}</h3><div class="small"><b>{{ r.property.display_name }}</b> · {{ r.property.developer }} · {{ r.property.city|default:r.property.address }}{% if r.property.contract_value %} · {% trans "contract value" %} {{ r.property.contract_value|egp }}{% endif %}</div>
+  {% if docs %}<div style="margin-top:8px">{% for d in docs %}<div class="doc"><div class="ic">{{ d.ext }}</div><div class="nm"><b class="clip" style="display:block">{{ d.name }}</b><span class="small muted">{{ d.doc_type|tr }} · {{ d.size_label }}</span></div><a class="btn sm" href="{% url 'legal:portal_doc' r.token d.pk %}">⬇</a></div>{% endfor %}</div>
+  {% else %}<p class="small muted">{% trans "No documents shared." %}</p>{% endif %}</div>{% endif %}
+{% if r.listing %}<div class="card"><h3>{% trans "Property for sale" %}</h3><a href="{% url 'listings:detail' r.listing.public_id %}" target="_blank">{{ r.listing.listing_title|default:r.listing.display_name }} ↗</a></div>{% endif %}
+{% if r.status == 'cancelled' %}<div class="msg warning">{% trans "The client cancelled this request." %}</div>{% else %}
+<form method="post" enctype="multipart/form-data" class="card stack">{% csrf_token %}<h3>{% trans "Your reply" %}</h3>
+{% include "components/fields.html" %}<div><button class="btn primary">{% trans "Save and email the client" %}</button></div></form>{% endif %}
+<p class="small muted">{% trans "This private link is only for you. Please don't forward it." %}</p></div>{% endblock %}

@@ -1,0 +1,24 @@
+{% load i18n static %}<!doctype html><html lang="{{ LANGUAGE_CODE }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>{{ prop.display_name }} — {% trans "Property brochure" %}</title><link rel="stylesheet" href="{% static 'css/print.css' %}"></head>
+<body class="doc"><div class="noprint bar">
+  {% if owner_view %}<a class="go" href="{% url 'properties:booklet' prop.pk %}?lang=en" target="_blank">📘 {% trans "Sales booklet PDF" %} · English</a><a class="go" href="{% url 'properties:booklet' prop.pk %}?lang=ar" target="_blank">📘 كتيّب البيع · عربي</a>
+  {% elif link %}<a class="go" href="{% url 'core:booklet' prop.brochure_token %}?lang=en" target="_blank">📘 PDF · English</a><a class="go" href="{% url 'core:booklet' prop.brochure_token %}?lang=ar" target="_blank">📘 PDF · عربي</a>{% endif %}
+  <button data-print>🖨 {% trans "Print or save as PDF" %}</button>
+  <a href="?lang=both" {% if cur == 'both' %}class="go"{% endif %}>English + عربي</a><a href="?lang=en" {% if cur == 'en' %}class="go"{% endif %}>English</a><a href="?lang=ar" {% if cur == 'ar' %}class="go"{% endif %}>عربي</a>
+  <span class="sp"></span>
+  {% if link %}<a target="_blank" rel="noopener" href="https://wa.me/?text={{ prop.display_name|urlencode }}%20{{ link|urlencode }}">WhatsApp</a>
+  <a href="mailto:?subject={{ prop.display_name|urlencode }}&body={{ link|urlencode }}">✉ {% trans "Email" %}</a>
+  <button data-copy="{{ link }}" data-done="✓ {% trans 'Copied' %}">🔗 {% trans "Copy link" %}</button>{% endif %}
+  {% if owner_view %}<a href="{% url 'properties:tab' prop.pk 'overview' %}">← {% trans "Back" %}</a>{% endif %}
+</div>
+{% if owner_view %}<div class="noprint bar"><form method="post" style="display:contents">{% csrf_token %}<input type="hidden" name="lang" value="{{ cur }}">
+  {% if link %}<small>🔗 {% trans "Share link is ON — anyone with the link can open this brochure." %}</small><span class="sp"></span><button name="action" value="link_off">{% trans "Stop sharing the link" %}</button>
+  {% else %}<small>{% trans "To send this to someone, create a share link, or save it as a PDF and send the file." %}</small><span class="sp"></span><button class="go" name="action" value="link_on">🔗 {% trans "Create a share link" %}</button>{% endif %}</form></div>
+<div class="noprint bar"><form method="post" style="display:contents">{% csrf_token %}<input type="hidden" name="lang" value="{{ cur }}">
+  <label><input type="checkbox" name="plan" {% if prop.brochure_plan %}checked{% endif %}> {% trans "Show the payment plan" %}</label>
+  <label><input type="checkbox" name="contact" {% if prop.brochure_contact %}checked{% endif %}> {% trans "Show my name and phone" %}</label>
+  <span class="sp"></span><button name="action" value="options">{% trans "Save" %}</button></form></div>{% endif %}
+{% for part in parts %}{{ part }}{% endfor %}
+<script nonce="{{ csp_nonce }}">document.querySelector("[data-print]").addEventListener("click",function(){print()});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b||!navigator.clipboard)return;navigator.clipboard.writeText(b.dataset.copy).then(function(){var t=b.textContent;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},1600)})});</script>
+</body></html>

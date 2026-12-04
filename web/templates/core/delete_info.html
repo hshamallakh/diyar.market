@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Delete your account" %}{% endblock %}
+{% block main %}
+<article class="card stack" style="max-width:760px;margin:0 auto">
+<h1>{% trans "Delete your account" %}</h1>
+<p>{% blocktrans with s=conf.site_name %}You can delete your {{ s }} account and its data at any time, on the website or in the Android app.{% endblocktrans %}</p>
+<ol><li>{% trans "Sign in." %}</li><li>{% trans "Open your profile → “My data”." %}</li><li>{% trans "Optionally download a copy of your data, then type DELETE and press “Delete my account”." %}</li></ol>
+<p>{% trans "This removes your account, properties, units, photos, documents, payments and settings straight away." %}
+{% trans "If your account has conversations between buyers and owners, those records may have to be kept; contact us and we will delete everything else and explain what is kept and for how long." %}</p>
+<div class="row">{% if user.is_authenticated %}<a class="btn primary" href="{% url 'accounts:data' %}">{% trans "Go to My data" %}</a>{% else %}<a class="btn primary" href="{% url 'account_login' %}?next={% url 'accounts:data' %}">{% trans "Sign in to delete" %}</a>{% endif %}
+{% if conf.support_email %}<a class="btn" href="mailto:{{ conf.support_email }}?subject=Account%20deletion">{% trans "Ask us by email" %}</a>{% endif %}</div>
+<p class="small t2"><a href="{% url 'core:privacy' %}">{% trans "Privacy policy" %}</a></p>
+</article>{% endblock %}

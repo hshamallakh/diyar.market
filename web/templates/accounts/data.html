@@ -1,0 +1,9 @@
+{% extends "accounts/_layout.html" %}{% load i18n %}
+{% block panel %}<div class="stack">
+<div class="card"><h2>{% trans "Export your data" %}</h2><p class="small t2">{% blocktrans with p=counts.properties d=counts.documents %}{{ p }} properties and {{ d }} files.{% endblocktrans %}</p>
+<div class="row"><a class="btn primary" href="{% url 'accounts:export_zip' %}">⬇ {% trans "Everything (ZIP: data, Excel and all files)" %}</a><a class="btn" href="{% url 'accounts:export_xlsx' %}">⬇ {% trans "Excel only" %}</a></div></div>
+<div class="card"><h2>{% trans "Import" %}</h2><p class="small t2">{% trans "Upload an export from this website (.zip), or the “Export for the web platform” file from the offline app (.json)." %}</p>
+<form method="post" enctype="multipart/form-data" class="stack">{% csrf_token %}{% include "components/fields.html" %}<div><button class="btn primary">{% trans "Import" %}</button></div></form></div>
+<div class="card" style="border-color:var(--crit)"><h2 style="color:var(--crit)">{% trans "Delete my account" %}</h2><p class="small t2">{% trans "This permanently deletes your account and everything in it — properties, payments, documents and photos. Please download an export first, just in case." %}</p>
+<form method="post" action="{% url 'accounts:delete' %}" class="row">{% csrf_token %}<input name="confirm" placeholder="DELETE" style="width:160px"><button class="btn danger" data-confirm="{% trans 'Delete your account and all data permanently?' %}">{% trans "Delete account" %}</button></form></div>
+</div>{% endblock %}
